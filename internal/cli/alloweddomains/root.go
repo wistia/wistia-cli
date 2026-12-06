@@ -40,6 +40,10 @@ func InitAllowedDomainsRoot(parent *cobra.Command) error {
 		return err
 	}
 
+	if err := initUpdateDomainRestrictionCmd(AllowedDomainsCmd); err != nil {
+		return err
+	}
+
 	parent.AddCommand(AllowedDomainsCmd)
 	return nil
 }
