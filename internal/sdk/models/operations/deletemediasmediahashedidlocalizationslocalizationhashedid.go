@@ -45,6 +45,16 @@ func (e DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDCode) ToPointe
 	return &e
 }
 
+// DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDCodeValues returns every known DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDCode value in schema order.
+func DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDCodeValues() []DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDCode {
+	return []DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDCode{
+		DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDCodeUnauthorizedCredentials,
+		DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDCodeAccountInactive,
+		DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDCodeUnauthorizedScope,
+		DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDCode) IsExact() bool {
 	if e != nil {
@@ -201,8 +211,8 @@ type DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDResponseBody stru
 	CreatedAt time.Time `json:"created_at"`
 	// The date when the localization was last updated.
 	UpdatedAt time.Time `json:"updated_at"`
-	// The date when the localization was ordered.
-	OrderedAt *time.Time `json:"ordered_at"`
+	// The date when the localization was requested.
+	RequestedAt *time.Time `json:"requested_at"`
 	// The date when the localization was enabled.
 	EnabledAt *time.Time `json:"enabled_at"`
 	// Whether or not the localization is enabled.
@@ -211,6 +221,15 @@ type DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDResponseBody stru
 	SourceMedia DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDSourceMedia `json:"source_media"`
 	// The transcript for the localization. Selectively serialized in some endpoints. See properties for endpoint.
 	Transcript optionalnullable.OptionalNullable[DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDTranscript] `json:"transcript,omitzero"`
+	// A URL to download the localization's file. For a dubbed localization this is the
+	// original dubbed video file; for an alternate audio localization it is an audio-only
+	// MP4 of the translated track. Returned when retrieving or listing localizations.
+	// `null` while the localized file is still processing, or when the token does not have
+	// permission to download the source media. For unprotected media this is a CDN link
+	// that keeps working while the media stays unprotected; for protected media it is a
+	// signed link that expires after about two hours.
+	//
+	DownloadURL optionalnullable.OptionalNullable[string] `json:"download_url,omitzero"`
 }
 
 func (d DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDResponseBody) MarshalJSON() ([]byte, error) {
@@ -273,11 +292,11 @@ func (d *DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDResponseBody)
 	return d.UpdatedAt
 }
 
-func (d *DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDResponseBody) GetOrderedAt() *time.Time {
+func (d *DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDResponseBody) GetRequestedAt() *time.Time {
 	if d == nil {
 		return nil
 	}
-	return d.OrderedAt
+	return d.RequestedAt
 }
 
 func (d *DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDResponseBody) GetEnabledAt() *time.Time {
@@ -306,6 +325,13 @@ func (d *DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDResponseBody)
 		return nil
 	}
 	return d.Transcript
+}
+
+func (d *DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDResponseBody) GetDownloadURL() optionalnullable.OptionalNullable[string] {
+	if d == nil {
+		return nil
+	}
+	return d.DownloadURL
 }
 
 type DeleteMediasMediaHashedIDLocalizationsLocalizationHashedIDResponse struct {
