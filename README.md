@@ -274,6 +274,9 @@ Configuration is stored in `~/.config/wistia/config.yaml`.
   * [`list`](docs/wistia_review-bundles_list.md) - List Review Bundles
   * [`create`](docs/wistia_review-bundles_create.md) - Create Review Bundle
   * [`delete`](docs/wistia_review-bundles_delete.md) - Delete Review Bundle
+* [`agent-chats`](docs/wistia_agent-chats.md) - Operations for agent-chats
+  * [`list`](docs/wistia_agent-chats_list.md) - List Agent Chats
+  * [`history`](docs/wistia_agent-chats_history.md) - Read Agent Chat History
 * [`custom-metadata-field-definitions`](docs/wistia_custom-metadata-field-definitions.md) - Operations for custom-metadata-field-definitions
   * [`get`](docs/wistia_custom-metadata-field-definitions_get.md) - List Custom Metadata Field Definitions
   * [`post`](docs/wistia_custom-metadata-field-definitions_post.md) - Create Custom Metadata Field Definition
@@ -281,6 +284,8 @@ Configuration is stored in `~/.config/wistia/config.yaml`.
   * [`put-custom-metadata-field-definitions-key`](docs/wistia_custom-metadata-field-definitions_put-custom-metadata-field-definitions-key.md) - Update Custom Metadata Field Definition
   * [`delete-custom-metadata-field-definitions-key`](docs/wistia_custom-metadata-field-definitions_delete-custom-metadata-field-definitions-key.md) - Archive Custom Metadata Field Definition
   * [`post-custom-metadata-field-definitions-key-restore`](docs/wistia_custom-metadata-field-definitions_post-custom-metadata-field-definitions-key-restore.md) - Restore Custom Metadata Field Definition
+* [`account-activity`](docs/wistia_account-activity.md) - Operations for account-activity
+  * [`get`](docs/wistia_account-activity_get.md) - List Account Activity
 * [`deleted-media`](docs/wistia_deleted-media.md) - Operations for deleted-media
   * [`list`](docs/wistia_deleted-media_list.md) - List Deleted Media
   * [`restore`](docs/wistia_deleted-media_restore.md) - Restore Deleted Media
@@ -328,6 +333,17 @@ Configuration is stored in `~/.config/wistia/config.yaml`.
   * [`get`](docs/wistia_share-links_get.md) - Show share link
   * [`update`](docs/wistia_share-links_update.md) - Update share link
   * [`delete`](docs/wistia_share-links_delete.md) - Delete share link
+* [`embed-codes`](docs/wistia_embed-codes.md) - Operations for embed-codes
+  * [`get`](docs/wistia_embed-codes_get.md) - Show embed code
+* [`media-pages`](docs/wistia_media-pages.md) - Operations for media-pages
+  * [`get`](docs/wistia_media-pages_get.md) - Show Media Page Settings
+  * [`update`](docs/wistia_media-pages_update.md) - Update Media Page Settings
+* [`expiring-links`](docs/wistia_expiring-links.md) - Operations for expiring-links
+  * [`list`](docs/wistia_expiring-links_list.md) - List Media Expiring Links
+  * [`create`](docs/wistia_expiring-links_create.md) - Create Media Expiring Link
+  * [`update`](docs/wistia_expiring-links_update.md) - Update Expiring Link
+  * [`delete`](docs/wistia_expiring-links_delete.md) - Delete Expiring Link
+  * [`deactivate`](docs/wistia_expiring-links_deactivate.md) - Deactivate Expiring Link
 * [`captions`](docs/wistia_captions.md) - Operations for captions
   * [`list`](docs/wistia_captions_list.md) - List Captions by Media
   * [`create`](docs/wistia_captions_create.md) - Create Captions
@@ -413,6 +429,8 @@ Configuration is stored in `~/.config/wistia/config.yaml`.
   * [`get`](docs/wistia_channels_get.md) - Show Channel
   * [`update`](docs/wistia_channels_update.md) - Update Channel
   * [`delete`](docs/wistia_channels_delete.md) - Delete Channel
+  * [`get-customizations`](docs/wistia_channels_get-customizations.md) - Show Channel Customizations
+  * [`update-customizations`](docs/wistia_channels_update-customizations.md) - Update Channel Customizations
   * [`channel-episodes`](docs/wistia_channels_channel-episodes.md) - Operations for channel-episodes
     * [`list`](docs/wistia_channels_channel-episodes_list.md) - List Channel Episodes by Channel
 * [`channel-episodes`](docs/wistia_channel-episodes.md) - Operations for channel-episodes
@@ -453,6 +471,7 @@ Configuration is stored in `~/.config/wistia/config.yaml`.
   * [`get-usage`](docs/wistia_account_get-usage.md) - Get Account Usage
   * [`get-credit-balance`](docs/wistia_account_get-credit-balance.md) - Get Credit Balance
   * [`get-transcript-settings`](docs/wistia_account_get-transcript-settings.md) - Get Transcript Settings
+  * [`update-transcript-settings`](docs/wistia_account_update-transcript-settings.md) - Update Transcript Settings
   * [`get-brand-preload`](docs/wistia_account_get-brand-preload.md) - Get Brand Preload
   * [`update-brand-preload`](docs/wistia_account_update-brand-preload.md) - Update Brand Preload
   * [`get-brand-kit-colors`](docs/wistia_account_get-brand-kit-colors.md) - Get Brand Kit Colors
@@ -476,12 +495,13 @@ Configuration is stored in `~/.config/wistia/config.yaml`.
   * [`create`](docs/wistia_allowed-domains_create.md) - Create Allowed Domain
   * [`get`](docs/wistia_allowed-domains_get.md) - Show Allowed Domain
   * [`delete`](docs/wistia_allowed-domains_delete.md) - Delete Allowed Domain
-* [`remix`](docs/wistia_remix.md) - Operations for remix
-  * [`~~post-remixes~~`](docs/wistia_remix_post-remixes.md) - Create Remix :warning: **Deprecated**
-  * [`~~get-remixes-remix-hashed-id~~`](docs/wistia_remix_get-remixes-remix-hashed-id.md) - Get Remix :warning: **Deprecated**
-  * [`~~post-remixes-remix-hashed-id-continue~~`](docs/wistia_remix_post-remixes-remix-hashed-id-continue.md) - Continue Remix :warning: **Deprecated**
-  * [`~~post-remixes-remix-hashed-id-export~~`](docs/wistia_remix_post-remixes-remix-hashed-id-export.md) - Export Remix :warning: **Deprecated**
-  * [`~~get-remix-account-status~~`](docs/wistia_remix_get-remix-account-status.md) - Get Remix Account Status :warning: **Deprecated**
+  * [`update-domain-restriction`](docs/wistia_allowed-domains_update-domain-restriction.md) - Update Domain Restriction
+* [`pronunciation-words`](docs/wistia_pronunciation-words.md) - Operations for pronunciation-words
+  * [`get`](docs/wistia_pronunciation-words_get.md) - List Pronunciation Words
+  * [`post`](docs/wistia_pronunciation-words_post.md) - Create Pronunciation Word
+  * [`put-pronunciation-words-pronunciation-word-id`](docs/wistia_pronunciation-words_put-pronunciation-words-pronunciation-word-id.md) - Update Pronunciation Word
+  * [`delete-pronunciation-words-pronunciation-word-id`](docs/wistia_pronunciation-words_delete-pronunciation-words-pronunciation-word-id.md) - Delete Pronunciation Word
+  * [`post-pronunciation-words-pronunciation-word-id-preview`](docs/wistia_pronunciation-words_post-pronunciation-words-pronunciation-word-id-preview.md) - Preview Pronunciation Word
 * [`stats-account`](docs/wistia_stats-account.md) - Operations for stats-account
   * [`get`](docs/wistia_stats-account_get.md) - Show Current Account Stats
   * [`get-stats-account-by-date`](docs/wistia_stats-account_get-stats-account-by-date.md) - Show Account Stats by Date
@@ -511,6 +531,8 @@ Configuration is stored in `~/.config/wistia/config.yaml`.
   * [`get-traffic`](docs/wistia_analytics-media_get-traffic.md) - Show Media Traffic Breakdown
   * [`get-conversions`](docs/wistia_analytics-media_get-conversions.md) - Show Media Form Conversions
   * [`get-languages`](docs/wistia_analytics-media_get-languages.md) - Show Media Languages
+  * [`get-reactions`](docs/wistia_analytics-media_get-reactions.md) - Show Media Reactions
+  * [`get-reaction-moments`](docs/wistia_analytics-media_get-reaction-moments.md) - Show Media Reaction Moments
 * [`analytics-webinar`](docs/wistia_analytics-webinar.md) - Operations for analytics-webinar
   * [`get`](docs/wistia_analytics-webinar_get.md) - Show Webinar Analytics
   * [`get-registration`](docs/wistia_analytics-webinar_get-registration.md) - Show Webinar Registration Timeseries
