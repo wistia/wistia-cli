@@ -36,6 +36,16 @@ func (e DeleteWebinarsIDCode) ToPointer() *DeleteWebinarsIDCode {
 	return &e
 }
 
+// DeleteWebinarsIDCodeValues returns every known DeleteWebinarsIDCode value in schema order.
+func DeleteWebinarsIDCodeValues() []DeleteWebinarsIDCode {
+	return []DeleteWebinarsIDCode{
+		DeleteWebinarsIDCodeUnauthorizedCredentials,
+		DeleteWebinarsIDCodeAccountInactive,
+		DeleteWebinarsIDCodeUnauthorizedScope,
+		DeleteWebinarsIDCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DeleteWebinarsIDCode) IsExact() bool {
 	if e != nil {
@@ -62,6 +72,19 @@ const (
 
 func (e DeleteWebinarsIDLifecycleStatus) ToPointer() *DeleteWebinarsIDLifecycleStatus {
 	return &e
+}
+
+// DeleteWebinarsIDLifecycleStatusValues returns every known DeleteWebinarsIDLifecycleStatus value in schema order.
+func DeleteWebinarsIDLifecycleStatusValues() []DeleteWebinarsIDLifecycleStatus {
+	return []DeleteWebinarsIDLifecycleStatus{
+		DeleteWebinarsIDLifecycleStatusPending,
+		DeleteWebinarsIDLifecycleStatusReady,
+		DeleteWebinarsIDLifecycleStatusStarting,
+		DeleteWebinarsIDLifecycleStatusStarted,
+		DeleteWebinarsIDLifecycleStatusEnded,
+		DeleteWebinarsIDLifecycleStatusVodReady,
+		DeleteWebinarsIDLifecycleStatusFailed,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -177,6 +200,8 @@ type DeleteWebinarsIDResponseBody struct {
 	Folder optionalnullable.OptionalNullable[DeleteWebinarsIDFolder] `json:"folder,omitzero"`
 	// The series this webinar belongs to, or null if it is not part of a series
 	Series optionalnullable.OptionalNullable[DeleteWebinarsIDSeries] `json:"series,omitzero"`
+	// Hashed ID of the webinar's full event video, or null until the webinar ends and again if that media is deleted. Use it with the media endpoints for the video, captions, transcript and stats. The media may still be processing just after the event ends; check its status.
+	MediaID *string `json:"media_id"`
 	// A cursor for stable pagination based on current `sort_by` order. You can pass this to `cursor[before]` or `cursor[after]` as a parameter to fetch the records before or after this record in the same sort order. This is only populated if records were fetched with `cursor[enabled]`, or `cursor[before]` or `cursor[after]`.
 	Cursor optionalnullable.OptionalNullable[string] `json:"cursor,omitzero"`
 }
@@ -309,6 +334,13 @@ func (d *DeleteWebinarsIDResponseBody) GetSeries() optionalnullable.OptionalNull
 		return nil
 	}
 	return d.Series
+}
+
+func (d *DeleteWebinarsIDResponseBody) GetMediaID() *string {
+	if d == nil {
+		return nil
+	}
+	return d.MediaID
 }
 
 func (d *DeleteWebinarsIDResponseBody) GetCursor() optionalnullable.OptionalNullable[string] {

@@ -3,7 +3,7 @@
 
 package sdk
 
-// Generated from OpenAPI doc version edge-version and generator version 2.956.1
+// Generated from OpenAPI doc version edge-version and generator version 2.973.1
 
 import (
 	"context"
@@ -54,11 +54,16 @@ type Wistia struct {
 	UploadOrImportMedia            *UploadOrImportMedia
 	PushDevices                    *PushDevices
 	ReviewBundles                  *ReviewBundles
+	AgentChats                     *AgentChats
 	CustomMetadataFieldDefinitions *CustomMetadataFieldDefinitions
+	AccountActivity                *AccountActivity
 	DeletedMedia                   *DeletedMedia
 	Media                          *Media
 	Customizations                 *Customizations
 	ShareLinks                     *ShareLinks
+	EmbedCodes                     *EmbedCodes
+	MediaPages                     *MediaPages
+	ExpiringLinks                  *ExpiringLinks
 	Captions                       *Captions
 	Speakers                       *Speakers
 	Localizations                  *Localizations
@@ -90,7 +95,7 @@ type Wistia struct {
 	ExpiringAccessTokens           *ExpiringAccessTokens
 	BackgroundJobStatus            *BackgroundJobStatus
 	AllowedDomains                 *AllowedDomains
-	Remix                          *Remix
+	PronunciationWords             *PronunciationWords
 	StatsAccount                   *StatsAccount
 	StatsProjects                  *StatsProjects
 	StatsMedia                     *StatsMedia
@@ -174,11 +179,11 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *Wistia {
 	sdk := &Wistia{
-		SDKVersion: "0.3.0",
+		SDKVersion: "0.4.0",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.3.0 2.956.1 edge-version github.com/wistia/wistia-cli/internal/sdk",
-			SDKVersion:        "0.3.0",
-			GenVersion:        "2.956.1",
+			UserAgent:         "speakeasy-sdk/go 0.4.0 2.973.1 edge-version github.com/wistia/wistia-cli/internal/sdk",
+			SDKVersion:        "0.4.0",
+			GenVersion:        "2.973.1",
 			OpenAPIDocVersion: "edge-version",
 			ServerList:        ServerList,
 		},
@@ -198,11 +203,16 @@ func New(opts ...SDKOption) *Wistia {
 	sdk.UploadOrImportMedia = newUploadOrImportMedia(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.PushDevices = newPushDevices(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.ReviewBundles = newReviewBundles(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.AgentChats = newAgentChats(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.CustomMetadataFieldDefinitions = newCustomMetadataFieldDefinitions(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.AccountActivity = newAccountActivity(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.DeletedMedia = newDeletedMedia(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Media = newMedia(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Customizations = newCustomizations(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.ShareLinks = newShareLinks(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.EmbedCodes = newEmbedCodes(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.MediaPages = newMediaPages(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.ExpiringLinks = newExpiringLinks(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Captions = newCaptions(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Speakers = newSpeakers(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Localizations = newLocalizations(sdk, sdk.sdkConfiguration, sdk.hooks)
@@ -234,7 +244,7 @@ func New(opts ...SDKOption) *Wistia {
 	sdk.ExpiringAccessTokens = newExpiringAccessTokens(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.BackgroundJobStatus = newBackgroundJobStatus(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AllowedDomains = newAllowedDomains(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.Remix = newRemix(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.PronunciationWords = newPronunciationWords(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.StatsAccount = newStatsAccount(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.StatsProjects = newStatsProjects(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.StatsMedia = newStatsMedia(sdk, sdk.sdkConfiguration, sdk.hooks)
