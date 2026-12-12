@@ -112,6 +112,16 @@ func (e PostSeriesSeriesIDWebinarsCode) ToPointer() *PostSeriesSeriesIDWebinarsC
 	return &e
 }
 
+// PostSeriesSeriesIDWebinarsCodeValues returns every known PostSeriesSeriesIDWebinarsCode value in schema order.
+func PostSeriesSeriesIDWebinarsCodeValues() []PostSeriesSeriesIDWebinarsCode {
+	return []PostSeriesSeriesIDWebinarsCode{
+		PostSeriesSeriesIDWebinarsCodeUnauthorizedCredentials,
+		PostSeriesSeriesIDWebinarsCodeAccountInactive,
+		PostSeriesSeriesIDWebinarsCodeUnauthorizedScope,
+		PostSeriesSeriesIDWebinarsCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PostSeriesSeriesIDWebinarsCode) IsExact() bool {
 	if e != nil {
@@ -138,6 +148,19 @@ const (
 
 func (e PostSeriesSeriesIDWebinarsLifecycleStatus) ToPointer() *PostSeriesSeriesIDWebinarsLifecycleStatus {
 	return &e
+}
+
+// PostSeriesSeriesIDWebinarsLifecycleStatusValues returns every known PostSeriesSeriesIDWebinarsLifecycleStatus value in schema order.
+func PostSeriesSeriesIDWebinarsLifecycleStatusValues() []PostSeriesSeriesIDWebinarsLifecycleStatus {
+	return []PostSeriesSeriesIDWebinarsLifecycleStatus{
+		PostSeriesSeriesIDWebinarsLifecycleStatusPending,
+		PostSeriesSeriesIDWebinarsLifecycleStatusReady,
+		PostSeriesSeriesIDWebinarsLifecycleStatusStarting,
+		PostSeriesSeriesIDWebinarsLifecycleStatusStarted,
+		PostSeriesSeriesIDWebinarsLifecycleStatusEnded,
+		PostSeriesSeriesIDWebinarsLifecycleStatusVodReady,
+		PostSeriesSeriesIDWebinarsLifecycleStatusFailed,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -253,6 +276,8 @@ type PostSeriesSeriesIDWebinarsResponseBody struct {
 	Folder optionalnullable.OptionalNullable[PostSeriesSeriesIDWebinarsFolder] `json:"folder,omitzero"`
 	// The series this webinar belongs to, or null if it is not part of a series
 	Series optionalnullable.OptionalNullable[PostSeriesSeriesIDWebinarsSeries] `json:"series,omitzero"`
+	// Hashed ID of the webinar's full event video, or null until the webinar ends and again if that media is deleted. Use it with the media endpoints for the video, captions, transcript and stats. The media may still be processing just after the event ends; check its status.
+	MediaID *string `json:"media_id"`
 	// A cursor for stable pagination based on current `sort_by` order. You can pass this to `cursor[before]` or `cursor[after]` as a parameter to fetch the records before or after this record in the same sort order. This is only populated if records were fetched with `cursor[enabled]`, or `cursor[before]` or `cursor[after]`.
 	Cursor optionalnullable.OptionalNullable[string] `json:"cursor,omitzero"`
 }
@@ -385,6 +410,13 @@ func (p *PostSeriesSeriesIDWebinarsResponseBody) GetSeries() optionalnullable.Op
 		return nil
 	}
 	return p.Series
+}
+
+func (p *PostSeriesSeriesIDWebinarsResponseBody) GetMediaID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MediaID
 }
 
 func (p *PostSeriesSeriesIDWebinarsResponseBody) GetCursor() optionalnullable.OptionalNullable[string] {

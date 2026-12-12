@@ -36,6 +36,16 @@ func (e DeleteChannelEpisodesChannelEpisodeHashedIDCode) ToPointer() *DeleteChan
 	return &e
 }
 
+// DeleteChannelEpisodesChannelEpisodeHashedIDCodeValues returns every known DeleteChannelEpisodesChannelEpisodeHashedIDCode value in schema order.
+func DeleteChannelEpisodesChannelEpisodeHashedIDCodeValues() []DeleteChannelEpisodesChannelEpisodeHashedIDCode {
+	return []DeleteChannelEpisodesChannelEpisodeHashedIDCode{
+		DeleteChannelEpisodesChannelEpisodeHashedIDCodeUnauthorizedCredentials,
+		DeleteChannelEpisodesChannelEpisodeHashedIDCodeAccountInactive,
+		DeleteChannelEpisodesChannelEpisodeHashedIDCodeUnauthorizedScope,
+		DeleteChannelEpisodesChannelEpisodeHashedIDCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DeleteChannelEpisodesChannelEpisodeHashedIDCode) IsExact() bool {
 	if e != nil {
@@ -57,6 +67,15 @@ const (
 
 func (e DeleteChannelEpisodesChannelEpisodeHashedIDEpisodeType) ToPointer() *DeleteChannelEpisodesChannelEpisodeHashedIDEpisodeType {
 	return &e
+}
+
+// DeleteChannelEpisodesChannelEpisodeHashedIDEpisodeTypeValues returns every known DeleteChannelEpisodesChannelEpisodeHashedIDEpisodeType value in schema order.
+func DeleteChannelEpisodesChannelEpisodeHashedIDEpisodeTypeValues() []DeleteChannelEpisodesChannelEpisodeHashedIDEpisodeType {
+	return []DeleteChannelEpisodesChannelEpisodeHashedIDEpisodeType{
+		DeleteChannelEpisodesChannelEpisodeHashedIDEpisodeTypeFull,
+		DeleteChannelEpisodesChannelEpisodeHashedIDEpisodeTypeTrailer,
+		DeleteChannelEpisodesChannelEpisodeHashedIDEpisodeTypeBonus,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -137,8 +156,8 @@ type DeleteChannelEpisodesChannelEpisodeHashedIDResponseBody struct {
 	Summary string `json:"summary"`
 	// A unique alphanumeric identifier for the channel episode.
 	HashedID string `json:"hashed_id"`
-	// A unique alphanumeric identifier for the channel episode's media.
-	MediaHashedID string `json:"media_hashed_id"`
+	// A unique alphanumeric identifier for the channel episode's media. Null when the episode is backed by a live stream event instead of a media.
+	MediaHashedID *string `json:"media_hashed_id"`
 	// A unique alphanumeric identifier for the channel episode's live stream event, if any. Null when the episode is not linked to a live stream event.
 	LiveStreamEventHashedID optionalnullable.OptionalNullable[string] `json:"live_stream_event_hashed_id,omitzero"`
 	// Whether the channel episode has been published or is still in draft form.
@@ -215,9 +234,9 @@ func (d *DeleteChannelEpisodesChannelEpisodeHashedIDResponseBody) GetHashedID() 
 	return d.HashedID
 }
 
-func (d *DeleteChannelEpisodesChannelEpisodeHashedIDResponseBody) GetMediaHashedID() string {
+func (d *DeleteChannelEpisodesChannelEpisodeHashedIDResponseBody) GetMediaHashedID() *string {
 	if d == nil {
-		return ""
+		return nil
 	}
 	return d.MediaHashedID
 }

@@ -36,6 +36,16 @@ func (e GetWebinarsIDCode) ToPointer() *GetWebinarsIDCode {
 	return &e
 }
 
+// GetWebinarsIDCodeValues returns every known GetWebinarsIDCode value in schema order.
+func GetWebinarsIDCodeValues() []GetWebinarsIDCode {
+	return []GetWebinarsIDCode{
+		GetWebinarsIDCodeUnauthorizedCredentials,
+		GetWebinarsIDCodeAccountInactive,
+		GetWebinarsIDCodeUnauthorizedScope,
+		GetWebinarsIDCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetWebinarsIDCode) IsExact() bool {
 	if e != nil {
@@ -62,6 +72,19 @@ const (
 
 func (e GetWebinarsIDLifecycleStatus) ToPointer() *GetWebinarsIDLifecycleStatus {
 	return &e
+}
+
+// GetWebinarsIDLifecycleStatusValues returns every known GetWebinarsIDLifecycleStatus value in schema order.
+func GetWebinarsIDLifecycleStatusValues() []GetWebinarsIDLifecycleStatus {
+	return []GetWebinarsIDLifecycleStatus{
+		GetWebinarsIDLifecycleStatusPending,
+		GetWebinarsIDLifecycleStatusReady,
+		GetWebinarsIDLifecycleStatusStarting,
+		GetWebinarsIDLifecycleStatusStarted,
+		GetWebinarsIDLifecycleStatusEnded,
+		GetWebinarsIDLifecycleStatusVodReady,
+		GetWebinarsIDLifecycleStatusFailed,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -177,6 +200,8 @@ type GetWebinarsIDResponseBody struct {
 	Folder optionalnullable.OptionalNullable[GetWebinarsIDFolder] `json:"folder,omitzero"`
 	// The series this webinar belongs to, or null if it is not part of a series
 	Series optionalnullable.OptionalNullable[GetWebinarsIDSeries] `json:"series,omitzero"`
+	// Hashed ID of the webinar's full event video, or null until the webinar ends and again if that media is deleted. Use it with the media endpoints for the video, captions, transcript and stats. The media may still be processing just after the event ends; check its status.
+	MediaID *string `json:"media_id"`
 	// A cursor for stable pagination based on current `sort_by` order. You can pass this to `cursor[before]` or `cursor[after]` as a parameter to fetch the records before or after this record in the same sort order. This is only populated if records were fetched with `cursor[enabled]`, or `cursor[before]` or `cursor[after]`.
 	Cursor optionalnullable.OptionalNullable[string] `json:"cursor,omitzero"`
 }
@@ -309,6 +334,13 @@ func (g *GetWebinarsIDResponseBody) GetSeries() optionalnullable.OptionalNullabl
 		return nil
 	}
 	return g.Series
+}
+
+func (g *GetWebinarsIDResponseBody) GetMediaID() *string {
+	if g == nil {
+		return nil
+	}
+	return g.MediaID
 }
 
 func (g *GetWebinarsIDResponseBody) GetCursor() optionalnullable.OptionalNullable[string] {
