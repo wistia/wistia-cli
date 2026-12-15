@@ -21,7 +21,7 @@ type PostSeriesSeriesIDWebinarsRequestBody struct {
 	EventDuration int64 `json:"event_duration"`
 	// The IANA time zone identifier the webinar is scheduled in.
 	TimeZone string `json:"time_zone"`
-	// Hashed ID of the folder to place this webinar in. Defaults to the account's default webinar folder if not provided.
+	// Hashed ID of the folder to place this webinar in. Defaults to the series' folder.
 	FolderID *string `json:"folder_id,omitzero"`
 }
 
@@ -112,6 +112,16 @@ func (e PostSeriesSeriesIDWebinarsCode) ToPointer() *PostSeriesSeriesIDWebinarsC
 	return &e
 }
 
+// PostSeriesSeriesIDWebinarsCodeValues returns every known PostSeriesSeriesIDWebinarsCode value in schema order.
+func PostSeriesSeriesIDWebinarsCodeValues() []PostSeriesSeriesIDWebinarsCode {
+	return []PostSeriesSeriesIDWebinarsCode{
+		PostSeriesSeriesIDWebinarsCodeUnauthorizedCredentials,
+		PostSeriesSeriesIDWebinarsCodeAccountInactive,
+		PostSeriesSeriesIDWebinarsCodeUnauthorizedScope,
+		PostSeriesSeriesIDWebinarsCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PostSeriesSeriesIDWebinarsCode) IsExact() bool {
 	if e != nil {
@@ -138,6 +148,19 @@ const (
 
 func (e PostSeriesSeriesIDWebinarsLifecycleStatus) ToPointer() *PostSeriesSeriesIDWebinarsLifecycleStatus {
 	return &e
+}
+
+// PostSeriesSeriesIDWebinarsLifecycleStatusValues returns every known PostSeriesSeriesIDWebinarsLifecycleStatus value in schema order.
+func PostSeriesSeriesIDWebinarsLifecycleStatusValues() []PostSeriesSeriesIDWebinarsLifecycleStatus {
+	return []PostSeriesSeriesIDWebinarsLifecycleStatus{
+		PostSeriesSeriesIDWebinarsLifecycleStatusPending,
+		PostSeriesSeriesIDWebinarsLifecycleStatusReady,
+		PostSeriesSeriesIDWebinarsLifecycleStatusStarting,
+		PostSeriesSeriesIDWebinarsLifecycleStatusStarted,
+		PostSeriesSeriesIDWebinarsLifecycleStatusEnded,
+		PostSeriesSeriesIDWebinarsLifecycleStatusVodReady,
+		PostSeriesSeriesIDWebinarsLifecycleStatusFailed,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -235,13 +258,17 @@ type PostSeriesSeriesIDWebinarsResponseBody struct {
 	TimeZone string `json:"time_zone"`
 	// The current lifecycle status of the webinar. This is a read-only, system-managed field that Wistia updates as the event moves through its lifecycle; it cannot be set or changed via the API.
 	LifecycleStatus PostSeriesSeriesIDWebinarsLifecycleStatus `json:"lifecycle_status"`
-	// Registration status of the event
+	// Whether attendees must register to join. `published` means registration is on. `unpublished` and `never_published` both mean it is off, and attendees join without registering.
 	RegistrationStatus string `json:"registration_status"`
 	// When the event was created (UTC)
 	CreatedAt time.Time `json:"created_at"`
 	// When the event was last updated (UTC)
 	UpdatedAt time.Time `json:"updated_at"`
-	// Link for the audience to join the event
+	// External URL configured for this webinar, or null if it has none.
+	EmbedLocationURL *string `json:"embed_location_url"`
+	// Full-event embed snippet for the destination page. Included only when the account can embed full webinars.
+	EmbedCode *string `json:"embed_code,omitzero"`
+	// Wistia-hosted audience link, even when an external embed location is configured
 	AudienceLink string `json:"audience_link"`
 	// Link for the host to manage the event
 	HostLink string `json:"host_link"`
@@ -253,6 +280,8 @@ type PostSeriesSeriesIDWebinarsResponseBody struct {
 	Folder optionalnullable.OptionalNullable[PostSeriesSeriesIDWebinarsFolder] `json:"folder,omitzero"`
 	// The series this webinar belongs to, or null if it is not part of a series
 	Series optionalnullable.OptionalNullable[PostSeriesSeriesIDWebinarsSeries] `json:"series,omitzero"`
+	// Hashed ID of the webinar's full event video, or null until the webinar ends and again if that media is deleted. Use it with the media endpoints for the video, captions, transcript and stats. The media may still be processing just after the event ends; check its status.
+	MediaID *string `json:"media_id"`
 	// A cursor for stable pagination based on current `sort_by` order. You can pass this to `cursor[before]` or `cursor[after]` as a parameter to fetch the records before or after this record in the same sort order. This is only populated if records were fetched with `cursor[enabled]`, or `cursor[before]` or `cursor[after]`.
 	Cursor optionalnullable.OptionalNullable[string] `json:"cursor,omitzero"`
 }
@@ -345,6 +374,20 @@ func (p *PostSeriesSeriesIDWebinarsResponseBody) GetUpdatedAt() time.Time {
 	return p.UpdatedAt
 }
 
+func (p *PostSeriesSeriesIDWebinarsResponseBody) GetEmbedLocationURL() *string {
+	if p == nil {
+		return nil
+	}
+	return p.EmbedLocationURL
+}
+
+func (p *PostSeriesSeriesIDWebinarsResponseBody) GetEmbedCode() *string {
+	if p == nil {
+		return nil
+	}
+	return p.EmbedCode
+}
+
 func (p *PostSeriesSeriesIDWebinarsResponseBody) GetAudienceLink() string {
 	if p == nil {
 		return ""
@@ -385,6 +428,13 @@ func (p *PostSeriesSeriesIDWebinarsResponseBody) GetSeries() optionalnullable.Op
 		return nil
 	}
 	return p.Series
+}
+
+func (p *PostSeriesSeriesIDWebinarsResponseBody) GetMediaID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MediaID
 }
 
 func (p *PostSeriesSeriesIDWebinarsResponseBody) GetCursor() optionalnullable.OptionalNullable[string] {

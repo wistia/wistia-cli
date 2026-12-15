@@ -16,10 +16,13 @@ import (
 
 var createCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "title", FieldPath: "Title", Kind: flagutil.FlagKindString, Required: true, Description: "The title of the webinar [required]"},
+	{FlagName: "thumbnail-media-id", FieldPath: "ThumbnailMediaID", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"thumbnail_media_id,omitempty"`, Description: "Hashed ID of a ready library image you can view in this account. Sets the player poster. The registration page uses it as a fallback when no custom hero is set. Omit this field or send null to create the webinar without a custom thumbnail. To use a new image, upload it to a folder in this account first."},
 	{FlagName: "description", FieldPath: "Description", Kind: flagutil.FlagKindString, Optional: true, Description: "The description of the webinar"},
 	{FlagName: "scheduled-for", Shorthand: "s", FieldPath: "ScheduledFor", Kind: flagutil.FlagKindDateTime, Required: true, Description: "The scheduled start time as a UTC formatted ISO 8601 string (offset 'Z' or '+00:00'). [required]"},
-	{FlagName: "event-duration", Shorthand: "e", FieldPath: "EventDuration", Kind: flagutil.FlagKindInt64, Required: true, HasMinimum: true, Minimum: 15, Description: "Duration of the event in minutes (minimum 15) [required]"},
+	{FlagName: "event-duration", FieldPath: "EventDuration", Kind: flagutil.FlagKindInt64, Required: true, HasMinimum: true, Minimum: 15, Description: "Duration of the event in minutes (minimum 15) [required]"},
 	{FlagName: "time-zone", FieldPath: "TimeZone", Kind: flagutil.FlagKindString, Required: true, Description: "The IANA time zone identifier the webinar is scheduled in. [required]"},
+	{FlagName: "registration-status", Shorthand: "r", FieldPath: "RegistrationStatus", Kind: flagutil.FlagKindEnum, Optional: true, EnumValues: []string{"published", "unpublished"}, Description: "Defaults to 'published', which requires attendees to register. Use 'unpublished' to let attendees join without registering. This setting does not make the webinar private. (options: published, unpublished)"},
+	{FlagName: "embed-location-url", FieldPath: "EmbedLocationURL", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"embed_location_url,omitempty"`, Description: "Full HTTP or HTTPS URL of the page hosting the webinar embed. Omit or pass null to use the Wistia-hosted page. Empty strings are not accepted. Setting this URL does not install the embed on your site."},
 	{FlagName: "folder-id", Shorthand: "f", FieldPath: "FolderID", Kind: flagutil.FlagKindString, Optional: true, Description: "Hashed ID of the folder to place this webinar in. Defaults to the account's default webinar folder if not provided."},
 }
 

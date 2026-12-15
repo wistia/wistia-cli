@@ -36,6 +36,16 @@ func (e DeleteWebinarsIDCode) ToPointer() *DeleteWebinarsIDCode {
 	return &e
 }
 
+// DeleteWebinarsIDCodeValues returns every known DeleteWebinarsIDCode value in schema order.
+func DeleteWebinarsIDCodeValues() []DeleteWebinarsIDCode {
+	return []DeleteWebinarsIDCode{
+		DeleteWebinarsIDCodeUnauthorizedCredentials,
+		DeleteWebinarsIDCodeAccountInactive,
+		DeleteWebinarsIDCodeUnauthorizedScope,
+		DeleteWebinarsIDCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DeleteWebinarsIDCode) IsExact() bool {
 	if e != nil {
@@ -62,6 +72,19 @@ const (
 
 func (e DeleteWebinarsIDLifecycleStatus) ToPointer() *DeleteWebinarsIDLifecycleStatus {
 	return &e
+}
+
+// DeleteWebinarsIDLifecycleStatusValues returns every known DeleteWebinarsIDLifecycleStatus value in schema order.
+func DeleteWebinarsIDLifecycleStatusValues() []DeleteWebinarsIDLifecycleStatus {
+	return []DeleteWebinarsIDLifecycleStatus{
+		DeleteWebinarsIDLifecycleStatusPending,
+		DeleteWebinarsIDLifecycleStatusReady,
+		DeleteWebinarsIDLifecycleStatusStarting,
+		DeleteWebinarsIDLifecycleStatusStarted,
+		DeleteWebinarsIDLifecycleStatusEnded,
+		DeleteWebinarsIDLifecycleStatusVodReady,
+		DeleteWebinarsIDLifecycleStatusFailed,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -159,13 +182,17 @@ type DeleteWebinarsIDResponseBody struct {
 	TimeZone string `json:"time_zone"`
 	// The current lifecycle status of the webinar. This is a read-only, system-managed field that Wistia updates as the event moves through its lifecycle; it cannot be set or changed via the API.
 	LifecycleStatus DeleteWebinarsIDLifecycleStatus `json:"lifecycle_status"`
-	// Registration status of the event
+	// Whether attendees must register to join. `published` means registration is on. `unpublished` and `never_published` both mean it is off, and attendees join without registering.
 	RegistrationStatus string `json:"registration_status"`
 	// When the event was created (UTC)
 	CreatedAt time.Time `json:"created_at"`
 	// When the event was last updated (UTC)
 	UpdatedAt time.Time `json:"updated_at"`
-	// Link for the audience to join the event
+	// External URL configured for this webinar, or null if it has none.
+	EmbedLocationURL *string `json:"embed_location_url"`
+	// Full-event embed snippet for the destination page. Included only when the account can embed full webinars.
+	EmbedCode *string `json:"embed_code,omitzero"`
+	// Wistia-hosted audience link, even when an external embed location is configured
 	AudienceLink string `json:"audience_link"`
 	// Link for the host to manage the event
 	HostLink string `json:"host_link"`
@@ -177,6 +204,8 @@ type DeleteWebinarsIDResponseBody struct {
 	Folder optionalnullable.OptionalNullable[DeleteWebinarsIDFolder] `json:"folder,omitzero"`
 	// The series this webinar belongs to, or null if it is not part of a series
 	Series optionalnullable.OptionalNullable[DeleteWebinarsIDSeries] `json:"series,omitzero"`
+	// Hashed ID of the webinar's full event video, or null until the webinar ends and again if that media is deleted. Use it with the media endpoints for the video, captions, transcript and stats. The media may still be processing just after the event ends; check its status.
+	MediaID *string `json:"media_id"`
 	// A cursor for stable pagination based on current `sort_by` order. You can pass this to `cursor[before]` or `cursor[after]` as a parameter to fetch the records before or after this record in the same sort order. This is only populated if records were fetched with `cursor[enabled]`, or `cursor[before]` or `cursor[after]`.
 	Cursor optionalnullable.OptionalNullable[string] `json:"cursor,omitzero"`
 }
@@ -269,6 +298,20 @@ func (d *DeleteWebinarsIDResponseBody) GetUpdatedAt() time.Time {
 	return d.UpdatedAt
 }
 
+func (d *DeleteWebinarsIDResponseBody) GetEmbedLocationURL() *string {
+	if d == nil {
+		return nil
+	}
+	return d.EmbedLocationURL
+}
+
+func (d *DeleteWebinarsIDResponseBody) GetEmbedCode() *string {
+	if d == nil {
+		return nil
+	}
+	return d.EmbedCode
+}
+
 func (d *DeleteWebinarsIDResponseBody) GetAudienceLink() string {
 	if d == nil {
 		return ""
@@ -309,6 +352,13 @@ func (d *DeleteWebinarsIDResponseBody) GetSeries() optionalnullable.OptionalNull
 		return nil
 	}
 	return d.Series
+}
+
+func (d *DeleteWebinarsIDResponseBody) GetMediaID() *string {
+	if d == nil {
+		return nil
+	}
+	return d.MediaID
 }
 
 func (d *DeleteWebinarsIDResponseBody) GetCursor() optionalnullable.OptionalNullable[string] {

@@ -4,15 +4,54 @@
 package operations
 
 import (
+	"encoding/json"
+	"fmt"
 	"github.com/wistia/wistia-cli/internal/sdk/models/components"
 	"github.com/wistia/wistia-cli/internal/sdk/optionalnullable"
 	"github.com/wistia/wistia-cli/internal/sdk/sdkinternal/utils"
 	"time"
 )
 
+// RegistrationStatus - Defaults to `published`, which requires attendees to register. Use `unpublished` to let attendees join without registering. This setting does not make the webinar private.
+type RegistrationStatus string
+
+const (
+	RegistrationStatusPublished   RegistrationStatus = "published"
+	RegistrationStatusUnpublished RegistrationStatus = "unpublished"
+)
+
+func (e RegistrationStatus) ToPointer() *RegistrationStatus {
+	return &e
+}
+
+// RegistrationStatusValues returns every known RegistrationStatus value in schema order.
+func RegistrationStatusValues() []RegistrationStatus {
+	return []RegistrationStatus{
+		RegistrationStatusPublished,
+		RegistrationStatusUnpublished,
+	}
+}
+func (e *RegistrationStatus) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "published":
+		fallthrough
+	case "unpublished":
+		*e = RegistrationStatus(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RegistrationStatus: %v", v)
+	}
+}
+
 type PostWebinarsRequest struct {
 	// The title of the webinar
 	Title string `json:"title"`
+	// Hashed ID of a ready library image you can view in this account. Sets the player poster. The registration page uses it as a fallback when no custom hero is set. Omit this field or send null to create the webinar without a custom thumbnail. To use a new image, upload it to a folder in this account first.
+	ThumbnailMediaID optionalnullable.OptionalNullable[string] `json:"thumbnail_media_id,omitzero"`
 	// The description of the webinar
 	Description *string `json:"description,omitzero"`
 	// The scheduled start time as a UTC formatted ISO 8601 string (offset `Z` or `+00:00`).
@@ -21,6 +60,10 @@ type PostWebinarsRequest struct {
 	EventDuration int64 `json:"event_duration"`
 	// The IANA time zone identifier the webinar is scheduled in.
 	TimeZone string `json:"time_zone"`
+	// Defaults to `published`, which requires attendees to register. Use `unpublished` to let attendees join without registering. This setting does not make the webinar private.
+	RegistrationStatus *RegistrationStatus `json:"registration_status,omitzero"`
+	// Full HTTP or HTTPS URL of the page hosting the webinar embed. Omit or pass null to use the Wistia-hosted page. Empty strings are not accepted. Setting this URL does not install the embed on your site.
+	EmbedLocationURL optionalnullable.OptionalNullable[string] `json:"embed_location_url,omitzero"`
 	// Hashed ID of the folder to place this webinar in. Defaults to the account's default webinar folder if not provided.
 	FolderID *string `json:"folder_id,omitzero"`
 }
@@ -41,6 +84,13 @@ func (p *PostWebinarsRequest) GetTitle() string {
 		return ""
 	}
 	return p.Title
+}
+
+func (p *PostWebinarsRequest) GetThumbnailMediaID() optionalnullable.OptionalNullable[string] {
+	if p == nil {
+		return nil
+	}
+	return p.ThumbnailMediaID
 }
 
 func (p *PostWebinarsRequest) GetDescription() *string {
@@ -71,6 +121,20 @@ func (p *PostWebinarsRequest) GetTimeZone() string {
 	return p.TimeZone
 }
 
+func (p *PostWebinarsRequest) GetRegistrationStatus() *RegistrationStatus {
+	if p == nil {
+		return nil
+	}
+	return p.RegistrationStatus
+}
+
+func (p *PostWebinarsRequest) GetEmbedLocationURL() optionalnullable.OptionalNullable[string] {
+	if p == nil {
+		return nil
+	}
+	return p.EmbedLocationURL
+}
+
 func (p *PostWebinarsRequest) GetFolderID() *string {
 	if p == nil {
 		return nil
@@ -90,6 +154,16 @@ const (
 
 func (e PostWebinarsCode) ToPointer() *PostWebinarsCode {
 	return &e
+}
+
+// PostWebinarsCodeValues returns every known PostWebinarsCode value in schema order.
+func PostWebinarsCodeValues() []PostWebinarsCode {
+	return []PostWebinarsCode{
+		PostWebinarsCodeUnauthorizedCredentials,
+		PostWebinarsCodeAccountInactive,
+		PostWebinarsCodeUnauthorizedScope,
+		PostWebinarsCodeUnauthorizedParams,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -118,6 +192,19 @@ const (
 
 func (e PostWebinarsLifecycleStatus) ToPointer() *PostWebinarsLifecycleStatus {
 	return &e
+}
+
+// PostWebinarsLifecycleStatusValues returns every known PostWebinarsLifecycleStatus value in schema order.
+func PostWebinarsLifecycleStatusValues() []PostWebinarsLifecycleStatus {
+	return []PostWebinarsLifecycleStatus{
+		PostWebinarsLifecycleStatusPending,
+		PostWebinarsLifecycleStatusReady,
+		PostWebinarsLifecycleStatusStarting,
+		PostWebinarsLifecycleStatusStarted,
+		PostWebinarsLifecycleStatusEnded,
+		PostWebinarsLifecycleStatusVodReady,
+		PostWebinarsLifecycleStatusFailed,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -215,13 +302,17 @@ type PostWebinarsResponseBody struct {
 	TimeZone string `json:"time_zone"`
 	// The current lifecycle status of the webinar. This is a read-only, system-managed field that Wistia updates as the event moves through its lifecycle; it cannot be set or changed via the API.
 	LifecycleStatus PostWebinarsLifecycleStatus `json:"lifecycle_status"`
-	// Registration status of the event
+	// Whether attendees must register to join. `published` means registration is on. `unpublished` and `never_published` both mean it is off, and attendees join without registering.
 	RegistrationStatus string `json:"registration_status"`
 	// When the event was created (UTC)
 	CreatedAt time.Time `json:"created_at"`
 	// When the event was last updated (UTC)
 	UpdatedAt time.Time `json:"updated_at"`
-	// Link for the audience to join the event
+	// External URL configured for this webinar, or null if it has none.
+	EmbedLocationURL *string `json:"embed_location_url"`
+	// Full-event embed snippet for the destination page. Included only when the account can embed full webinars.
+	EmbedCode *string `json:"embed_code,omitzero"`
+	// Wistia-hosted audience link, even when an external embed location is configured
 	AudienceLink string `json:"audience_link"`
 	// Link for the host to manage the event
 	HostLink string `json:"host_link"`
@@ -233,6 +324,8 @@ type PostWebinarsResponseBody struct {
 	Folder optionalnullable.OptionalNullable[PostWebinarsFolder] `json:"folder,omitzero"`
 	// The series this webinar belongs to, or null if it is not part of a series
 	Series optionalnullable.OptionalNullable[PostWebinarsSeries] `json:"series,omitzero"`
+	// Hashed ID of the webinar's full event video, or null until the webinar ends and again if that media is deleted. Use it with the media endpoints for the video, captions, transcript and stats. The media may still be processing just after the event ends; check its status.
+	MediaID *string `json:"media_id"`
 	// A cursor for stable pagination based on current `sort_by` order. You can pass this to `cursor[before]` or `cursor[after]` as a parameter to fetch the records before or after this record in the same sort order. This is only populated if records were fetched with `cursor[enabled]`, or `cursor[before]` or `cursor[after]`.
 	Cursor optionalnullable.OptionalNullable[string] `json:"cursor,omitzero"`
 }
@@ -325,6 +418,20 @@ func (p *PostWebinarsResponseBody) GetUpdatedAt() time.Time {
 	return p.UpdatedAt
 }
 
+func (p *PostWebinarsResponseBody) GetEmbedLocationURL() *string {
+	if p == nil {
+		return nil
+	}
+	return p.EmbedLocationURL
+}
+
+func (p *PostWebinarsResponseBody) GetEmbedCode() *string {
+	if p == nil {
+		return nil
+	}
+	return p.EmbedCode
+}
+
 func (p *PostWebinarsResponseBody) GetAudienceLink() string {
 	if p == nil {
 		return ""
@@ -365,6 +472,13 @@ func (p *PostWebinarsResponseBody) GetSeries() optionalnullable.OptionalNullable
 		return nil
 	}
 	return p.Series
+}
+
+func (p *PostWebinarsResponseBody) GetMediaID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.MediaID
 }
 
 func (p *PostWebinarsResponseBody) GetCursor() optionalnullable.OptionalNullable[string] {
