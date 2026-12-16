@@ -35,7 +35,7 @@ func (e *PutWebinarsIDUnprocessableEntityError) Error() string {
 	return string(data)
 }
 
-// PutWebinarsIDForbiddenError - Webinar feature not available
+// PutWebinarsIDForbiddenError - Webinar feature unavailable or permission denied for the requested operation or source image
 type PutWebinarsIDForbiddenError struct {
 	Error_   *string                 `json:"error,omitzero"`
 	HTTPMeta components.HTTPMetadata `json:"-"`
