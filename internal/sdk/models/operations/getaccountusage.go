@@ -6,6 +6,7 @@ package operations
 import (
 	"github.com/wistia/wistia-cli/internal/sdk/models/components"
 	"github.com/wistia/wistia-cli/internal/sdk/sdkinternal/utils"
+	"time"
 )
 
 // GetAccountUsageCode - A machine-readable identifier for the specific authorization failure.
@@ -20,6 +21,16 @@ const (
 
 func (e GetAccountUsageCode) ToPointer() *GetAccountUsageCode {
 	return &e
+}
+
+// GetAccountUsageCodeValues returns every known GetAccountUsageCode value in schema order.
+func GetAccountUsageCodeValues() []GetAccountUsageCode {
+	return []GetAccountUsageCode{
+		GetAccountUsageCodeUnauthorizedCredentials,
+		GetAccountUsageCodeAccountInactive,
+		GetAccountUsageCodeUnauthorizedScope,
+		GetAccountUsageCodeUnauthorizedParams,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -131,6 +142,14 @@ func (e PrimaryResource) ToPointer() *PrimaryResource {
 	return &e
 }
 
+// PrimaryResourceValues returns every known PrimaryResource value in schema order.
+func PrimaryResourceValues() []PrimaryResource {
+	return []PrimaryResource{
+		PrimaryResourceStorage,
+		PrimaryResourceMedia,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PrimaryResource) IsExact() bool {
 	if e != nil {
@@ -142,8 +161,8 @@ func (e *PrimaryResource) IsExact() bool {
 	return false
 }
 
-// GetAccountUsageMedia - Media count and limits
-type GetAccountUsageMedia struct {
+// LimitsMedia - Media count and limits
+type LimitsMedia struct {
 	// Current number of media in the account
 	Count int64 `json:"count"`
 	// Soft media limit (overage billed). Null if no soft limit.
@@ -152,60 +171,85 @@ type GetAccountUsageMedia struct {
 	InflexibleLimit *int64 `json:"inflexible_limit"`
 }
 
-func (g *GetAccountUsageMedia) GetCount() int64 {
-	if g == nil {
+func (l *LimitsMedia) GetCount() int64 {
+	if l == nil {
 		return 0
 	}
-	return g.Count
+	return l.Count
 }
 
-func (g *GetAccountUsageMedia) GetFlexibleLimit() *int64 {
-	if g == nil {
+func (l *LimitsMedia) GetFlexibleLimit() *int64 {
+	if l == nil {
 		return nil
 	}
-	return g.FlexibleLimit
+	return l.FlexibleLimit
 }
 
-func (g *GetAccountUsageMedia) GetInflexibleLimit() *int64 {
-	if g == nil {
+func (l *LimitsMedia) GetInflexibleLimit() *int64 {
+	if l == nil {
 		return nil
 	}
-	return g.InflexibleLimit
+	return l.InflexibleLimit
 }
 
-// Storage usage and limits in bytes (1 GB = 1,000,000,000 bytes)
-type Storage struct {
+// LimitsStorage - Storage usage and limits in bytes (1 GB = 1,000,000,000 bytes)
+type LimitsStorage struct {
 	// Current storage usage in bytes
 	UsedBytes int64 `json:"used_bytes"`
 	// Included storage limit in bytes. Null if unlimited.
 	FlexibleLimitBytes *int64 `json:"flexible_limit_bytes"`
 	// Hard storage cap in bytes. Null if no hard cap.
 	InflexibleLimitBytes *int64 `json:"inflexible_limit_bytes"`
+	// ISO 8601 timestamp when `used_bytes` was last recalculated, for
+	// accounts too large to measure on each request. For an agency, the
+	// oldest such time across the agency and its team accounts. Null when
+	// `used_bytes` is measured at request time, so it is current, or
+	// when storage has never been recalculated.
+	//
+	RecalculatedAt *time.Time `json:"recalculated_at"`
 }
 
-func (s *Storage) GetUsedBytes() int64 {
-	if s == nil {
+func (l LimitsStorage) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(l, "", false)
+}
+
+func (l *LimitsStorage) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (l *LimitsStorage) GetUsedBytes() int64 {
+	if l == nil {
 		return 0
 	}
-	return s.UsedBytes
+	return l.UsedBytes
 }
 
-func (s *Storage) GetFlexibleLimitBytes() *int64 {
-	if s == nil {
+func (l *LimitsStorage) GetFlexibleLimitBytes() *int64 {
+	if l == nil {
 		return nil
 	}
-	return s.FlexibleLimitBytes
+	return l.FlexibleLimitBytes
 }
 
-func (s *Storage) GetInflexibleLimitBytes() *int64 {
-	if s == nil {
+func (l *LimitsStorage) GetInflexibleLimitBytes() *int64 {
+	if l == nil {
 		return nil
 	}
-	return s.InflexibleLimitBytes
+	return l.InflexibleLimitBytes
 }
 
-// Users - Seat (user) usage and limits. Viewers are non-billable and excluded from the billable counts.
-type Users struct {
+func (l *LimitsStorage) GetRecalculatedAt() *time.Time {
+	if l == nil {
+		return nil
+	}
+	return l.RecalculatedAt
+}
+
+// LimitsUsers - Seat (user) usage and limits. Viewers are non-billable and excluded from the billable counts.
+type LimitsUsers struct {
 	// Current number of billable users (seats). For agency accounts this aggregates
 	// distinct users across the parent and team accounts — the count billing compares
 	// against `flexible_limit`. Excludes viewers.
@@ -224,39 +268,39 @@ type Users struct {
 	InflexibleLimit *int64 `json:"inflexible_limit"`
 }
 
-func (u *Users) GetBillableCount() int64 {
-	if u == nil {
+func (l *LimitsUsers) GetBillableCount() int64 {
+	if l == nil {
 		return 0
 	}
-	return u.BillableCount
+	return l.BillableCount
 }
 
-func (u *Users) GetAccountBillableCount() int64 {
-	if u == nil {
+func (l *LimitsUsers) GetAccountBillableCount() int64 {
+	if l == nil {
 		return 0
 	}
-	return u.AccountBillableCount
+	return l.AccountBillableCount
 }
 
-func (u *Users) GetViewersCount() int64 {
-	if u == nil {
+func (l *LimitsUsers) GetViewersCount() int64 {
+	if l == nil {
 		return 0
 	}
-	return u.ViewersCount
+	return l.ViewersCount
 }
 
-func (u *Users) GetFlexibleLimit() *int64 {
-	if u == nil {
+func (l *LimitsUsers) GetFlexibleLimit() *int64 {
+	if l == nil {
 		return nil
 	}
-	return u.FlexibleLimit
+	return l.FlexibleLimit
 }
 
-func (u *Users) GetInflexibleLimit() *int64 {
-	if u == nil {
+func (l *LimitsUsers) GetInflexibleLimit() *int64 {
+	if l == nil {
 		return nil
 	}
-	return u.InflexibleLimit
+	return l.InflexibleLimit
 }
 
 // Period - Whether the bandwidth allowance is tracked monthly or annually
@@ -271,6 +315,14 @@ func (e Period) ToPointer() *Period {
 	return &e
 }
 
+// PeriodValues returns every known Period value in schema order.
+func PeriodValues() []Period {
+	return []Period{
+		PeriodMonthly,
+		PeriodAnnual,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Period) IsExact() bool {
 	if e != nil {
@@ -282,8 +334,8 @@ func (e *Period) IsExact() bool {
 	return false
 }
 
-// Bandwidth usage and limits for the current billing period, in bytes (1 GB = 1,000,000,000 bytes)
-type Bandwidth struct {
+// LimitsBandwidth - Bandwidth usage and limits for the current billing period, in bytes (1 GB = 1,000,000,000 bytes)
+type LimitsBandwidth struct {
 	// Bandwidth used in the current billing period, in bytes
 	UsedBytes int64 `json:"used_bytes"`
 	// Bandwidth limit for the billing period in bytes. Null if unlimited.
@@ -294,32 +346,213 @@ type Bandwidth struct {
 	ResetsAt *string `json:"resets_at"`
 }
 
-func (b *Bandwidth) GetUsedBytes() int64 {
-	if b == nil {
+func (l *LimitsBandwidth) GetUsedBytes() int64 {
+	if l == nil {
 		return 0
 	}
-	return b.UsedBytes
+	return l.UsedBytes
 }
 
-func (b *Bandwidth) GetLimitBytes() *int64 {
-	if b == nil {
+func (l *LimitsBandwidth) GetLimitBytes() *int64 {
+	if l == nil {
 		return nil
 	}
-	return b.LimitBytes
+	return l.LimitBytes
 }
 
-func (b *Bandwidth) GetPeriod() Period {
-	if b == nil {
+func (l *LimitsBandwidth) GetPeriod() Period {
+	if l == nil {
 		return Period("")
 	}
-	return b.Period
+	return l.Period
 }
 
-func (b *Bandwidth) GetResetsAt() *string {
-	if b == nil {
+func (l *LimitsBandwidth) GetResetsAt() *string {
+	if l == nil {
 		return nil
 	}
-	return b.ResetsAt
+	return l.ResetsAt
+}
+
+// Channels - Channel count and limit
+type Channels struct {
+	// Current number of channels in the account
+	Count int64 `json:"count"`
+	// Most channels the account can have. Null if unlimited.
+	Limit *int64 `json:"limit"`
+}
+
+func (c *Channels) GetCount() int64 {
+	if c == nil {
+		return 0
+	}
+	return c.Count
+}
+
+func (c *Channels) GetLimit() *int64 {
+	if c == nil {
+		return nil
+	}
+	return c.Limit
+}
+
+// CustomDomains - Custom domain usage and limit
+type CustomDomains struct {
+	// Current number of custom domains in use
+	InUseCount int64 `json:"in_use_count"`
+	// Most custom domains the account can use. Null if unlimited.
+	Limit *int64 `json:"limit"`
+}
+
+func (c *CustomDomains) GetInUseCount() int64 {
+	if c == nil {
+		return 0
+	}
+	return c.InUseCount
+}
+
+func (c *CustomDomains) GetLimit() *int64 {
+	if c == nil {
+		return nil
+	}
+	return c.Limit
+}
+
+// LiveEvents - Limits that apply to each live event separately. Usage beyond them is
+// billed at the live event rates in `overage_rates`, where the plan has them.
+type LiveEvents struct {
+	// Minutes included in each live event. Null if no limit.
+	MinutesLimitPerEvent *int64 `json:"minutes_limit_per_event"`
+	// Attendees included in each live event. Null if no limit.
+	AttendeesLimitPerEvent *int64 `json:"attendees_limit_per_event"`
+}
+
+func (l *LiveEvents) GetMinutesLimitPerEvent() *int64 {
+	if l == nil {
+		return nil
+	}
+	return l.MinutesLimitPerEvent
+}
+
+func (l *LiveEvents) GetAttendeesLimitPerEvent() *int64 {
+	if l == nil {
+		return nil
+	}
+	return l.AttendeesLimitPerEvent
+}
+
+// Dubbing minutes
+type Dubbing struct {
+	// Minutes of dubbing used in the current billing period
+	UsedMinutes int64 `json:"used_minutes"`
+	// Dubbing minutes included each billing period. Minutes beyond them
+	// are billed at the `dub` rate. Null if none are included.
+	//
+	IncludedMinutes *int64 `json:"included_minutes"`
+}
+
+func (d *Dubbing) GetUsedMinutes() int64 {
+	if d == nil {
+		return 0
+	}
+	return d.UsedMinutes
+}
+
+func (d *Dubbing) GetIncludedMinutes() *int64 {
+	if d == nil {
+		return nil
+	}
+	return d.IncludedMinutes
+}
+
+// LocalizationTextTranslation - Text translation minutes
+type LocalizationTextTranslation struct {
+	// Minutes of text translation used in the current billing period
+	UsedMinutes int64 `json:"used_minutes"`
+	// Text translation minutes included each billing period. Null if none are included.
+	IncludedMinutes *int64 `json:"included_minutes"`
+}
+
+func (l *LocalizationTextTranslation) GetUsedMinutes() int64 {
+	if l == nil {
+		return 0
+	}
+	return l.UsedMinutes
+}
+
+func (l *LocalizationTextTranslation) GetIncludedMinutes() *int64 {
+	if l == nil {
+		return nil
+	}
+	return l.IncludedMinutes
+}
+
+// AudioDescription - Audio description minutes
+type AudioDescription struct {
+	// Minutes of audio description used in the current billing period
+	UsedMinutes int64 `json:"used_minutes"`
+}
+
+func (a *AudioDescription) GetUsedMinutes() int64 {
+	if a == nil {
+		return 0
+	}
+	return a.UsedMinutes
+}
+
+// ProfessionalCaptions - Professional (human-reviewed) caption minutes
+type ProfessionalCaptions struct {
+	// Minutes of professional captions used in the current billing period
+	UsedMinutes int64 `json:"used_minutes"`
+}
+
+func (p *ProfessionalCaptions) GetUsedMinutes() int64 {
+	if p == nil {
+		return 0
+	}
+	return p.UsedMinutes
+}
+
+// Localization - Minutes of dubbing, text translation, audio description, and professional
+// captions used in the current billing period. Null when the account pays
+// for these with Credits: use get-credit-balance for Credit usage instead.
+type Localization struct {
+	// Dubbing minutes
+	Dubbing Dubbing `json:"dubbing"`
+	// Text translation minutes
+	TextTranslation LocalizationTextTranslation `json:"text_translation"`
+	// Audio description minutes
+	AudioDescription AudioDescription `json:"audio_description"`
+	// Professional (human-reviewed) caption minutes
+	ProfessionalCaptions ProfessionalCaptions `json:"professional_captions"`
+}
+
+func (l *Localization) GetDubbing() Dubbing {
+	if l == nil {
+		return Dubbing{}
+	}
+	return l.Dubbing
+}
+
+func (l *Localization) GetTextTranslation() LocalizationTextTranslation {
+	if l == nil {
+		return LocalizationTextTranslation{}
+	}
+	return l.TextTranslation
+}
+
+func (l *Localization) GetAudioDescription() AudioDescription {
+	if l == nil {
+		return AudioDescription{}
+	}
+	return l.AudioDescription
+}
+
+func (l *Localization) GetProfessionalCaptions() ProfessionalCaptions {
+	if l == nil {
+		return ProfessionalCaptions{}
+	}
+	return l.ProfessionalCaptions
 }
 
 // Limits - Usage and limit data. Null when the authenticated contact does not have
@@ -328,13 +561,26 @@ type Limits struct {
 	// The primary resource type for this plan's limits — "storage" for standard plans, "media" for legacy plans
 	PrimaryResource PrimaryResource `json:"primary_resource"`
 	// Media count and limits
-	Media GetAccountUsageMedia `json:"media"`
+	Media LimitsMedia `json:"media"`
 	// Storage usage and limits in bytes (1 GB = 1,000,000,000 bytes)
-	Storage Storage `json:"storage"`
+	Storage LimitsStorage `json:"storage"`
 	// Seat (user) usage and limits. Viewers are non-billable and excluded from the billable counts.
-	Users Users `json:"users"`
+	Users LimitsUsers `json:"users"`
 	// Bandwidth usage and limits for the current billing period, in bytes (1 GB = 1,000,000,000 bytes)
-	Bandwidth Bandwidth `json:"bandwidth"`
+	Bandwidth LimitsBandwidth `json:"bandwidth"`
+	// Channel count and limit
+	Channels Channels `json:"channels"`
+	// Custom domain usage and limit
+	CustomDomains CustomDomains `json:"custom_domains"`
+	// Limits that apply to each live event separately. Usage beyond them is
+	// billed at the live event rates in `overage_rates`, where the plan has them.
+	//
+	LiveEvents LiveEvents `json:"live_events"`
+	// Minutes of dubbing, text translation, audio description, and professional
+	// captions used in the current billing period. Null when the account pays
+	// for these with Credits: use get-credit-balance for Credit usage instead.
+	//
+	Localization *Localization `json:"localization"`
 }
 
 func (l *Limits) GetPrimaryResource() PrimaryResource {
@@ -344,32 +590,1318 @@ func (l *Limits) GetPrimaryResource() PrimaryResource {
 	return l.PrimaryResource
 }
 
-func (l *Limits) GetMedia() GetAccountUsageMedia {
+func (l *Limits) GetMedia() LimitsMedia {
 	if l == nil {
-		return GetAccountUsageMedia{}
+		return LimitsMedia{}
 	}
 	return l.Media
 }
 
-func (l *Limits) GetStorage() Storage {
+func (l *Limits) GetStorage() LimitsStorage {
 	if l == nil {
-		return Storage{}
+		return LimitsStorage{}
 	}
 	return l.Storage
 }
 
-func (l *Limits) GetUsers() Users {
+func (l *Limits) GetUsers() LimitsUsers {
 	if l == nil {
-		return Users{}
+		return LimitsUsers{}
 	}
 	return l.Users
 }
 
-func (l *Limits) GetBandwidth() Bandwidth {
+func (l *Limits) GetBandwidth() LimitsBandwidth {
 	if l == nil {
-		return Bandwidth{}
+		return LimitsBandwidth{}
 	}
 	return l.Bandwidth
+}
+
+func (l *Limits) GetChannels() Channels {
+	if l == nil {
+		return Channels{}
+	}
+	return l.Channels
+}
+
+func (l *Limits) GetCustomDomains() CustomDomains {
+	if l == nil {
+		return CustomDomains{}
+	}
+	return l.CustomDomains
+}
+
+func (l *Limits) GetLiveEvents() LiveEvents {
+	if l == nil {
+		return LiveEvents{}
+	}
+	return l.LiveEvents
+}
+
+func (l *Limits) GetLocalization() *Localization {
+	if l == nil {
+		return nil
+	}
+	return l.Localization
+}
+
+// BandwidthUnit - Unit of the price, either US dollars or Credits.
+type BandwidthUnit string
+
+const (
+	BandwidthUnitUsd     BandwidthUnit = "usd"
+	BandwidthUnitCredits BandwidthUnit = "credits"
+)
+
+func (e BandwidthUnit) ToPointer() *BandwidthUnit {
+	return &e
+}
+
+// BandwidthUnitValues returns every known BandwidthUnit value in schema order.
+func BandwidthUnitValues() []BandwidthUnit {
+	return []BandwidthUnit{
+		BandwidthUnitUsd,
+		BandwidthUnitCredits,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *BandwidthUnit) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "usd", "credits":
+			return true
+		}
+	}
+	return false
+}
+
+// BandwidthPer - What one price buys.
+type BandwidthPer string
+
+const (
+	BandwidthPerMinute      BandwidthPer = "minute"
+	BandwidthPerTranslation BandwidthPer = "translation"
+	BandwidthPerGb          BandwidthPer = "gb"
+	BandwidthPerMedia       BandwidthPer = "media"
+	BandwidthPerUser        BandwidthPer = "user"
+	BandwidthPerAttendee    BandwidthPer = "attendee"
+)
+
+func (e BandwidthPer) ToPointer() *BandwidthPer {
+	return &e
+}
+
+// BandwidthPerValues returns every known BandwidthPer value in schema order.
+func BandwidthPerValues() []BandwidthPer {
+	return []BandwidthPer{
+		BandwidthPerMinute,
+		BandwidthPerTranslation,
+		BandwidthPerGb,
+		BandwidthPerMedia,
+		BandwidthPerUser,
+		BandwidthPerAttendee,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *BandwidthPer) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "minute", "translation", "gb", "media", "user", "attendee":
+			return true
+		}
+	}
+	return false
+}
+
+// OverageRatesBandwidth - An exact rate for one paid action, with its billing unit.
+type OverageRatesBandwidth struct {
+	// Exact price for one `per`, encoded as a decimal string.
+	Price string `json:"price"`
+	// Unit of the price, either US dollars or Credits.
+	Unit BandwidthUnit `json:"unit"`
+	// What one price buys.
+	Per BandwidthPer `json:"per"`
+}
+
+func (o *OverageRatesBandwidth) GetPrice() string {
+	if o == nil {
+		return ""
+	}
+	return o.Price
+}
+
+func (o *OverageRatesBandwidth) GetUnit() BandwidthUnit {
+	if o == nil {
+		return BandwidthUnit("")
+	}
+	return o.Unit
+}
+
+func (o *OverageRatesBandwidth) GetPer() BandwidthPer {
+	if o == nil {
+		return BandwidthPer("")
+	}
+	return o.Per
+}
+
+// StorageUnit - Unit of the price, either US dollars or Credits.
+type StorageUnit string
+
+const (
+	StorageUnitUsd     StorageUnit = "usd"
+	StorageUnitCredits StorageUnit = "credits"
+)
+
+func (e StorageUnit) ToPointer() *StorageUnit {
+	return &e
+}
+
+// StorageUnitValues returns every known StorageUnit value in schema order.
+func StorageUnitValues() []StorageUnit {
+	return []StorageUnit{
+		StorageUnitUsd,
+		StorageUnitCredits,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *StorageUnit) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "usd", "credits":
+			return true
+		}
+	}
+	return false
+}
+
+// StoragePer - What one price buys.
+type StoragePer string
+
+const (
+	StoragePerMinute      StoragePer = "minute"
+	StoragePerTranslation StoragePer = "translation"
+	StoragePerGb          StoragePer = "gb"
+	StoragePerMedia       StoragePer = "media"
+	StoragePerUser        StoragePer = "user"
+	StoragePerAttendee    StoragePer = "attendee"
+)
+
+func (e StoragePer) ToPointer() *StoragePer {
+	return &e
+}
+
+// StoragePerValues returns every known StoragePer value in schema order.
+func StoragePerValues() []StoragePer {
+	return []StoragePer{
+		StoragePerMinute,
+		StoragePerTranslation,
+		StoragePerGb,
+		StoragePerMedia,
+		StoragePerUser,
+		StoragePerAttendee,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *StoragePer) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "minute", "translation", "gb", "media", "user", "attendee":
+			return true
+		}
+	}
+	return false
+}
+
+// OverageRatesStorage - An exact rate for one paid action, with its billing unit.
+type OverageRatesStorage struct {
+	// Exact price for one `per`, encoded as a decimal string.
+	Price string `json:"price"`
+	// Unit of the price, either US dollars or Credits.
+	Unit StorageUnit `json:"unit"`
+	// What one price buys.
+	Per StoragePer `json:"per"`
+}
+
+func (o *OverageRatesStorage) GetPrice() string {
+	if o == nil {
+		return ""
+	}
+	return o.Price
+}
+
+func (o *OverageRatesStorage) GetUnit() StorageUnit {
+	if o == nil {
+		return StorageUnit("")
+	}
+	return o.Unit
+}
+
+func (o *OverageRatesStorage) GetPer() StoragePer {
+	if o == nil {
+		return StoragePer("")
+	}
+	return o.Per
+}
+
+// MediaUnit - Unit of the price, either US dollars or Credits.
+type MediaUnit string
+
+const (
+	MediaUnitUsd     MediaUnit = "usd"
+	MediaUnitCredits MediaUnit = "credits"
+)
+
+func (e MediaUnit) ToPointer() *MediaUnit {
+	return &e
+}
+
+// MediaUnitValues returns every known MediaUnit value in schema order.
+func MediaUnitValues() []MediaUnit {
+	return []MediaUnit{
+		MediaUnitUsd,
+		MediaUnitCredits,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *MediaUnit) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "usd", "credits":
+			return true
+		}
+	}
+	return false
+}
+
+// MediaPer - What one price buys.
+type MediaPer string
+
+const (
+	MediaPerMinute      MediaPer = "minute"
+	MediaPerTranslation MediaPer = "translation"
+	MediaPerGb          MediaPer = "gb"
+	MediaPerMedia       MediaPer = "media"
+	MediaPerUser        MediaPer = "user"
+	MediaPerAttendee    MediaPer = "attendee"
+)
+
+func (e MediaPer) ToPointer() *MediaPer {
+	return &e
+}
+
+// MediaPerValues returns every known MediaPer value in schema order.
+func MediaPerValues() []MediaPer {
+	return []MediaPer{
+		MediaPerMinute,
+		MediaPerTranslation,
+		MediaPerGb,
+		MediaPerMedia,
+		MediaPerUser,
+		MediaPerAttendee,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *MediaPer) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "minute", "translation", "gb", "media", "user", "attendee":
+			return true
+		}
+	}
+	return false
+}
+
+// OverageRatesMedia - An exact rate for one paid action, with its billing unit.
+type OverageRatesMedia struct {
+	// Exact price for one `per`, encoded as a decimal string.
+	Price string `json:"price"`
+	// Unit of the price, either US dollars or Credits.
+	Unit MediaUnit `json:"unit"`
+	// What one price buys.
+	Per MediaPer `json:"per"`
+}
+
+func (o *OverageRatesMedia) GetPrice() string {
+	if o == nil {
+		return ""
+	}
+	return o.Price
+}
+
+func (o *OverageRatesMedia) GetUnit() MediaUnit {
+	if o == nil {
+		return MediaUnit("")
+	}
+	return o.Unit
+}
+
+func (o *OverageRatesMedia) GetPer() MediaPer {
+	if o == nil {
+		return MediaPer("")
+	}
+	return o.Per
+}
+
+// UsersUnit - Unit of the price, either US dollars or Credits.
+type UsersUnit string
+
+const (
+	UsersUnitUsd     UsersUnit = "usd"
+	UsersUnitCredits UsersUnit = "credits"
+)
+
+func (e UsersUnit) ToPointer() *UsersUnit {
+	return &e
+}
+
+// UsersUnitValues returns every known UsersUnit value in schema order.
+func UsersUnitValues() []UsersUnit {
+	return []UsersUnit{
+		UsersUnitUsd,
+		UsersUnitCredits,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *UsersUnit) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "usd", "credits":
+			return true
+		}
+	}
+	return false
+}
+
+// UsersPer - What one price buys.
+type UsersPer string
+
+const (
+	UsersPerMinute      UsersPer = "minute"
+	UsersPerTranslation UsersPer = "translation"
+	UsersPerGb          UsersPer = "gb"
+	UsersPerMedia       UsersPer = "media"
+	UsersPerUser        UsersPer = "user"
+	UsersPerAttendee    UsersPer = "attendee"
+)
+
+func (e UsersPer) ToPointer() *UsersPer {
+	return &e
+}
+
+// UsersPerValues returns every known UsersPer value in schema order.
+func UsersPerValues() []UsersPer {
+	return []UsersPer{
+		UsersPerMinute,
+		UsersPerTranslation,
+		UsersPerGb,
+		UsersPerMedia,
+		UsersPerUser,
+		UsersPerAttendee,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *UsersPer) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "minute", "translation", "gb", "media", "user", "attendee":
+			return true
+		}
+	}
+	return false
+}
+
+// OverageRatesUsers - An exact rate for one paid action, with its billing unit.
+type OverageRatesUsers struct {
+	// Exact price for one `per`, encoded as a decimal string.
+	Price string `json:"price"`
+	// Unit of the price, either US dollars or Credits.
+	Unit UsersUnit `json:"unit"`
+	// What one price buys.
+	Per UsersPer `json:"per"`
+}
+
+func (o *OverageRatesUsers) GetPrice() string {
+	if o == nil {
+		return ""
+	}
+	return o.Price
+}
+
+func (o *OverageRatesUsers) GetUnit() UsersUnit {
+	if o == nil {
+		return UsersUnit("")
+	}
+	return o.Unit
+}
+
+func (o *OverageRatesUsers) GetPer() UsersPer {
+	if o == nil {
+		return UsersPer("")
+	}
+	return o.Per
+}
+
+// LiveEventMinutesUnit - Unit of the price, either US dollars or Credits.
+type LiveEventMinutesUnit string
+
+const (
+	LiveEventMinutesUnitUsd     LiveEventMinutesUnit = "usd"
+	LiveEventMinutesUnitCredits LiveEventMinutesUnit = "credits"
+)
+
+func (e LiveEventMinutesUnit) ToPointer() *LiveEventMinutesUnit {
+	return &e
+}
+
+// LiveEventMinutesUnitValues returns every known LiveEventMinutesUnit value in schema order.
+func LiveEventMinutesUnitValues() []LiveEventMinutesUnit {
+	return []LiveEventMinutesUnit{
+		LiveEventMinutesUnitUsd,
+		LiveEventMinutesUnitCredits,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *LiveEventMinutesUnit) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "usd", "credits":
+			return true
+		}
+	}
+	return false
+}
+
+// LiveEventMinutesPer - What one price buys.
+type LiveEventMinutesPer string
+
+const (
+	LiveEventMinutesPerMinute      LiveEventMinutesPer = "minute"
+	LiveEventMinutesPerTranslation LiveEventMinutesPer = "translation"
+	LiveEventMinutesPerGb          LiveEventMinutesPer = "gb"
+	LiveEventMinutesPerMedia       LiveEventMinutesPer = "media"
+	LiveEventMinutesPerUser        LiveEventMinutesPer = "user"
+	LiveEventMinutesPerAttendee    LiveEventMinutesPer = "attendee"
+)
+
+func (e LiveEventMinutesPer) ToPointer() *LiveEventMinutesPer {
+	return &e
+}
+
+// LiveEventMinutesPerValues returns every known LiveEventMinutesPer value in schema order.
+func LiveEventMinutesPerValues() []LiveEventMinutesPer {
+	return []LiveEventMinutesPer{
+		LiveEventMinutesPerMinute,
+		LiveEventMinutesPerTranslation,
+		LiveEventMinutesPerGb,
+		LiveEventMinutesPerMedia,
+		LiveEventMinutesPerUser,
+		LiveEventMinutesPerAttendee,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *LiveEventMinutesPer) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "minute", "translation", "gb", "media", "user", "attendee":
+			return true
+		}
+	}
+	return false
+}
+
+// LiveEventMinutes - An exact rate for one paid action, with its billing unit.
+type LiveEventMinutes struct {
+	// Exact price for one `per`, encoded as a decimal string.
+	Price string `json:"price"`
+	// Unit of the price, either US dollars or Credits.
+	Unit LiveEventMinutesUnit `json:"unit"`
+	// What one price buys.
+	Per LiveEventMinutesPer `json:"per"`
+}
+
+func (l *LiveEventMinutes) GetPrice() string {
+	if l == nil {
+		return ""
+	}
+	return l.Price
+}
+
+func (l *LiveEventMinutes) GetUnit() LiveEventMinutesUnit {
+	if l == nil {
+		return LiveEventMinutesUnit("")
+	}
+	return l.Unit
+}
+
+func (l *LiveEventMinutes) GetPer() LiveEventMinutesPer {
+	if l == nil {
+		return LiveEventMinutesPer("")
+	}
+	return l.Per
+}
+
+// LiveEventAttendeesUnit - Unit of the price, either US dollars or Credits.
+type LiveEventAttendeesUnit string
+
+const (
+	LiveEventAttendeesUnitUsd     LiveEventAttendeesUnit = "usd"
+	LiveEventAttendeesUnitCredits LiveEventAttendeesUnit = "credits"
+)
+
+func (e LiveEventAttendeesUnit) ToPointer() *LiveEventAttendeesUnit {
+	return &e
+}
+
+// LiveEventAttendeesUnitValues returns every known LiveEventAttendeesUnit value in schema order.
+func LiveEventAttendeesUnitValues() []LiveEventAttendeesUnit {
+	return []LiveEventAttendeesUnit{
+		LiveEventAttendeesUnitUsd,
+		LiveEventAttendeesUnitCredits,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *LiveEventAttendeesUnit) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "usd", "credits":
+			return true
+		}
+	}
+	return false
+}
+
+// LiveEventAttendeesPer - What one price buys.
+type LiveEventAttendeesPer string
+
+const (
+	LiveEventAttendeesPerMinute      LiveEventAttendeesPer = "minute"
+	LiveEventAttendeesPerTranslation LiveEventAttendeesPer = "translation"
+	LiveEventAttendeesPerGb          LiveEventAttendeesPer = "gb"
+	LiveEventAttendeesPerMedia       LiveEventAttendeesPer = "media"
+	LiveEventAttendeesPerUser        LiveEventAttendeesPer = "user"
+	LiveEventAttendeesPerAttendee    LiveEventAttendeesPer = "attendee"
+)
+
+func (e LiveEventAttendeesPer) ToPointer() *LiveEventAttendeesPer {
+	return &e
+}
+
+// LiveEventAttendeesPerValues returns every known LiveEventAttendeesPer value in schema order.
+func LiveEventAttendeesPerValues() []LiveEventAttendeesPer {
+	return []LiveEventAttendeesPer{
+		LiveEventAttendeesPerMinute,
+		LiveEventAttendeesPerTranslation,
+		LiveEventAttendeesPerGb,
+		LiveEventAttendeesPerMedia,
+		LiveEventAttendeesPerUser,
+		LiveEventAttendeesPerAttendee,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *LiveEventAttendeesPer) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "minute", "translation", "gb", "media", "user", "attendee":
+			return true
+		}
+	}
+	return false
+}
+
+// LiveEventAttendees - An exact rate for one paid action, with its billing unit.
+type LiveEventAttendees struct {
+	// Exact price for one `per`, encoded as a decimal string.
+	Price string `json:"price"`
+	// Unit of the price, either US dollars or Credits.
+	Unit LiveEventAttendeesUnit `json:"unit"`
+	// What one price buys.
+	Per LiveEventAttendeesPer `json:"per"`
+}
+
+func (l *LiveEventAttendees) GetPrice() string {
+	if l == nil {
+		return ""
+	}
+	return l.Price
+}
+
+func (l *LiveEventAttendees) GetUnit() LiveEventAttendeesUnit {
+	if l == nil {
+		return LiveEventAttendeesUnit("")
+	}
+	return l.Unit
+}
+
+func (l *LiveEventAttendees) GetPer() LiveEventAttendeesPer {
+	if l == nil {
+		return LiveEventAttendeesPer("")
+	}
+	return l.Per
+}
+
+// OverageRates - What the account pays, in US dollars before tax, for usage beyond what its
+// plan includes. Each rate is null when the account isn't billed that way.
+// Null when the authenticated contact does not have billing visibility (i.e.
+// is not an account owner or manager).
+type OverageRates struct {
+	// Rate per GB of bandwidth beyond `limits.bandwidth.limit_bytes`. Doesn't
+	// apply when that limit is null.
+	//
+	Bandwidth *OverageRatesBandwidth `json:"bandwidth"`
+	// Rate per GB of storage beyond `limits.storage.flexible_limit_bytes`. Null
+	// when the account isn't billed per GB for extra storage, such as plans
+	// that bill extra storage in blocks or by graduated tiers.
+	//
+	Storage *OverageRatesStorage `json:"storage"`
+	// Rate per media beyond `limits.media.flexible_limit`. Null when the plan
+	// has no single media overage rate, such as plans with tiered media pricing.
+	//
+	Media *OverageRatesMedia `json:"media"`
+	// Monthly rate per seat beyond `limits.users.flexible_limit`. Null when that
+	// limit is null, since extra seats aren't billed then.
+	//
+	Users *OverageRatesUsers `json:"users"`
+	// Rate per minute a live event runs beyond `limits.live_events.minutes_limit_per_event`.
+	// Null when the plan has no live event minute overage, or the account is never billed for it, such as free accounts.
+	//
+	LiveEventMinutes *LiveEventMinutes `json:"live_event_minutes"`
+	// Rate per attendee of a live event beyond `limits.live_events.attendees_limit_per_event`.
+	// Null when the plan has no live event attendee overage, or the account is never billed for it, such as free accounts.
+	//
+	LiveEventAttendees *LiveEventAttendees `json:"live_event_attendees"`
+}
+
+func (o *OverageRates) GetBandwidth() *OverageRatesBandwidth {
+	if o == nil {
+		return nil
+	}
+	return o.Bandwidth
+}
+
+func (o *OverageRates) GetStorage() *OverageRatesStorage {
+	if o == nil {
+		return nil
+	}
+	return o.Storage
+}
+
+func (o *OverageRates) GetMedia() *OverageRatesMedia {
+	if o == nil {
+		return nil
+	}
+	return o.Media
+}
+
+func (o *OverageRates) GetUsers() *OverageRatesUsers {
+	if o == nil {
+		return nil
+	}
+	return o.Users
+}
+
+func (o *OverageRates) GetLiveEventMinutes() *LiveEventMinutes {
+	if o == nil {
+		return nil
+	}
+	return o.LiveEventMinutes
+}
+
+func (o *OverageRates) GetLiveEventAttendees() *LiveEventAttendees {
+	if o == nil {
+		return nil
+	}
+	return o.LiveEventAttendees
+}
+
+// AutomatedCaptionsUnit - Unit of the price, either US dollars or Credits.
+type AutomatedCaptionsUnit string
+
+const (
+	AutomatedCaptionsUnitUsd     AutomatedCaptionsUnit = "usd"
+	AutomatedCaptionsUnitCredits AutomatedCaptionsUnit = "credits"
+)
+
+func (e AutomatedCaptionsUnit) ToPointer() *AutomatedCaptionsUnit {
+	return &e
+}
+
+// AutomatedCaptionsUnitValues returns every known AutomatedCaptionsUnit value in schema order.
+func AutomatedCaptionsUnitValues() []AutomatedCaptionsUnit {
+	return []AutomatedCaptionsUnit{
+		AutomatedCaptionsUnitUsd,
+		AutomatedCaptionsUnitCredits,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AutomatedCaptionsUnit) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "usd", "credits":
+			return true
+		}
+	}
+	return false
+}
+
+// AutomatedCaptionsPer - What one price buys.
+type AutomatedCaptionsPer string
+
+const (
+	AutomatedCaptionsPerMinute      AutomatedCaptionsPer = "minute"
+	AutomatedCaptionsPerTranslation AutomatedCaptionsPer = "translation"
+	AutomatedCaptionsPerGb          AutomatedCaptionsPer = "gb"
+	AutomatedCaptionsPerMedia       AutomatedCaptionsPer = "media"
+	AutomatedCaptionsPerUser        AutomatedCaptionsPer = "user"
+	AutomatedCaptionsPerAttendee    AutomatedCaptionsPer = "attendee"
+)
+
+func (e AutomatedCaptionsPer) ToPointer() *AutomatedCaptionsPer {
+	return &e
+}
+
+// AutomatedCaptionsPerValues returns every known AutomatedCaptionsPer value in schema order.
+func AutomatedCaptionsPerValues() []AutomatedCaptionsPer {
+	return []AutomatedCaptionsPer{
+		AutomatedCaptionsPerMinute,
+		AutomatedCaptionsPerTranslation,
+		AutomatedCaptionsPerGb,
+		AutomatedCaptionsPerMedia,
+		AutomatedCaptionsPerUser,
+		AutomatedCaptionsPerAttendee,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AutomatedCaptionsPer) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "minute", "translation", "gb", "media", "user", "attendee":
+			return true
+		}
+	}
+	return false
+}
+
+// AutomatedCaptions - Rate for computer-generated English captions, per minute of the source
+// media, always in US dollars. A price of `0.0` means the plan includes
+// them.
+type AutomatedCaptions struct {
+	// Exact price for one `per`, encoded as a decimal string.
+	Price string `json:"price"`
+	// Unit of the price, either US dollars or Credits.
+	Unit AutomatedCaptionsUnit `json:"unit"`
+	// What one price buys.
+	Per AutomatedCaptionsPer `json:"per"`
+}
+
+func (a *AutomatedCaptions) GetPrice() string {
+	if a == nil {
+		return ""
+	}
+	return a.Price
+}
+
+func (a *AutomatedCaptions) GetUnit() AutomatedCaptionsUnit {
+	if a == nil {
+		return AutomatedCaptionsUnit("")
+	}
+	return a.Unit
+}
+
+func (a *AutomatedCaptions) GetPer() AutomatedCaptionsPer {
+	if a == nil {
+		return AutomatedCaptionsPer("")
+	}
+	return a.Per
+}
+
+// HumanCaptionsUnit - Unit of the price, either US dollars or Credits.
+type HumanCaptionsUnit string
+
+const (
+	HumanCaptionsUnitUsd     HumanCaptionsUnit = "usd"
+	HumanCaptionsUnitCredits HumanCaptionsUnit = "credits"
+)
+
+func (e HumanCaptionsUnit) ToPointer() *HumanCaptionsUnit {
+	return &e
+}
+
+// HumanCaptionsUnitValues returns every known HumanCaptionsUnit value in schema order.
+func HumanCaptionsUnitValues() []HumanCaptionsUnit {
+	return []HumanCaptionsUnit{
+		HumanCaptionsUnitUsd,
+		HumanCaptionsUnitCredits,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *HumanCaptionsUnit) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "usd", "credits":
+			return true
+		}
+	}
+	return false
+}
+
+// HumanCaptionsPer - What one price buys.
+type HumanCaptionsPer string
+
+const (
+	HumanCaptionsPerMinute      HumanCaptionsPer = "minute"
+	HumanCaptionsPerTranslation HumanCaptionsPer = "translation"
+	HumanCaptionsPerGb          HumanCaptionsPer = "gb"
+	HumanCaptionsPerMedia       HumanCaptionsPer = "media"
+	HumanCaptionsPerUser        HumanCaptionsPer = "user"
+	HumanCaptionsPerAttendee    HumanCaptionsPer = "attendee"
+)
+
+func (e HumanCaptionsPer) ToPointer() *HumanCaptionsPer {
+	return &e
+}
+
+// HumanCaptionsPerValues returns every known HumanCaptionsPer value in schema order.
+func HumanCaptionsPerValues() []HumanCaptionsPer {
+	return []HumanCaptionsPer{
+		HumanCaptionsPerMinute,
+		HumanCaptionsPerTranslation,
+		HumanCaptionsPerGb,
+		HumanCaptionsPerMedia,
+		HumanCaptionsPerUser,
+		HumanCaptionsPerAttendee,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *HumanCaptionsPer) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "minute", "translation", "gb", "media", "user", "attendee":
+			return true
+		}
+	}
+	return false
+}
+
+// HumanCaptions - Rate for human-reviewed English captions with standard turnaround, per
+// minute of the source media. A Credit rate counts whole minutes, rounded
+// up.
+type HumanCaptions struct {
+	// Exact price for one `per`, encoded as a decimal string.
+	Price string `json:"price"`
+	// Unit of the price, either US dollars or Credits.
+	Unit HumanCaptionsUnit `json:"unit"`
+	// What one price buys.
+	Per HumanCaptionsPer `json:"per"`
+}
+
+func (h *HumanCaptions) GetPrice() string {
+	if h == nil {
+		return ""
+	}
+	return h.Price
+}
+
+func (h *HumanCaptions) GetUnit() HumanCaptionsUnit {
+	if h == nil {
+		return HumanCaptionsUnit("")
+	}
+	return h.Unit
+}
+
+func (h *HumanCaptions) GetPer() HumanCaptionsPer {
+	if h == nil {
+		return HumanCaptionsPer("")
+	}
+	return h.Per
+}
+
+// RushHumanCaptionsUnit - Unit of the price, either US dollars or Credits.
+type RushHumanCaptionsUnit string
+
+const (
+	RushHumanCaptionsUnitUsd     RushHumanCaptionsUnit = "usd"
+	RushHumanCaptionsUnitCredits RushHumanCaptionsUnit = "credits"
+)
+
+func (e RushHumanCaptionsUnit) ToPointer() *RushHumanCaptionsUnit {
+	return &e
+}
+
+// RushHumanCaptionsUnitValues returns every known RushHumanCaptionsUnit value in schema order.
+func RushHumanCaptionsUnitValues() []RushHumanCaptionsUnit {
+	return []RushHumanCaptionsUnit{
+		RushHumanCaptionsUnitUsd,
+		RushHumanCaptionsUnitCredits,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *RushHumanCaptionsUnit) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "usd", "credits":
+			return true
+		}
+	}
+	return false
+}
+
+// RushHumanCaptionsPer - What one price buys.
+type RushHumanCaptionsPer string
+
+const (
+	RushHumanCaptionsPerMinute      RushHumanCaptionsPer = "minute"
+	RushHumanCaptionsPerTranslation RushHumanCaptionsPer = "translation"
+	RushHumanCaptionsPerGb          RushHumanCaptionsPer = "gb"
+	RushHumanCaptionsPerMedia       RushHumanCaptionsPer = "media"
+	RushHumanCaptionsPerUser        RushHumanCaptionsPer = "user"
+	RushHumanCaptionsPerAttendee    RushHumanCaptionsPer = "attendee"
+)
+
+func (e RushHumanCaptionsPer) ToPointer() *RushHumanCaptionsPer {
+	return &e
+}
+
+// RushHumanCaptionsPerValues returns every known RushHumanCaptionsPer value in schema order.
+func RushHumanCaptionsPerValues() []RushHumanCaptionsPer {
+	return []RushHumanCaptionsPer{
+		RushHumanCaptionsPerMinute,
+		RushHumanCaptionsPerTranslation,
+		RushHumanCaptionsPerGb,
+		RushHumanCaptionsPerMedia,
+		RushHumanCaptionsPerUser,
+		RushHumanCaptionsPerAttendee,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *RushHumanCaptionsPer) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "minute", "translation", "gb", "media", "user", "attendee":
+			return true
+		}
+	}
+	return false
+}
+
+// RushHumanCaptions - Rate for human-reviewed English captions with one-business-day
+// turnaround, per minute of the source media. A Credit rate counts whole
+// minutes, rounded up.
+type RushHumanCaptions struct {
+	// Exact price for one `per`, encoded as a decimal string.
+	Price string `json:"price"`
+	// Unit of the price, either US dollars or Credits.
+	Unit RushHumanCaptionsUnit `json:"unit"`
+	// What one price buys.
+	Per RushHumanCaptionsPer `json:"per"`
+}
+
+func (r *RushHumanCaptions) GetPrice() string {
+	if r == nil {
+		return ""
+	}
+	return r.Price
+}
+
+func (r *RushHumanCaptions) GetUnit() RushHumanCaptionsUnit {
+	if r == nil {
+		return RushHumanCaptionsUnit("")
+	}
+	return r.Unit
+}
+
+func (r *RushHumanCaptions) GetPer() RushHumanCaptionsPer {
+	if r == nil {
+		return RushHumanCaptionsPer("")
+	}
+	return r.Per
+}
+
+// DubUnit - Unit of the price, either US dollars or Credits.
+type DubUnit string
+
+const (
+	DubUnitUsd     DubUnit = "usd"
+	DubUnitCredits DubUnit = "credits"
+)
+
+func (e DubUnit) ToPointer() *DubUnit {
+	return &e
+}
+
+// DubUnitValues returns every known DubUnit value in schema order.
+func DubUnitValues() []DubUnit {
+	return []DubUnit{
+		DubUnitUsd,
+		DubUnitCredits,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *DubUnit) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "usd", "credits":
+			return true
+		}
+	}
+	return false
+}
+
+// DubPer - What one price buys.
+type DubPer string
+
+const (
+	DubPerMinute      DubPer = "minute"
+	DubPerTranslation DubPer = "translation"
+	DubPerGb          DubPer = "gb"
+	DubPerMedia       DubPer = "media"
+	DubPerUser        DubPer = "user"
+	DubPerAttendee    DubPer = "attendee"
+)
+
+func (e DubPer) ToPointer() *DubPer {
+	return &e
+}
+
+// DubPerValues returns every known DubPer value in schema order.
+func DubPerValues() []DubPer {
+	return []DubPer{
+		DubPerMinute,
+		DubPerTranslation,
+		DubPerGb,
+		DubPerMedia,
+		DubPerUser,
+		DubPerAttendee,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *DubPer) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "minute", "translation", "gb", "media", "user", "attendee":
+			return true
+		}
+	}
+	return false
+}
+
+// Dub - Rate for dubbing a media into one language, per minute of the source
+// media, rounded up to whole minutes.
+type Dub struct {
+	// Exact price for one `per`, encoded as a decimal string.
+	Price string `json:"price"`
+	// Unit of the price, either US dollars or Credits.
+	Unit DubUnit `json:"unit"`
+	// What one price buys.
+	Per DubPer `json:"per"`
+}
+
+func (d *Dub) GetPrice() string {
+	if d == nil {
+		return ""
+	}
+	return d.Price
+}
+
+func (d *Dub) GetUnit() DubUnit {
+	if d == nil {
+		return DubUnit("")
+	}
+	return d.Unit
+}
+
+func (d *Dub) GetPer() DubPer {
+	if d == nil {
+		return DubPer("")
+	}
+	return d.Per
+}
+
+// TextTranslationUnit - Unit of the price, either US dollars or Credits.
+type TextTranslationUnit string
+
+const (
+	TextTranslationUnitUsd     TextTranslationUnit = "usd"
+	TextTranslationUnitCredits TextTranslationUnit = "credits"
+)
+
+func (e TextTranslationUnit) ToPointer() *TextTranslationUnit {
+	return &e
+}
+
+// TextTranslationUnitValues returns every known TextTranslationUnit value in schema order.
+func TextTranslationUnitValues() []TextTranslationUnit {
+	return []TextTranslationUnit{
+		TextTranslationUnitUsd,
+		TextTranslationUnitCredits,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *TextTranslationUnit) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "usd", "credits":
+			return true
+		}
+	}
+	return false
+}
+
+// TextTranslationPer - What one price buys.
+type TextTranslationPer string
+
+const (
+	TextTranslationPerMinute      TextTranslationPer = "minute"
+	TextTranslationPerTranslation TextTranslationPer = "translation"
+	TextTranslationPerGb          TextTranslationPer = "gb"
+	TextTranslationPerMedia       TextTranslationPer = "media"
+	TextTranslationPerUser        TextTranslationPer = "user"
+	TextTranslationPerAttendee    TextTranslationPer = "attendee"
+)
+
+func (e TextTranslationPer) ToPointer() *TextTranslationPer {
+	return &e
+}
+
+// TextTranslationPerValues returns every known TextTranslationPer value in schema order.
+func TextTranslationPerValues() []TextTranslationPer {
+	return []TextTranslationPer{
+		TextTranslationPerMinute,
+		TextTranslationPerTranslation,
+		TextTranslationPerGb,
+		TextTranslationPerMedia,
+		TextTranslationPerUser,
+		TextTranslationPerAttendee,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *TextTranslationPer) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "minute", "translation", "gb", "media", "user", "attendee":
+			return true
+		}
+	}
+	return false
+}
+
+// RatesTextTranslation - An exact rate for one paid action, with its billing unit.
+type RatesTextTranslation struct {
+	// Exact price for one `per`, encoded as a decimal string.
+	Price string `json:"price"`
+	// Unit of the price, either US dollars or Credits.
+	Unit TextTranslationUnit `json:"unit"`
+	// What one price buys.
+	Per TextTranslationPer `json:"per"`
+}
+
+func (r *RatesTextTranslation) GetPrice() string {
+	if r == nil {
+		return ""
+	}
+	return r.Price
+}
+
+func (r *RatesTextTranslation) GetUnit() TextTranslationUnit {
+	if r == nil {
+		return TextTranslationUnit("")
+	}
+	return r.Unit
+}
+
+func (r *RatesTextTranslation) GetPer() TextTranslationPer {
+	if r == nil {
+		return TextTranslationPer("")
+	}
+	return r.Per
+}
+
+// Rates - What the account pays for captions, a dub and a text translation, before
+// tax. Each rate is in Credits when the account pays for that action with
+// Credits, otherwise in US dollars. Null when the authenticated contact is a
+// viewer.
+type Rates struct {
+	// Rate for computer-generated English captions, per minute of the source
+	// media, always in US dollars. A price of `0.0` means the plan includes
+	// them.
+	//
+	AutomatedCaptions AutomatedCaptions `json:"automated_captions"`
+	// Rate for human-reviewed English captions with standard turnaround, per
+	// minute of the source media. A Credit rate counts whole minutes, rounded
+	// up.
+	//
+	HumanCaptions HumanCaptions `json:"human_captions"`
+	// Rate for human-reviewed English captions with one-business-day
+	// turnaround, per minute of the source media. A Credit rate counts whole
+	// minutes, rounded up.
+	//
+	RushHumanCaptions RushHumanCaptions `json:"rush_human_captions"`
+	// Rate for dubbing a media into one language, per minute of the source
+	// media, rounded up to whole minutes.
+	//
+	Dub Dub `json:"dub"`
+	// Rate for translating a media's transcript into one language. `null`
+	// when the account doesn't pay for text translation with Credits: the
+	// plan's translation allowance and overage apply instead.
+	//
+	TextTranslation *RatesTextTranslation `json:"text_translation"`
+}
+
+func (r *Rates) GetAutomatedCaptions() AutomatedCaptions {
+	if r == nil {
+		return AutomatedCaptions{}
+	}
+	return r.AutomatedCaptions
+}
+
+func (r *Rates) GetHumanCaptions() HumanCaptions {
+	if r == nil {
+		return HumanCaptions{}
+	}
+	return r.HumanCaptions
+}
+
+func (r *Rates) GetRushHumanCaptions() RushHumanCaptions {
+	if r == nil {
+		return RushHumanCaptions{}
+	}
+	return r.RushHumanCaptions
+}
+
+func (r *Rates) GetDub() Dub {
+	if r == nil {
+		return Dub{}
+	}
+	return r.Dub
+}
+
+func (r *Rates) GetTextTranslation() *RatesTextTranslation {
+	if r == nil {
+		return nil
+	}
+	return r.TextTranslation
 }
 
 // Links - URLs for plan, usage, and billing pages
@@ -403,8 +1935,9 @@ func (l *Links) GetBillingURL() *string {
 	return l.BillingURL
 }
 
-// GetAccountUsageResponseBody - Account usage and plan information, including storage, media, seat, and bandwidth limits.
-// Fields under `limits` are only visible to account owners and managers.
+// GetAccountUsageResponseBody - Account usage and plan information, including storage, media, seat, bandwidth,
+// channel, custom domain, and live event limits.
+// Fields under `limits` and `overage_rates` are only visible to account owners and managers.
 type GetAccountUsageResponseBody struct {
 	// The account's current plan information
 	Plan Plan `json:"plan"`
@@ -418,6 +1951,18 @@ type GetAccountUsageResponseBody struct {
 	// billing visibility (i.e. is not an account owner or manager).
 	//
 	Limits *Limits `json:"limits"`
+	// What the account pays, in US dollars before tax, for usage beyond what its
+	// plan includes. Each rate is null when the account isn't billed that way.
+	// Null when the authenticated contact does not have billing visibility (i.e.
+	// is not an account owner or manager).
+	//
+	OverageRates *OverageRates `json:"overage_rates"`
+	// What the account pays for captions, a dub and a text translation, before
+	// tax. Each rate is in Credits when the account pays for that action with
+	// Credits, otherwise in US dollars. Null when the authenticated contact is a
+	// viewer.
+	//
+	Rates *Rates `json:"rates"`
 	// URLs for plan, usage, and billing pages
 	Links Links `json:"links"`
 	// The authenticated contact's role on the account. One of `owner`, `manager`,
@@ -481,6 +2026,20 @@ func (g *GetAccountUsageResponseBody) GetLimits() *Limits {
 		return nil
 	}
 	return g.Limits
+}
+
+func (g *GetAccountUsageResponseBody) GetOverageRates() *OverageRates {
+	if g == nil {
+		return nil
+	}
+	return g.OverageRates
+}
+
+func (g *GetAccountUsageResponseBody) GetRates() *Rates {
+	if g == nil {
+		return nil
+	}
+	return g.Rates
 }
 
 func (g *GetAccountUsageResponseBody) GetLinks() Links {
