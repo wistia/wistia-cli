@@ -326,6 +326,7 @@ func (s *Webinars) List(ctx context.Context, request *operations.GetWebinarsRequ
 // be used. The new webinar is not covered by the token that created it, so
 // follow-up requests need a token whose authorizations name the returned
 // hashed id.
+// To select a video with `pre_recorded_media_id`, the token must also have view access to the video.
 func (s *Webinars) Create(ctx context.Context, request operations.PostWebinarsRequest, opts ...operations.Option) (*operations.PostWebinarsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
