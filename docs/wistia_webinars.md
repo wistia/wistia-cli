@@ -41,6 +41,7 @@ wistia webinars [flags]
 ### SEE ALSO
 
 * [wistia](wistia.md)	 - Data API: Wistia Data API
+* [wistia webinars copy](wistia_webinars_copy.md)	 - Copy Webinar
 * [wistia webinars create](wistia_webinars_create.md)	 - Create Webinar
 * [wistia webinars delete](wistia_webinars_delete.md)	 - Delete Webinar
 * [wistia webinars get](wistia_webinars_get.md)	 - Show Webinar

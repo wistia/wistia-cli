@@ -340,6 +340,10 @@ func (s *AnalyticsAccount) Get(ctx context.Context, request operations.GetAnalyt
 // configurable granularity. Returns an array of timestamped metric buckets aggregated
 // across all of the account's media.
 //
+// Every bucket has every metric. A bucket whose `loads` is 0 or null had no activity;
+// its other metrics carry the values the account analytics endpoint returns for a
+// period with nothing recorded.
+//
 // The date range between `start_date` and `end_date` must not exceed 2 years.
 //
 // ## Requires api token with one of the following permissions

@@ -47,6 +47,7 @@ wistia analytics-account get-top-content [flags]
   -g, --group-by string          The type of content to rank. (options: media, channel, project) (default "media")
       --hashed-ids stringArray   Scope the ranking to these specific media's hashed IDs, rather than the whole account. Only valid with group_by=media.
   -h, --help                     help for get-top-content
+  -m, --media-type string        Rank only media of this type. Only valid with group_by=media. With hashed_ids, media of other types are left out. (options: Video, Audio)
   -p, --per-page int             Number of results to return. Defaults to the number of hashed_ids requested, or 10 when hashed_ids is not given.
       --sort-by string           The metric to rank content by. (options: plays, loads, play_rate, engagement_rate, played_time, unique_visitors) (default "plays")
       --sort-direction string    The sort direction. (options: asc, desc) (default "desc")
