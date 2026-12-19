@@ -114,11 +114,11 @@ This CLI is built to be driven by AI coding agents as well as people: everything
 
 | Run | You get |
 |-----|---------|
-| `wistia --help`, `wistia account get --help` | Commands by category, runnable examples, flags |
-| `wistia --usage`, `wistia account get --usage` | The command surface as machine-readable [KDL](https://kdl.dev): commands, aliases, flags, defaults, env vars, config keys |
+| `wistia --help`, `wistia account list-connected-account-integrations --help` | Commands by category, runnable examples, flags |
+| `wistia --usage`, `wistia account list-connected-account-integrations --usage` | The command surface as machine-readable [KDL](https://kdl.dev): commands, aliases, flags, defaults, env vars, config keys |
 | `wistia account update-brand-preload --schema` | The exact JSON Schema of the command's request body (all `$ref`s bundled) — build a valid `--body` from it |
-| `wistia account get --dry-run` | The exact HTTP request (method, URL, headers, body), with no credentials or network call |
-| `wistia account get --output-format json` (or `--jq`) | Machine-readable output |
+| `wistia account list-connected-account-integrations --dry-run` | The exact HTTP request (method, URL, headers, body), with no credentials or network call |
+| `wistia account list-connected-account-integrations --output-format json` (or `--jq`) | Machine-readable output |
 
 ### Discover the command surface
 
@@ -127,7 +127,7 @@ This CLI is built to be driven by AI coding agents as well as people: everything
 wistia --usage
 
 # One command's subtree only
-wistia account get --usage
+wistia account list-connected-account-integrations --usage
 ```
 
 ### Read the exact request schema
@@ -145,10 +145,10 @@ Start quota-spending commands with `--dry-run`. It validates inputs, resolves th
 
 ```bash
 # Human preview: the [DRY-RUN] block is on stderr and stdout is empty
-wistia account get --dry-run
+wistia account list-connected-account-integrations --dry-run
 
 # Machine preview: compact JSON on stdout and silent stderr
-wistia account get --dry-run --output-format json
+wistia account list-connected-account-integrations --dry-run --output-format json
 ```
 
 The machine form writes one object per would-be request, one per line (NDJSON for multi-request commands), with exactly this shape:
@@ -165,13 +165,13 @@ Local mutation commands make no request under `--dry-run`: instead of a preview 
 
 ```bash
 # JSON on stdout
-wistia account get --output-format json
+wistia account list-connected-account-integrations --output-format json
 
 # Filter or reshape with a jq expression (always emits JSON, overrides --output-format)
-wistia account get --jq '.'
+wistia account list-connected-account-integrations --jq '.'
 
 # Print jq string results as plain text instead of JSON strings (like jq -r)
-wistia account get --jq '.' --raw-output
+wistia account list-connected-account-integrations --jq '.' --raw-output
 ```
 
 `--output-format toon` emits [TOON](https://github.com/toon-format/spec), a compact line-oriented format that uses fewer tokens than JSON; it is the default in agent mode.
@@ -181,7 +181,7 @@ Required-input prompts and guided `configure` / `auth login` forms are enabled b
 
 ```bash
 # Prompt for missing command inputs
-wistia account get --interactive
+wistia account list-connected-account-integrations --interactive
 
 # Open the guided configuration form
 wistia configure --interactive
@@ -219,7 +219,7 @@ Authentication credentials can be configured in four ways (in order of priority)
 Pass credentials directly as flags to any command:
 
 ```bash
-wistia --bearer-auth "$WISTIA_CLI_BEARER_AUTH" account get
+wistia --bearer-auth "$WISTIA_CLI_BEARER_AUTH" account list-connected-account-integrations
 ```
 
 ### 2. Environment variables
@@ -274,6 +274,9 @@ Configuration is stored in `~/.config/wistia/config.yaml`.
   * [`list`](docs/wistia_review-bundles_list.md) - List Review Bundles
   * [`create`](docs/wistia_review-bundles_create.md) - Create Review Bundle
   * [`delete`](docs/wistia_review-bundles_delete.md) - Delete Review Bundle
+* [`agent-chats`](docs/wistia_agent-chats.md) - Operations for agent-chats
+  * [`list`](docs/wistia_agent-chats_list.md) - List Agent Chats
+  * [`history`](docs/wistia_agent-chats_history.md) - Read Agent Chat History
 * [`custom-metadata-field-definitions`](docs/wistia_custom-metadata-field-definitions.md) - Operations for custom-metadata-field-definitions
   * [`get`](docs/wistia_custom-metadata-field-definitions_get.md) - List Custom Metadata Field Definitions
   * [`post`](docs/wistia_custom-metadata-field-definitions_post.md) - Create Custom Metadata Field Definition
@@ -281,6 +284,8 @@ Configuration is stored in `~/.config/wistia/config.yaml`.
   * [`put-custom-metadata-field-definitions-key`](docs/wistia_custom-metadata-field-definitions_put-custom-metadata-field-definitions-key.md) - Update Custom Metadata Field Definition
   * [`delete-custom-metadata-field-definitions-key`](docs/wistia_custom-metadata-field-definitions_delete-custom-metadata-field-definitions-key.md) - Archive Custom Metadata Field Definition
   * [`post-custom-metadata-field-definitions-key-restore`](docs/wistia_custom-metadata-field-definitions_post-custom-metadata-field-definitions-key-restore.md) - Restore Custom Metadata Field Definition
+* [`account-activity`](docs/wistia_account-activity.md) - Operations for account-activity
+  * [`get`](docs/wistia_account-activity_get.md) - List Account Activity
 * [`deleted-media`](docs/wistia_deleted-media.md) - Operations for deleted-media
   * [`list`](docs/wistia_deleted-media_list.md) - List Deleted Media
   * [`restore`](docs/wistia_deleted-media_restore.md) - Restore Deleted Media
@@ -328,6 +333,17 @@ Configuration is stored in `~/.config/wistia/config.yaml`.
   * [`get`](docs/wistia_share-links_get.md) - Show share link
   * [`update`](docs/wistia_share-links_update.md) - Update share link
   * [`delete`](docs/wistia_share-links_delete.md) - Delete share link
+* [`embed-codes`](docs/wistia_embed-codes.md) - Operations for embed-codes
+  * [`get`](docs/wistia_embed-codes_get.md) - Show embed code
+* [`media-pages`](docs/wistia_media-pages.md) - Operations for media-pages
+  * [`get`](docs/wistia_media-pages_get.md) - Show Media Page Settings
+  * [`update`](docs/wistia_media-pages_update.md) - Update Media Page Settings
+* [`expiring-links`](docs/wistia_expiring-links.md) - Operations for expiring-links
+  * [`list`](docs/wistia_expiring-links_list.md) - List Media Expiring Links
+  * [`create`](docs/wistia_expiring-links_create.md) - Create Media Expiring Link
+  * [`update`](docs/wistia_expiring-links_update.md) - Update Expiring Link
+  * [`delete`](docs/wistia_expiring-links_delete.md) - Delete Expiring Link
+  * [`deactivate`](docs/wistia_expiring-links_deactivate.md) - Deactivate Expiring Link
 * [`captions`](docs/wistia_captions.md) - Operations for captions
   * [`list`](docs/wistia_captions_list.md) - List Captions by Media
   * [`create`](docs/wistia_captions_create.md) - Create Captions
@@ -413,6 +429,9 @@ Configuration is stored in `~/.config/wistia/config.yaml`.
   * [`get`](docs/wistia_channels_get.md) - Show Channel
   * [`update`](docs/wistia_channels_update.md) - Update Channel
   * [`delete`](docs/wistia_channels_delete.md) - Delete Channel
+  * [`get-customizations`](docs/wistia_channels_get-customizations.md) - Show Channel Customizations
+  * [`update-customizations`](docs/wistia_channels_update-customizations.md) - Update Channel Customizations
+  * [`get-embed-code`](docs/wistia_channels_get-embed-code.md) - Show Channel Embed Code
   * [`channel-episodes`](docs/wistia_channels_channel-episodes.md) - Operations for channel-episodes
     * [`list`](docs/wistia_channels_channel-episodes_list.md) - List Channel Episodes by Channel
 * [`channel-episodes`](docs/wistia_channel-episodes.md) - Operations for channel-episodes
@@ -433,6 +452,7 @@ Configuration is stored in `~/.config/wistia/config.yaml`.
   * [`get`](docs/wistia_webinars_get.md) - Show Webinar
   * [`update`](docs/wistia_webinars_update.md) - Update Webinar
   * [`delete`](docs/wistia_webinars_delete.md) - Delete Webinar
+  * [`copy`](docs/wistia_webinars_copy.md) - Copy Webinar
 * [`webinar-registrations`](docs/wistia_webinar-registrations.md) - Operations for webinar-registrations
   * [`get-webinars-webinar-id-registrations`](docs/wistia_webinar-registrations_get-webinars-webinar-id-registrations.md) - List Webinar Registrations
   * [`create`](docs/wistia_webinar-registrations_create.md) - Create Webinar Registration
@@ -451,8 +471,16 @@ Configuration is stored in `~/.config/wistia/config.yaml`.
 * [`account`](docs/wistia_account.md) - Operations for account
   * [`get`](docs/wistia_account_get.md) - Get Current Account
   * [`get-usage`](docs/wistia_account_get-usage.md) - Get Account Usage
+  * [`get-plan`](docs/wistia_account_get-plan.md) - Get Account Plan
+  * [`list-connected-account-integrations`](docs/wistia_account_list-connected-account-integrations.md) - List Connected Account Integrations
+  * [`list-usage-history`](docs/wistia_account_list-usage-history.md) - List Usage History
   * [`get-credit-balance`](docs/wistia_account_get-credit-balance.md) - Get Credit Balance
+  * [`list-credit-usage`](docs/wistia_account_list-credit-usage.md) - List Credit Usage
+  * [`get-upcoming-invoice`](docs/wistia_account_get-upcoming-invoice.md) - Get Upcoming Invoice
+  * [`list-invoices`](docs/wistia_account_list-invoices.md) - List Account Invoices
+  * [`get-invoice`](docs/wistia_account_get-invoice.md) - Get Account Invoice
   * [`get-transcript-settings`](docs/wistia_account_get-transcript-settings.md) - Get Transcript Settings
+  * [`update-transcript-settings`](docs/wistia_account_update-transcript-settings.md) - Update Transcript Settings
   * [`get-brand-preload`](docs/wistia_account_get-brand-preload.md) - Get Brand Preload
   * [`update-brand-preload`](docs/wistia_account_update-brand-preload.md) - Update Brand Preload
   * [`get-brand-kit-colors`](docs/wistia_account_get-brand-kit-colors.md) - Get Brand Kit Colors
@@ -462,6 +490,7 @@ Configuration is stored in `~/.config/wistia/config.yaml`.
 * [`contact`](docs/wistia_contact.md) - Operations for contact
   * [`dismiss-desktop-install-prompt`](docs/wistia_contact_dismiss-desktop-install-prompt.md) - Dismiss Desktop Install Prompt
 * [`account-trials`](docs/wistia_account-trials.md) - Operations for account-trials
+  * [`get`](docs/wistia_account-trials_get.md) - Get Account Trial
   * [`create`](docs/wistia_account-trials_create.md) - Start Account Trial
 * [`search`](docs/wistia_search.md) - Operations for search
   * [`search`](docs/wistia_search_search.md) - Search
@@ -476,12 +505,13 @@ Configuration is stored in `~/.config/wistia/config.yaml`.
   * [`create`](docs/wistia_allowed-domains_create.md) - Create Allowed Domain
   * [`get`](docs/wistia_allowed-domains_get.md) - Show Allowed Domain
   * [`delete`](docs/wistia_allowed-domains_delete.md) - Delete Allowed Domain
-* [`remix`](docs/wistia_remix.md) - Operations for remix
-  * [`~~post-remixes~~`](docs/wistia_remix_post-remixes.md) - Create Remix :warning: **Deprecated**
-  * [`~~get-remixes-remix-hashed-id~~`](docs/wistia_remix_get-remixes-remix-hashed-id.md) - Get Remix :warning: **Deprecated**
-  * [`~~post-remixes-remix-hashed-id-continue~~`](docs/wistia_remix_post-remixes-remix-hashed-id-continue.md) - Continue Remix :warning: **Deprecated**
-  * [`~~post-remixes-remix-hashed-id-export~~`](docs/wistia_remix_post-remixes-remix-hashed-id-export.md) - Export Remix :warning: **Deprecated**
-  * [`~~get-remix-account-status~~`](docs/wistia_remix_get-remix-account-status.md) - Get Remix Account Status :warning: **Deprecated**
+  * [`update-domain-restriction`](docs/wistia_allowed-domains_update-domain-restriction.md) - Update Domain Restriction
+* [`pronunciation-words`](docs/wistia_pronunciation-words.md) - Operations for pronunciation-words
+  * [`get`](docs/wistia_pronunciation-words_get.md) - List Pronunciation Words
+  * [`post`](docs/wistia_pronunciation-words_post.md) - Create Pronunciation Word
+  * [`put-pronunciation-words-pronunciation-word-id`](docs/wistia_pronunciation-words_put-pronunciation-words-pronunciation-word-id.md) - Update Pronunciation Word
+  * [`delete-pronunciation-words-pronunciation-word-id`](docs/wistia_pronunciation-words_delete-pronunciation-words-pronunciation-word-id.md) - Delete Pronunciation Word
+  * [`post-pronunciation-words-pronunciation-word-id-preview`](docs/wistia_pronunciation-words_post-pronunciation-words-pronunciation-word-id-preview.md) - Preview Pronunciation Word
 * [`stats-account`](docs/wistia_stats-account.md) - Operations for stats-account
   * [`get`](docs/wistia_stats-account_get.md) - Show Current Account Stats
   * [`get-stats-account-by-date`](docs/wistia_stats-account_get-stats-account-by-date.md) - Show Account Stats by Date
@@ -511,6 +541,9 @@ Configuration is stored in `~/.config/wistia/config.yaml`.
   * [`get-traffic`](docs/wistia_analytics-media_get-traffic.md) - Show Media Traffic Breakdown
   * [`get-conversions`](docs/wistia_analytics-media_get-conversions.md) - Show Media Form Conversions
   * [`get-languages`](docs/wistia_analytics-media_get-languages.md) - Show Media Languages
+  * [`get-reactions`](docs/wistia_analytics-media_get-reactions.md) - Show Media Reactions
+  * [`get-reaction-moments`](docs/wistia_analytics-media_get-reaction-moments.md) - Show Media Reaction Moments
+  * [`get-audience`](docs/wistia_analytics-media_get-audience.md) - Show Media Audience
 * [`analytics-webinar`](docs/wistia_analytics-webinar.md) - Operations for analytics-webinar
   * [`get`](docs/wistia_analytics-webinar_get.md) - Show Webinar Analytics
   * [`get-registration`](docs/wistia_analytics-webinar_get-registration.md) - Show Webinar Registration Timeseries
@@ -593,7 +626,7 @@ When multiple input methods are used, the priority is:
 Use `--server-url` to override the server URL entirely, bypassing any named or indexed server selection:
 
 ```bash
-wistia --server-url https://custom-api.example.com account get
+wistia --server-url https://custom-api.example.com account list-connected-account-integrations
 ```
 
 **Precedence**: `--server-url` > `--server` > default
@@ -616,16 +649,16 @@ Every command supports a `--output-format` flag that controls how the response i
 
 ```bash
 # Default pretty output
-wistia account get
+wistia account list-connected-account-integrations
 
 # Machine-readable JSON
-wistia account get --output-format json
+wistia account list-connected-account-integrations --output-format json
 
 # TOON for LLM-friendly compact output
-wistia account get --output-format toon
+wistia account list-connected-account-integrations --output-format toon
 
 # Pipe JSON to jq without using --output-format
-wistia account get --output-format json | jq '.'
+wistia account list-connected-account-integrations --output-format json | jq '.'
 ```
 
 ### jq filtering
@@ -634,10 +667,10 @@ Use `--jq` to filter or transform the response inline using a [jq](https://jqlan
 
 ```bash
 # Extract a single field
-wistia account get --jq '.'
+wistia account list-connected-account-integrations --jq '.'
 
 # Reshape with any jq program; --raw-output prints string results as plain text (like jq -r)
-wistia account get --jq '.' --raw-output
+wistia account list-connected-account-integrations --jq '.' --raw-output
 ```
 
 ### Color control
@@ -680,7 +713,7 @@ On success, the response data is printed to **stdout** as JSON. On failure, erro
 
 ```bash
 # Capture output and handle errors
-wistia account get --output-format json > output.json 2> error.log
+wistia account list-connected-account-integrations --output-format json > output.json 2> error.log
 if [ $? -ne 0 ]; then
   echo "Error occurred, see error.log"
 fi
@@ -698,7 +731,7 @@ The CLI includes two diagnostic flags available on all commands:
 Preview what would be sent without making any network calls:
 
 ```bash
-wistia account get --dry-run
+wistia account list-connected-account-integrations --dry-run
 ```
 
 In human output modes, stdout is empty and the `[DRY-RUN]` block goes to stderr. It includes:
@@ -721,7 +754,7 @@ Local mutation commands emit one `{"dry_run":true,"local":true,"command":"…","
 Log request and response diagnostics while running normally:
 
 ```bash
-wistia account get --debug
+wistia account list-connected-account-integrations --debug
 ```
 
 Debug output goes to stderr and includes:

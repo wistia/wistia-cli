@@ -90,6 +90,16 @@ func (e PostMediasMediaHashedIDLocalizationsCode) ToPointer() *PostMediasMediaHa
 	return &e
 }
 
+// PostMediasMediaHashedIDLocalizationsCodeValues returns every known PostMediasMediaHashedIDLocalizationsCode value in schema order.
+func PostMediasMediaHashedIDLocalizationsCodeValues() []PostMediasMediaHashedIDLocalizationsCode {
+	return []PostMediasMediaHashedIDLocalizationsCode{
+		PostMediasMediaHashedIDLocalizationsCodeUnauthorizedCredentials,
+		PostMediasMediaHashedIDLocalizationsCodeAccountInactive,
+		PostMediasMediaHashedIDLocalizationsCodeUnauthorizedScope,
+		PostMediasMediaHashedIDLocalizationsCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PostMediasMediaHashedIDLocalizationsCode) IsExact() bool {
 	if e != nil {
@@ -492,8 +502,8 @@ type PostMediasMediaHashedIDLocalizationsResponseBody struct {
 	CreatedAt time.Time `json:"created_at"`
 	// The date when the localization was last updated.
 	UpdatedAt time.Time `json:"updated_at"`
-	// The date when the localization was ordered.
-	OrderedAt *time.Time `json:"ordered_at"`
+	// The date when the localization was requested.
+	RequestedAt *time.Time `json:"requested_at"`
 	// The date when the localization was enabled.
 	EnabledAt *time.Time `json:"enabled_at"`
 	// Whether or not the localization is enabled.
@@ -502,6 +512,15 @@ type PostMediasMediaHashedIDLocalizationsResponseBody struct {
 	SourceMedia PostMediasMediaHashedIDLocalizationsSourceMedia `json:"source_media"`
 	// The transcript for the localization. Selectively serialized in some endpoints. See properties for endpoint.
 	Transcript optionalnullable.OptionalNullable[PostMediasMediaHashedIDLocalizationsTranscript] `json:"transcript,omitzero"`
+	// A URL to download the localization's file. For a dubbed localization this is the
+	// original dubbed video file; for an alternate audio localization it is an audio-only
+	// MP4 of the translated track. Returned when retrieving or listing localizations.
+	// `null` while the localized file is still processing, or when the token does not have
+	// permission to download the source media. For unprotected media this is a CDN link
+	// that keeps working while the media stays unprotected; for protected media it is a
+	// signed link that expires after about two hours.
+	//
+	DownloadURL optionalnullable.OptionalNullable[string] `json:"download_url,omitzero"`
 	// Whether or not the dubbing will be automatically enabled when completed.
 	AutoEnableDubbing bool `json:"auto_enable_dubbing"`
 	// The expected number of minutes that will be billed for the dubbing.
@@ -576,11 +595,11 @@ func (p *PostMediasMediaHashedIDLocalizationsResponseBody) GetUpdatedAt() time.T
 	return p.UpdatedAt
 }
 
-func (p *PostMediasMediaHashedIDLocalizationsResponseBody) GetOrderedAt() *time.Time {
+func (p *PostMediasMediaHashedIDLocalizationsResponseBody) GetRequestedAt() *time.Time {
 	if p == nil {
 		return nil
 	}
-	return p.OrderedAt
+	return p.RequestedAt
 }
 
 func (p *PostMediasMediaHashedIDLocalizationsResponseBody) GetEnabledAt() *time.Time {
@@ -609,6 +628,13 @@ func (p *PostMediasMediaHashedIDLocalizationsResponseBody) GetTranscript() optio
 		return nil
 	}
 	return p.Transcript
+}
+
+func (p *PostMediasMediaHashedIDLocalizationsResponseBody) GetDownloadURL() optionalnullable.OptionalNullable[string] {
+	if p == nil {
+		return nil
+	}
+	return p.DownloadURL
 }
 
 func (p *PostMediasMediaHashedIDLocalizationsResponseBody) GetAutoEnableDubbing() bool {

@@ -19,7 +19,8 @@ contact assigned to the token.
 An [expiring access token](https://docs.wistia.com/reference/post_expiring-token)
 created with the `all:delegate_to_contact_permissions` scope and an
 authorization granting the `update` permission on this channel can also
-be used.
+be used to add a media, when it also carries an authorization granting
+the `share` permission on that media.
 
 ```
 wistia channel-episodes create [channel-hashed-id] [flags]
