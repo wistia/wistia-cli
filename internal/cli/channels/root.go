@@ -48,6 +48,18 @@ func InitChannelsRoot(parent *cobra.Command) error {
 		return err
 	}
 
+	if err := initGetCustomizationsCmd(ChannelsCmd); err != nil {
+		return err
+	}
+
+	if err := initUpdateCustomizationsCmd(ChannelsCmd); err != nil {
+		return err
+	}
+
+	if err := initGetEmbedCodeCmd(ChannelsCmd); err != nil {
+		return err
+	}
+
 	parent.AddCommand(ChannelsCmd)
 	return nil
 }

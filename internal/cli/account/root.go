@@ -31,11 +31,43 @@ func InitAccountRoot(parent *cobra.Command) error {
 		return err
 	}
 
+	if err := initGetPlanCmd(AccountCmd); err != nil {
+		return err
+	}
+
+	if err := initListConnectedAccountIntegrationsCmd(AccountCmd); err != nil {
+		return err
+	}
+
+	if err := initListUsageHistoryCmd(AccountCmd); err != nil {
+		return err
+	}
+
 	if err := initGetCreditBalanceCmd(AccountCmd); err != nil {
 		return err
 	}
 
+	if err := initListCreditUsageCmd(AccountCmd); err != nil {
+		return err
+	}
+
+	if err := initGetUpcomingInvoiceCmd(AccountCmd); err != nil {
+		return err
+	}
+
+	if err := initListInvoicesCmd(AccountCmd); err != nil {
+		return err
+	}
+
+	if err := initGetInvoiceCmd(AccountCmd); err != nil {
+		return err
+	}
+
 	if err := initGetTranscriptSettingsCmd(AccountCmd); err != nil {
+		return err
+	}
+
+	if err := initUpdateTranscriptSettingsCmd(AccountCmd); err != nil {
 		return err
 	}
 
