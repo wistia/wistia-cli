@@ -140,7 +140,7 @@ const (
 	PostMediasMediaIDCustomizationsTimeTypeNumber PostMediasMediaIDCustomizationsTimeType = "number"
 )
 
-// PostMediasMediaIDCustomizationsTime - The time when the post-roll should be displayed. Can be a string like "end" or a number representing seconds.
+// PostMediasMediaIDCustomizationsTime - When the post-roll shows: "end" or a number of seconds.
 type PostMediasMediaIDCustomizationsTime struct {
 	Str    *string  `queryParam:"inline" union:"member"`
 	Number *float64 `queryParam:"inline" union:"member"`
@@ -250,12 +250,12 @@ type PostMediasMediaIDCustomizationsPostRollV1Request struct {
 	Text *string `json:"text,omitzero"`
 	// The URL of the link to be displayed.
 	Link *string `json:"link,omitzero"`
-	// The time when the post-roll should be displayed. Can be a string like "end" or a number representing seconds.
+	// When the post-roll shows: "end" or a number of seconds.
 	Time *PostMediasMediaIDCustomizationsTime `json:"time,omitzero"`
 	// If set to true, the post-roll will automatically adjust its size.
 	AutoSize *bool                                        `json:"autoSize,omitzero"`
 	Style    *PostMediasMediaIDCustomizationsStyleRequest `json:"style,omitzero"`
-	// The type of call-to-action to be displayed. Typically set to "text". Other options are "image" which allows for "altText", and "html".
+	// The call-to-action type: usually "text", or "image" (which allows "altText") or "html".
 	CtaType *string `json:"ctaType,omitzero"`
 	// If set to true, the post-roll is enabled.
 	On *bool `json:"on,omitzero"`
@@ -344,7 +344,7 @@ func (p *PostMediasMediaIDCustomizationsPostRollV1Request) GetConversionOpportun
 type PostMediasMediaIDCustomizationsCaptionsV1Request struct {
 	// If set to true, the captions plugin is enabled and captions controls will be available to viewers.
 	On *bool `json:"on,omitzero"`
-	// If set to true, captions will be turned on automatically when the video loads. Only takes effect when the captions plugin is enabled.
+	// When true, captions turn on when the video loads. Takes effect only when the captions plugin is enabled.
 	OnByDefault *bool `json:"onByDefault,omitzero"`
 }
 
@@ -495,7 +495,7 @@ const (
 	PostMediasMediaIDCustomizationsVideoFoamUnionTypePostMediasMediaIDCustomizationsVideoFoam PostMediasMediaIDCustomizationsVideoFoamUnionType = "post_medias_mediaId_customizations_videoFoam"
 )
 
-// PostMediasMediaIDCustomizationsVideoFoamUnion - When set to true, the video will adjust its size according to its parent element. It can also be an object specifying min/max width or height.
+// PostMediasMediaIDCustomizationsVideoFoamUnion - When true, the video resizes to fit its parent element. Can also be an object of min/max width or height.
 type PostMediasMediaIDCustomizationsVideoFoamUnion struct {
 	Boolean                                  *bool                                     `queryParam:"inline" union:"member"`
 	PostMediasMediaIDCustomizationsVideoFoam *PostMediasMediaIDCustomizationsVideoFoam `queryParam:"inline" union:"member"`
@@ -588,17 +588,17 @@ func (u PostMediasMediaIDCustomizationsVideoFoamUnion) MarshalJSON() ([]byte, er
 // PostMediasMediaIDCustomizationsRequestBody - A collection of settings you can apply to a video to change its appearance and
 // behavior.
 type PostMediasMediaIDCustomizationsRequestBody struct {
-	// If set to true, the video will play as soon as it’s ready. Note that autoplay might not work on some devices and browsers.
+	// When true, the video plays as soon as it’s ready. Autoplay may not work on some devices and browsers.
 	AutoPlay *bool `json:"autoPlay,omitzero"`
-	// If set to true, controls like the big play button, playbar, volume, etc. will be visible as soon as the video is embedded.
+	// When true, controls such as the big play button, playbar, and volume show as soon as the video is embedded.
 	ControlsVisibleOnLoad *bool `json:"controlsVisibleOnLoad,omitzero"`
-	// If set to false, the option to “Copy Link and Thumbnail” will be removed when right-clicking on the video.
+	// When false, the right-click menu has no “Copy Link and Thumbnail” option.
 	CopyLinkAndThumbnailEnabled *bool `json:"copyLinkAndThumbnailEnabled,omitzero"`
 	// If set to true, data for each viewing session will not be tracked.
 	DoNotTrack *bool `json:"doNotTrack,omitzero"`
 	// Associate a specific email address with this video’s viewing sessions.
 	Email *string `json:"email,omitzero"`
-	// Determines what happens when the video ends. Options are default (stays on the last frame), reset (shows thumbnail and controls), and loop (plays again from the start).
+	// What happens when the video ends: default stays on the last frame, reset shows the thumbnail and controls, and loop plays again from the start.
 	EndVideoBehavior *string `json:"endVideoBehavior,omitzero"`
 	// If set to true, the video will try to play in a pseudo-fullscreen mode on certain mobile devices.
 	FakeFullscreen *bool `json:"fakeFullscreen,omitzero"`
@@ -606,7 +606,7 @@ type PostMediasMediaIDCustomizationsRequestBody struct {
 	FitStrategy *string `json:"fitStrategy,omitzero"`
 	// If set to true, the fullscreen button will be available as a video control.
 	FullscreenButton *bool `json:"fullscreenButton,omitzero"`
-	// If set to false, the video will not automatically go to fullscreen mode on mobile when rotated to landscape.
+	// When false, the video doesn’t go fullscreen on mobile when rotated to landscape.
 	FullscreenOnRotateToLandscape *bool `json:"fullscreenOnRotateToLandscape,omitzero"`
 	// If set to false, the key moments feature will be disabled.
 	KeyMoments *bool `json:"keyMoments,omitzero"`
@@ -622,7 +622,7 @@ type PostMediasMediaIDCustomizationsRequestBody struct {
 	PlayerColor *string `json:"playerColor,omitzero"`
 	// Enables the use of specially crafted links on the page to associate with a video, turning them into a playlist.
 	PlaylistLinks *bool `json:"playlistLinks,omitzero"`
-	// If set to true and this video has a playlist, it will loop back to the first video after the last one has finished.
+	// When true and the video has a playlist, it loops back to the first video after the last.
 	PlaylistLoop *bool `json:"playlistLoop,omitzero"`
 	// If set to false, videos will play within the native mobile player.
 	Playsinline *bool `json:"playsinline,omitzero"`
@@ -639,13 +639,13 @@ type PostMediasMediaIDCustomizationsRequestBody struct {
 	QualityMax *int64 `json:"qualityMax,omitzero"`
 	// Specifies the minimum quality the video will play at.
 	QualityMin *int64 `json:"qualityMin,omitzero"`
-	// Determines if the video should resume from where the viewer left off. Options are true, false, and auto.
+	// Whether the video resumes where the viewer left off: true, false, or auto.
 	Resumable *string `json:"resumable,omitzero"`
 	// If set to true, the video’s metadata will be injected into the page’s markup for SEO.
 	Seo *bool `json:"seo,omitzero"`
 	// If set to true, the settings control will be available.
 	SettingsControl *bool `json:"settingsControl,omitzero"`
-	// Determines how videos handle autoplay in contexts where normal autoplay might be blocked. Options are true, allow, and false.
+	// How the video handles autoplay where normal autoplay may be blocked: true, allow, or false.
 	SilentAutoPlay  *string `json:"silentAutoPlay,omitzero"`
 	SmallPlayButton *bool   `json:"smallPlayButton,omitzero"`
 	// Overrides the thumbnail image that appears before the video plays.
@@ -654,7 +654,7 @@ type PostMediasMediaIDCustomizationsRequestBody struct {
 	Time *string `json:"time,omitzero"`
 	// Sets the Thumbnail Alt Text for the media.
 	ThumbnailAltText *string `json:"thumbnailAltText,omitzero"`
-	// When set to true, the video will adjust its size according to its parent element. It can also be an object specifying min/max width or height.
+	// When true, the video resizes to fit its parent element. Can also be an object of min/max width or height.
 	VideoFoam *PostMediasMediaIDCustomizationsVideoFoamUnion `json:"videoFoam,omitzero"`
 	// Sets the volume of the video.
 	Volume *float64 `json:"volume,omitzero"`
@@ -973,6 +973,16 @@ const (
 
 func (e PostMediasMediaIDCustomizationsCode) ToPointer() *PostMediasMediaIDCustomizationsCode {
 	return &e
+}
+
+// PostMediasMediaIDCustomizationsCodeValues returns every known PostMediasMediaIDCustomizationsCode value in schema order.
+func PostMediasMediaIDCustomizationsCodeValues() []PostMediasMediaIDCustomizationsCode {
+	return []PostMediasMediaIDCustomizationsCode{
+		PostMediasMediaIDCustomizationsCodeUnauthorizedCredentials,
+		PostMediasMediaIDCustomizationsCodeAccountInactive,
+		PostMediasMediaIDCustomizationsCodeUnauthorizedScope,
+		PostMediasMediaIDCustomizationsCodeUnauthorizedParams,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

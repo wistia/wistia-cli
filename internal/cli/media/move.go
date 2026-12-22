@@ -17,7 +17,7 @@ import (
 var moveCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "hashed-ids", FieldPath: "HashedIds", Kind: flagutil.FlagKindStringArray, Required: true, Description: "An array of the media hashed IDs to be moved. [required]"},
 	{FlagName: "folder-id", Shorthand: "f", FieldPath: "FolderID", Kind: flagutil.FlagKindString, Required: true, Description: "The hashed ID of the folder where you want the media moved. [required]"},
-	{FlagName: "subfolder-id", Shorthand: "s", FieldPath: "SubfolderID", Kind: flagutil.FlagKindString, Optional: true, Description: "Optional. The hashed ID of the subfolder where you want the media moved. If not provided, media will be moved to the folder's default subfolder. The subfolder must belong to the specified folder."},
+	{FlagName: "subfolder-id", Shorthand: "s", FieldPath: "SubfolderID", Kind: flagutil.FlagKindString, Optional: true, Description: "The hashed ID of the destination subfolder, which must belong to the folder. Omit to move media to the folder's default subfolder."},
 }
 
 // initMoveCmd initializes the move command.

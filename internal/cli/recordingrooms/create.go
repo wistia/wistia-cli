@@ -15,7 +15,7 @@ import (
 )
 
 var createCmdMeta = []flagutil.FlagMeta{
-	{FlagName: "slug", Shorthand: "s", FieldPath: "Slug", Kind: flagutil.FlagKindString, Required: true, MinLength: 1, Pattern: "^[a-z0-9_-]*[a-z0-9][a-z0-9_-]*$", Description: "The room's name, used as the last part of its URLs. Lowercase letters, numbers, hyphens and underscores only, with at least one letter or number, and unique within the account. [required]"},
+	{FlagName: "slug", Shorthand: "s", FieldPath: "Slug", Kind: flagutil.FlagKindString, Required: true, MinLength: 1, Pattern: "^[a-z0-9_-]*[a-z0-9][a-z0-9_-]*$", Description: "The room's name, used as the last part of its URLs: lowercase letters, numbers, - and _, with at least one letter or number. Unique within the account. [required]"},
 	{FlagName: "requires-manual-admission", Shorthand: "r", FieldPath: "RequiresManualAdmission", Kind: flagutil.FlagKindBool, Optional: true, HasDefault: true, Description: "Whether the host has to let each guest in. Defaults to false, so guests join as soon as they open the guest link."},
 }
 

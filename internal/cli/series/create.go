@@ -18,7 +18,7 @@ var createCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "title", FieldPath: "Title", Kind: flagutil.FlagKindString, Required: true, Description: "The title of the series [required]"},
 	{FlagName: "description", FieldPath: "Description", Kind: flagutil.FlagKindString, Optional: true, Description: "The description of the series"},
 	{FlagName: "thumbnail-alt-text", FieldPath: "ThumbnailAltText", Kind: flagutil.FlagKindString, Optional: true, Description: "Alt text for the series thumbnail image"},
-	{FlagName: "folder-id", Shorthand: "f", FieldPath: "FolderID", Kind: flagutil.FlagKindString, Optional: true, Description: "Hashed ID of the folder to place this series in. Defaults to the account's default webinar folder if not provided."},
+	{FlagName: "folder-id", Shorthand: "f", FieldPath: "FolderID", Kind: flagutil.FlagKindString, Optional: true, Description: "Hashed ID of the folder for this series. Defaults to the account's default webinar folder."},
 }
 
 // initCreateCmd initializes the create command.

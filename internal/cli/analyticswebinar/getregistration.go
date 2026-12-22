@@ -19,8 +19,8 @@ var getRegistrationCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "webinar-id", Shorthand: "w", FieldPath: "WebinarID", Kind: flagutil.FlagKindString, Required: true, Description: "The hashed ID of the webinar. [required]"},
 	{FlagName: "granularity", Shorthand: "g", FieldPath: "Granularity", Kind: flagutil.FlagKindEnum, Required: true, EnumValues: []string{"daily", "weekly", "monthly"}, Description: "The time granularity for the timeseries data. (options: daily, weekly, monthly) [required]"},
 	{FlagName: "include-post-event", Shorthand: "i", FieldPath: "IncludePostEvent", Kind: flagutil.FlagKindBool, Optional: true, HasDefault: true, Description: "Whether to include on-demand viewing data after the live event ended."},
-	{FlagName: "post-event-start-date", FieldPath: "PostEventStartDate", Kind: flagutil.FlagKindDate, Optional: true, Description: "Start date for the post-event analytics period in ISO 8601 format (YYYY-MM-DD). Inclusive — the range starts at the beginning of this date. Defaults to the date the event ended. Only used when include_post_event is true."},
-	{FlagName: "post-event-end-date", FieldPath: "PostEventEndDate", Kind: flagutil.FlagKindDate, Optional: true, Description: "End date for the post-event analytics period in ISO 8601 format (YYYY-MM-DD). Exclusive — the range ends before the beginning of this date. Defaults to tomorrow, so the range runs through today. Only used when include_post_event is true."},
+	{FlagName: "post-event-start-date", FieldPath: "PostEventStartDate", Kind: flagutil.FlagKindDate, Optional: true, Description: "Start of the post-event period, inclusive. Defaults to the date the event ended. Used only when 'include_post_event' is true."},
+	{FlagName: "post-event-end-date", FieldPath: "PostEventEndDate", Kind: flagutil.FlagKindDate, Optional: true, Description: "End of the post-event period, exclusive. Defaults to tomorrow, so the period runs through today. Used only when 'include_post_event' is true."},
 }
 
 // initGetRegistrationCmd initializes the get-registration command.

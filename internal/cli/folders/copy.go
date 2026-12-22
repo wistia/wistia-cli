@@ -17,7 +17,7 @@ import (
 
 var copyCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "id", Shorthand: "i", FieldPath: "ID", Kind: flagutil.FlagKindString, Required: true, Description: "Folder Hashed ID [required]"},
-	{FlagName: "admin-email", Shorthand: "a", FieldPath: "Body.AdminEmail", Kind: flagutil.FlagKindString, Optional: true, Description: "The email address of the account Manager that will be the owner of the new folder. Defaults to the Account Owner if invalid or omitted."},
+	{FlagName: "admin-email", Shorthand: "a", FieldPath: "Body.AdminEmail", Kind: flagutil.FlagKindString, Optional: true, Description: "Email of the account Manager to own the new folder. Defaults to the Account Owner if invalid or omitted."},
 }
 
 // initCopyCmd initializes the copy command.

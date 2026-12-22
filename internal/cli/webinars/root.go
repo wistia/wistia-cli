@@ -43,6 +43,10 @@ func InitWebinarsRoot(parent *cobra.Command) error {
 		return err
 	}
 
+	if err := initCopyCmd(WebinarsCmd); err != nil {
+		return err
+	}
+
 	parent.AddCommand(WebinarsCmd)
 	return nil
 }
