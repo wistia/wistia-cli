@@ -21,7 +21,7 @@ var listCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "sort-by", FieldPath: "SortBy", Kind: flagutil.FlagKindEnum, Optional: true, EnumValues: []string{"name", "created", "updated", "mediaCount", "id"}, Description: "Ordering. When using cursor pagination (see cursor param),\nonly 'id', 'updated' and 'created' are supported. All other sort_by options\nrequire offset pagination.\n(options: name, created, updated, mediaCount, id)"},
 	{FlagName: "sort-direction", FieldPath: "SortDirection", Kind: flagutil.FlagKindIntEnum, Optional: true, EnumValues: []string{"0", "1"}, Description: "Ordering Sort Direction (0 = desc, 1 = asc; default is 1) (options: 0, 1)"},
 	{FlagName: "hashed-ids", FieldPath: "HashedIds", Kind: flagutil.FlagKindStringArray, Optional: true, Description: "A collection of hashed ids belonging to folders to fetch"},
-	{FlagName: "personal-library", FieldPath: "PersonalLibrary", Kind: flagutil.FlagKindBool, Optional: true, Description: "When true, list only the token user's own My Library folders, instead\nof the content library folders. Account tokens act as the account\nowner, so they list the owner's My Library folders."},
+	{FlagName: "personal-library", FieldPath: "PersonalLibrary", Kind: flagutil.FlagKindBool, Optional: true, Description: "When true, list the token user's own My Library folders instead of the content library folders. Account tokens list the account owner's."},
 }
 
 // initListCmd initializes the list command.

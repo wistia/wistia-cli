@@ -78,6 +78,16 @@ func (e PutChannelEpisodesChannelEpisodeHashedIDPublishCode) ToPointer() *PutCha
 	return &e
 }
 
+// PutChannelEpisodesChannelEpisodeHashedIDPublishCodeValues returns every known PutChannelEpisodesChannelEpisodeHashedIDPublishCode value in schema order.
+func PutChannelEpisodesChannelEpisodeHashedIDPublishCodeValues() []PutChannelEpisodesChannelEpisodeHashedIDPublishCode {
+	return []PutChannelEpisodesChannelEpisodeHashedIDPublishCode{
+		PutChannelEpisodesChannelEpisodeHashedIDPublishCodeUnauthorizedCredentials,
+		PutChannelEpisodesChannelEpisodeHashedIDPublishCodeAccountInactive,
+		PutChannelEpisodesChannelEpisodeHashedIDPublishCodeUnauthorizedScope,
+		PutChannelEpisodesChannelEpisodeHashedIDPublishCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PutChannelEpisodesChannelEpisodeHashedIDPublishCode) IsExact() bool {
 	if e != nil {
@@ -99,6 +109,15 @@ const (
 
 func (e PutChannelEpisodesChannelEpisodeHashedIDPublishEpisodeType) ToPointer() *PutChannelEpisodesChannelEpisodeHashedIDPublishEpisodeType {
 	return &e
+}
+
+// PutChannelEpisodesChannelEpisodeHashedIDPublishEpisodeTypeValues returns every known PutChannelEpisodesChannelEpisodeHashedIDPublishEpisodeType value in schema order.
+func PutChannelEpisodesChannelEpisodeHashedIDPublishEpisodeTypeValues() []PutChannelEpisodesChannelEpisodeHashedIDPublishEpisodeType {
+	return []PutChannelEpisodesChannelEpisodeHashedIDPublishEpisodeType{
+		PutChannelEpisodesChannelEpisodeHashedIDPublishEpisodeTypeFull,
+		PutChannelEpisodesChannelEpisodeHashedIDPublishEpisodeTypeTrailer,
+		PutChannelEpisodesChannelEpisodeHashedIDPublishEpisodeTypeBonus,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -179,8 +198,8 @@ type PutChannelEpisodesChannelEpisodeHashedIDPublishResponseBody struct {
 	Summary string `json:"summary"`
 	// A unique alphanumeric identifier for the channel episode.
 	HashedID string `json:"hashed_id"`
-	// A unique alphanumeric identifier for the channel episode's media.
-	MediaHashedID string `json:"media_hashed_id"`
+	// A unique alphanumeric identifier for the channel episode's media. Null when the episode is backed by a live stream event instead of a media.
+	MediaHashedID *string `json:"media_hashed_id"`
 	// A unique alphanumeric identifier for the channel episode's live stream event, if any. Null when the episode is not linked to a live stream event.
 	LiveStreamEventHashedID optionalnullable.OptionalNullable[string] `json:"live_stream_event_hashed_id,omitzero"`
 	// Whether the channel episode has been published or is still in draft form.
@@ -257,9 +276,9 @@ func (p *PutChannelEpisodesChannelEpisodeHashedIDPublishResponseBody) GetHashedI
 	return p.HashedID
 }
 
-func (p *PutChannelEpisodesChannelEpisodeHashedIDPublishResponseBody) GetMediaHashedID() string {
+func (p *PutChannelEpisodesChannelEpisodeHashedIDPublishResponseBody) GetMediaHashedID() *string {
 	if p == nil {
-		return ""
+		return nil
 	}
 	return p.MediaHashedID
 }
