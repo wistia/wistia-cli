@@ -18,10 +18,10 @@ import (
 var updateCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "media-hashed-id", Shorthand: "m", FieldPath: "MediaHashedID", Kind: flagutil.FlagKindString, Required: true, Description: "The hashed ID of the media. [required]"},
 	{FlagName: "name", FieldPath: "Body.Name", Kind: flagutil.FlagKindString, Optional: true, Description: "The media’s new name."},
-	{FlagName: "new-still-media-id", FieldPath: "Body.NewStillMediaID", Kind: flagutil.FlagKindString, Optional: true, Description: "The Wistia hashed ID of an image that will replace the still that’s displayed before the player starts playing."},
+	{FlagName: "new-still-media-id", FieldPath: "Body.NewStillMediaID", Kind: flagutil.FlagKindString, Optional: true, Description: "The hashed ID of an image to replace the still shown before the player starts."},
 	{FlagName: "description", FieldPath: "Body.Description", Kind: flagutil.FlagKindString, Optional: true, Description: "A new description for this media. Accepts plain text or markdown."},
 	{FlagName: "tags", Shorthand: "t", FieldPath: "Body.Tags", Kind: flagutil.FlagKindStringArray, Optional: true, Description: "An array of tag names to apply to the media. This replaces any existing tags. To add tags without replacing existing tags, use bulk-tag-media."},
-	{FlagName: "custom-metadata", Shorthand: "c", FieldPath: "Body.CustomMetadata", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"custom_metadata,omitempty"`, Description: "Custom metadata field values to set, keyed by field key. Values take the\nsame shapes as the Set Custom Metadata Field Value endpoint; a null value\nclears that field and omitted fields are untouched. Requires the custom\nmetadata feature on the account."},
+	{FlagName: "custom-metadata", Shorthand: "c", FieldPath: "Body.CustomMetadata", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"custom_metadata,omitempty"`, Description: "Custom metadata values to set, keyed by field key, in the shapes Set Custom Metadata Field Value takes. Null clears a field; omitted fields are untouched. Requires the custom metadata feature on the account."},
 }
 
 // initUpdateCmd initializes the update command.

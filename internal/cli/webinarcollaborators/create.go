@@ -17,7 +17,7 @@ import (
 
 var createCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "webinar-id", Shorthand: "w", FieldPath: "WebinarID", Kind: flagutil.FlagKindString, Required: true, Description: "Hashed ID of the webinar [required]"},
-	{FlagName: "email", Shorthand: "e", FieldPath: "Body.Email", Kind: flagutil.FlagKindString, Required: true, Description: "Email address of the contact to invite. Creates a new contact if one doesn't exist. Note that viewers cannot be webinar collaborators. [required]"},
+	{FlagName: "email", Shorthand: "e", FieldPath: "Body.Email", Kind: flagutil.FlagKindString, Required: true, Description: "Email address of the contact to invite, created if it doesn't exist. Viewers can't be webinar collaborators. [required]"},
 }
 
 // initCreateCmd initializes the create command.
