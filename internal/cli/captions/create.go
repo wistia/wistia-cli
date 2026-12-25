@@ -18,7 +18,7 @@ import (
 var createCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "media-hashed-id", Shorthand: "m", FieldPath: "MediaHashedID", Kind: flagutil.FlagKindString, Required: true, Description: "The hashed ID of the media for which captions are to be added. [required]"},
 	{FlagName: "caption-file", Shorthand: "c", FieldPath: "Body.CaptionFile", Kind: flagutil.FlagKindString, Required: true, Description: "Either an attached SRT file or a string parameter with the contents of an SRT file. [required]"},
-	{FlagName: "language", Shorthand: "l", FieldPath: "Body.Language", Kind: flagutil.FlagKindString, Optional: true, Description: "An optional parameter that denotes which language this file represents. Should conform to ISO-639–2. If left unspecified, the language code will be detected automatically."},
+	{FlagName: "language", Shorthand: "l", FieldPath: "Body.Language", Kind: flagutil.FlagKindString, Optional: true, Description: "The file's ISO 639-2 language code, detected automatically when omitted."},
 }
 
 // initCreateCmd initializes the create command.

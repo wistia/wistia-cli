@@ -269,7 +269,8 @@ func (s *ChannelEpisodes) Get(ctx context.Context, request operations.GetChannel
 // An [expiring access token](https://docs.wistia.com/reference/post_expiring-token)
 // created with the `all:delegate_to_contact_permissions` scope and an
 // authorization granting the `update` permission on this channel can also
-// be used.
+// be used to add a media, when it also carries an authorization granting
+// the `share` permission on that media.
 func (s *ChannelEpisodes) Create(ctx context.Context, request operations.PostChannelsChannelHashedIDChannelEpisodesRequest, opts ...operations.Option) (*operations.PostChannelsChannelHashedIDChannelEpisodesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
