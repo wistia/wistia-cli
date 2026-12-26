@@ -85,7 +85,7 @@ const (
 	PutMediasMediaIDCustomizationsPlaybackVideoFoamRequestUnionTypePutMediasMediaIDCustomizationsPlaybackVideoFoamRequest PutMediasMediaIDCustomizationsPlaybackVideoFoamRequestUnionType = "put_medias_mediaId_customizations_playback_videoFoam_request"
 )
 
-// PutMediasMediaIDCustomizationsPlaybackVideoFoamRequestUnion - When set to true, the video will adjust its size according to its parent element. It can also be an object specifying min/max width or height.
+// PutMediasMediaIDCustomizationsPlaybackVideoFoamRequestUnion - When true, the video resizes to fit its parent element. Can also be an object of min/max width or height.
 type PutMediasMediaIDCustomizationsPlaybackVideoFoamRequestUnion struct {
 	Boolean                                                *bool                                                   `queryParam:"inline" union:"member"`
 	PutMediasMediaIDCustomizationsPlaybackVideoFoamRequest *PutMediasMediaIDCustomizationsPlaybackVideoFoamRequest `queryParam:"inline" union:"member"`
@@ -179,15 +179,15 @@ func (u PutMediasMediaIDCustomizationsPlaybackVideoFoamRequestUnion) MarshalJSON
 // only the fields you send are changed (partial update). Send a field as null
 // to reset it to its default.
 type PutMediasMediaIDCustomizationsPlaybackRequestBody struct {
-	// If set to true, the video will play as soon as it’s ready. Note that autoplay might not work on some devices and browsers.
+	// When true, the video plays as soon as it’s ready. Autoplay may not work on some devices and browsers.
 	AutoPlay *bool `json:"autoPlay,omitzero"`
-	// Determines how videos handle autoplay in contexts where normal autoplay might be blocked. Options are "true", "allow", and "false".
+	// How the video handles autoplay where normal autoplay may be blocked: "true", "allow", or "false".
 	SilentAutoPlay *string `json:"silentAutoPlay,omitzero"`
 	// If set to true, the video will start in a muted state.
 	Muted *bool `json:"muted,omitzero"`
 	// Sets the volume of the video.
 	Volume *float64 `json:"volume,omitzero"`
-	// If set to true, controls like the big play button, playbar, volume, etc. will be visible as soon as the video is embedded.
+	// When true, controls such as the big play button, playbar, and volume show as soon as the video is embedded.
 	ControlsVisibleOnLoad *bool `json:"controlsVisibleOnLoad,omitzero"`
 	// Indicates if the play button is visible.
 	PlayButton *bool `json:"playButton,omitzero"`
@@ -213,11 +213,11 @@ type PutMediasMediaIDCustomizationsPlaybackRequestBody struct {
 	VideoQuality *string `json:"videoQuality,omitzero"`
 	// If set to true, HLS adaptive bitrate streaming is enabled.
 	Hls *bool `json:"hls,omitzero"`
-	// Determines what happens when the video ends. Options are "default" (stays on the last frame), "reset" (shows thumbnail and controls), and "loop" (plays again from the start).
+	// What happens when the video ends: "default" stays on the last frame, "reset" shows the thumbnail and controls, and "loop" plays again from the start.
 	EndVideoBehavior *string `json:"endVideoBehavior,omitzero"`
 	// If set to false, videos will play within the native mobile player.
 	Playsinline *bool `json:"playsinline,omitzero"`
-	// If set to true and this video has a playlist, it will loop back to the first video after the last one has finished.
+	// When true and the video has a playlist, it loops back to the first video after the last.
 	PlaylistLoop *bool `json:"playlistLoop,omitzero"`
 	// Enables the use of specially crafted links on the page to associate with a video, turning them into a playlist.
 	PlaylistLinks *bool `json:"playlistLinks,omitzero"`
@@ -225,7 +225,7 @@ type PutMediasMediaIDCustomizationsPlaybackRequestBody struct {
 	PlayPauseNotifier *bool `json:"playPauseNotifier,omitzero"`
 	// If set to false for a muted autoplay video, the video won’t pause when out of view.
 	PlaySuspendedOffScreen *bool `json:"playSuspendedOffScreen,omitzero"`
-	// Determines if the video should resume from where the viewer left off. Options are "true", "false", and "auto".
+	// Whether the video resumes where the viewer left off: "true", "false", or "auto".
 	Resumable *string `json:"resumable,omitzero"`
 	// Sets the video’s preload property. Possible values are metadata, auto, none, true, and false.
 	Preload *string `json:"preload,omitzero"`
@@ -233,11 +233,11 @@ type PutMediasMediaIDCustomizationsPlaybackRequestBody struct {
 	Time *string `json:"time,omitzero"`
 	// If set to false, the key moments feature will be disabled.
 	KeyMoments *bool `json:"keyMoments,omitzero"`
-	// If set to false, the video will not automatically go to fullscreen mode on mobile when rotated to landscape.
+	// When false, the video doesn’t go fullscreen on mobile when rotated to landscape.
 	FullscreenOnRotateToLandscape *bool `json:"fullscreenOnRotateToLandscape,omitzero"`
 	// If set to true, the video will try to play in a pseudo-fullscreen mode on certain mobile devices.
 	FakeFullScreen *bool `json:"fakeFullScreen,omitzero"`
-	// When set to true, the video will adjust its size according to its parent element. It can also be an object specifying min/max width or height.
+	// When true, the video resizes to fit its parent element. Can also be an object of min/max width or height.
 	VideoFoam *PutMediasMediaIDCustomizationsPlaybackVideoFoamRequestUnion `json:"videoFoam,omitzero"`
 	// If set to transparent, the background behind the player will be transparent instead of black.
 	Wmode *string `json:"wmode,omitzero"`
@@ -251,7 +251,7 @@ type PutMediasMediaIDCustomizationsPlaybackRequestBody struct {
 	Seo *bool `json:"seo,omitzero"`
 	// If set to true, data for each viewing session will not be tracked.
 	DoNotTrack *bool `json:"doNotTrack,omitzero"`
-	// If set to false, the option to “Copy Link and Thumbnail” will be removed when right-clicking on the video.
+	// When false, the right-click menu has no “Copy Link and Thumbnail” option.
 	CopyLinkAndThumbnailEnabled *bool `json:"copyLinkAndThumbnailEnabled,omitzero"`
 	// Associate a specific email address with this video’s viewing sessions.
 	Email *string `json:"email,omitzero"`
@@ -564,6 +564,16 @@ const (
 
 func (e PutMediasMediaIDCustomizationsPlaybackCode) ToPointer() *PutMediasMediaIDCustomizationsPlaybackCode {
 	return &e
+}
+
+// PutMediasMediaIDCustomizationsPlaybackCodeValues returns every known PutMediasMediaIDCustomizationsPlaybackCode value in schema order.
+func PutMediasMediaIDCustomizationsPlaybackCodeValues() []PutMediasMediaIDCustomizationsPlaybackCode {
+	return []PutMediasMediaIDCustomizationsPlaybackCode{
+		PutMediasMediaIDCustomizationsPlaybackCodeUnauthorizedCredentials,
+		PutMediasMediaIDCustomizationsPlaybackCodeAccountInactive,
+		PutMediasMediaIDCustomizationsPlaybackCodeUnauthorizedScope,
+		PutMediasMediaIDCustomizationsPlaybackCodeUnauthorizedParams,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

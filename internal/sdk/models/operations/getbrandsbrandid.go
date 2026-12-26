@@ -39,6 +39,16 @@ func (e GetBrandsBrandIDCode) ToPointer() *GetBrandsBrandIDCode {
 	return &e
 }
 
+// GetBrandsBrandIDCodeValues returns every known GetBrandsBrandIDCode value in schema order.
+func GetBrandsBrandIDCodeValues() []GetBrandsBrandIDCode {
+	return []GetBrandsBrandIDCode{
+		GetBrandsBrandIDCodeUnauthorizedCredentials,
+		GetBrandsBrandIDCodeAccountInactive,
+		GetBrandsBrandIDCodeUnauthorizedScope,
+		GetBrandsBrandIDCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetBrandsBrandIDCode) IsExact() bool {
 	if e != nil {
@@ -181,7 +191,7 @@ const (
 	GetBrandsBrandIDPageBackgroundColorTypeUnknown           GetBrandsBrandIDPageBackgroundColorType = "Unknown"
 )
 
-// GetBrandsBrandIDPageBackgroundColor - The brand color used for page backgrounds. Either a hex color string or a gradient represented as an array of [hexColor, percentage] tuples. Null when unset.
+// GetBrandsBrandIDPageBackgroundColor - The page background color: a hex color or a gradient as an array of [hexColor, percentage] tuples. Null when unset.
 type GetBrandsBrandIDPageBackgroundColor struct {
 	Str               *string         `queryParam:"inline" union:"member"`
 	ArrayOfArrayOfAny [][]any         `queryParam:"inline" union:"member"`
@@ -309,6 +319,15 @@ func (e GetBrandsBrandIDContrastIcons) ToPointer() *GetBrandsBrandIDContrastIcon
 	return &e
 }
 
+// GetBrandsBrandIDContrastIconsValues returns every known GetBrandsBrandIDContrastIcons value in schema order.
+func GetBrandsBrandIDContrastIconsValues() []GetBrandsBrandIDContrastIcons {
+	return []GetBrandsBrandIDContrastIcons{
+		GetBrandsBrandIDContrastIconsEnabled,
+		GetBrandsBrandIDContrastIconsDisabled,
+		GetBrandsBrandIDContrastIconsUnset,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetBrandsBrandIDContrastIcons) IsExact() bool {
 	if e != nil {
@@ -331,6 +350,15 @@ const (
 
 func (e GetBrandsBrandIDOpaqueControls) ToPointer() *GetBrandsBrandIDOpaqueControls {
 	return &e
+}
+
+// GetBrandsBrandIDOpaqueControlsValues returns every known GetBrandsBrandIDOpaqueControls value in schema order.
+func GetBrandsBrandIDOpaqueControlsValues() []GetBrandsBrandIDOpaqueControls {
+	return []GetBrandsBrandIDOpaqueControls{
+		GetBrandsBrandIDOpaqueControlsEnabled,
+		GetBrandsBrandIDOpaqueControlsDisabled,
+		GetBrandsBrandIDOpaqueControlsUnset,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -365,7 +393,7 @@ func (g *GetBrandsBrandIDPageLogoDimensions) GetHeight() *int64 {
 
 // GetBrandsBrandIDPageLogo - The brand logo used for pages. Null when unset.
 type GetBrandsBrandIDPageLogo struct {
-	// The Wistia delivery URL of the logo image, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, this must reference an image already in the account: the `asset.url` returned by uploading a file to the Upload API with `asset_type=brand_image`, or a URL read back from a brand.
+	// The logo image's Wistia delivery URL, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, it must be an image already in the account: the `asset.url` from an Upload API upload with `asset_type=brand_image`, or a URL read back from a brand.
 	URL        *string                                                               `json:"url,omitzero"`
 	Dimensions optionalnullable.OptionalNullable[GetBrandsBrandIDPageLogoDimensions] `json:"dimensions,omitzero"`
 	// The size multiplier of the logo.
@@ -425,7 +453,7 @@ func (g *GetBrandsBrandIDPlayerLogoDimensions) GetHeight() *int64 {
 
 // GetBrandsBrandIDPlayerLogo - The brand logo used for the player. Null when unset.
 type GetBrandsBrandIDPlayerLogo struct {
-	// The Wistia delivery URL of the logo image, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, this must reference an image already in the account: the `asset.url` returned by uploading a file to the Upload API with `asset_type=brand_image`, or a URL read back from a brand.
+	// The logo image's Wistia delivery URL, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, it must be an image already in the account: the `asset.url` from an Upload API upload with `asset_type=brand_image`, or a URL read back from a brand.
 	URL        *string                                                                 `json:"url,omitzero"`
 	Dimensions optionalnullable.OptionalNullable[GetBrandsBrandIDPlayerLogoDimensions] `json:"dimensions,omitzero"`
 	// The size multiplier of the logo.
@@ -479,7 +507,7 @@ type GetBrandsBrandIDResponseBody struct {
 	Updated *time.Time `json:"updated,omitzero"`
 	// The primary brand color, used for primary buttons and the player playbar. Either a hex color string or a gradient represented as an array of [hexColor, percentage] tuples. Null when unset.
 	PrimaryColor optionalnullable.OptionalNullable[GetBrandsBrandIDPrimaryColor] `json:"primary_color,omitzero"`
-	// The brand color used for page backgrounds. Either a hex color string or a gradient represented as an array of [hexColor, percentage] tuples. Null when unset.
+	// The page background color: a hex color or a gradient as an array of [hexColor, percentage] tuples. Null when unset.
 	PageBackgroundColor optionalnullable.OptionalNullable[GetBrandsBrandIDPageBackgroundColor] `json:"page_background_color,omitzero"`
 	// The brand font family for body text. Null when unset.
 	BodyFontFamily optionalnullable.OptionalNullable[string] `json:"body_font_family,omitzero"`
