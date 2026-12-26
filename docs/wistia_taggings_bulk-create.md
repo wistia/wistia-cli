@@ -37,7 +37,7 @@ wistia taggings bulk-create [flags]
       --body string              Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF.
       --hashed-ids stringArray   An array of the media hashed IDs to be tagged. [required]
   -h, --help                     help for bulk-create
-  -t, --tag-names stringArray    An array of tag names to add to each media. Names are lowercased and their whitespace collapsed. Each name must be non-blank and at most 50 characters, and a request can include at most 100 names. [required]
+  -t, --tag-names stringArray    Tag names to add to each media, at most 100. Names are lowercased and whitespace-collapsed, and each must be non-blank and at most 50 characters. [required]
 ```
 
 ### Options inherited from parent commands

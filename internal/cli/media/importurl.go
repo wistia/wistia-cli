@@ -16,7 +16,7 @@ import (
 
 var importURLCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "url", Shorthand: "u", FieldPath: "URL", Kind: flagutil.FlagKindString, Required: true, Description: "The publicly accessible URL of the media file to import. [required]"},
-	{FlagName: "folder-id", Shorthand: "f", FieldPath: "FolderID", Kind: flagutil.FlagKindString, Optional: true, Description: "The hashed ID of the folder (project) to import the media into. If not provided, a new folder will be created."},
+	{FlagName: "folder-id", Shorthand: "f", FieldPath: "FolderID", Kind: flagutil.FlagKindString, Optional: true, Description: "The hashed ID of the folder (project) to import into. Omit to create a new folder."},
 }
 
 // initImportUrlCmd initializes the import-url command.

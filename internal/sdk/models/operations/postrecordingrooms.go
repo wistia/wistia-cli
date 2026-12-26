@@ -12,7 +12,7 @@ import (
 
 // PostRecordingRoomsRequest - The recording room to add to the account.
 type PostRecordingRoomsRequest struct {
-	// The room's name, used as the last part of its URLs. Lowercase letters, numbers, hyphens and underscores only, with at least one letter or number, and unique within the account.
+	// The room's name, used as the last part of its URLs: lowercase letters, numbers, - and _, with at least one letter or number. Unique within the account.
 	Slug string `json:"slug"`
 	// Whether the host has to let each guest in. Defaults to false, so guests join as soon as they open the guest link.
 	RequiresManualAdmission *bool `default:"false" json:"requires_manual_admission"`
@@ -55,6 +55,16 @@ const (
 
 func (e PostRecordingRoomsCode) ToPointer() *PostRecordingRoomsCode {
 	return &e
+}
+
+// PostRecordingRoomsCodeValues returns every known PostRecordingRoomsCode value in schema order.
+func PostRecordingRoomsCodeValues() []PostRecordingRoomsCode {
+	return []PostRecordingRoomsCode{
+		PostRecordingRoomsCodeUnauthorizedCredentials,
+		PostRecordingRoomsCodeAccountInactive,
+		PostRecordingRoomsCodeUnauthorizedScope,
+		PostRecordingRoomsCodeUnauthorizedParams,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

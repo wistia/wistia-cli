@@ -13,18 +13,14 @@ import (
 type PutMediasMediaHashedIDRequestBody struct {
 	// The media’s new name.
 	Name *string `json:"name,omitzero"`
-	// The Wistia hashed ID of an image that will replace the still that’s displayed before the player starts playing.
+	// The hashed ID of an image to replace the still shown before the player starts.
 	//
 	NewStillMediaID *string `json:"new_still_media_id,omitzero"`
 	// A new description for this media. Accepts plain text or markdown.
 	Description *string `json:"description,omitzero"`
 	// An array of tag names to apply to the media. This replaces any existing tags. To add tags without replacing existing tags, use bulk-tag-media.
 	Tags []string `json:"tags,omitzero"`
-	// Custom metadata field values to set, keyed by field key. Values take the
-	// same shapes as the Set Custom Metadata Field Value endpoint; a null value
-	// clears that field and omitted fields are untouched. Requires the custom
-	// metadata feature on the account.
-	//
+	// Custom metadata values to set, keyed by field key, in the shapes Set Custom Metadata Field Value takes. Null clears a field; omitted fields are untouched. Requires the custom metadata feature on the account.
 	CustomMetadata map[string]any `json:"custom_metadata,omitzero"`
 }
 
@@ -119,6 +115,16 @@ func (e PutMediasMediaHashedIDCode) ToPointer() *PutMediasMediaHashedIDCode {
 	return &e
 }
 
+// PutMediasMediaHashedIDCodeValues returns every known PutMediasMediaHashedIDCode value in schema order.
+func PutMediasMediaHashedIDCodeValues() []PutMediasMediaHashedIDCode {
+	return []PutMediasMediaHashedIDCode{
+		PutMediasMediaHashedIDCodeUnauthorizedCredentials,
+		PutMediasMediaHashedIDCodeAccountInactive,
+		PutMediasMediaHashedIDCodeUnauthorizedScope,
+		PutMediasMediaHashedIDCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PutMediasMediaHashedIDCode) IsExact() bool {
 	if e != nil {
@@ -147,6 +153,19 @@ func (e PutMediasMediaHashedIDType) ToPointer() *PutMediasMediaHashedIDType {
 	return &e
 }
 
+// PutMediasMediaHashedIDTypeValues returns every known PutMediasMediaHashedIDType value in schema order.
+func PutMediasMediaHashedIDTypeValues() []PutMediasMediaHashedIDType {
+	return []PutMediasMediaHashedIDType{
+		PutMediasMediaHashedIDTypeVideo,
+		PutMediasMediaHashedIDTypeAudio,
+		PutMediasMediaHashedIDTypeImage,
+		PutMediasMediaHashedIDTypePdfDocument,
+		PutMediasMediaHashedIDTypeMicrosoftOfficeDocument,
+		PutMediasMediaHashedIDTypeSwf,
+		PutMediasMediaHashedIDTypeUnknownType,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PutMediasMediaHashedIDType) IsExact() bool {
 	if e != nil {
@@ -170,6 +189,16 @@ const (
 
 func (e PutMediasMediaHashedIDStatus) ToPointer() *PutMediasMediaHashedIDStatus {
 	return &e
+}
+
+// PutMediasMediaHashedIDStatusValues returns every known PutMediasMediaHashedIDStatus value in schema order.
+func PutMediasMediaHashedIDStatusValues() []PutMediasMediaHashedIDStatus {
+	return []PutMediasMediaHashedIDStatus{
+		PutMediasMediaHashedIDStatusQueued,
+		PutMediasMediaHashedIDStatusProcessing,
+		PutMediasMediaHashedIDStatusReady,
+		PutMediasMediaHashedIDStatusFailed,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

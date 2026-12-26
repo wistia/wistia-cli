@@ -41,7 +41,7 @@ wistia brands delete [brand-id] [flags]
 ```
   -b, --brand-id string          The id of the brand (or pass it as the [brand-id] argument)
   -h, --help                     help for delete
-  -s, --sync-to-customizations   When true, the brand's values are baked into the customizations of everything it was applied to before it is deleted, so those items keep their current appearance. Defaults to false.
+  -s, --sync-to-customizations   When true, the brand's values are written into the customizations of everything it was applied to before deletion, so they keep their current appearance. Defaults to false.
 ```
 
 ### Options inherited from parent commands

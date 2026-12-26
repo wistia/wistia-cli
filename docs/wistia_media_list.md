@@ -30,7 +30,7 @@ wistia media list [flags]
 ### Options
 
 ```
-  -a, --archived                          Filter by archived status. True will return only archived medias, while false will return only active medias.
+  -a, --archived                          Only archived media (true) or only active media (false).
   -c, --cursor string                     Cursor pagination. When cursor pagination is enabled, each record returned
                                           has a 'cursor': pass the last one as 'cursor[after]' for the next page, or
                                           the first one as 'cursor[before]' for the previous page. A cursor only works with the 'sort_by' it was fetched with.

@@ -36,10 +36,10 @@ wistia media copy [media-hashed-id] [flags]
 
 ```
       --body string              Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF.
-  -f, --folder-id int            The ID of the folder where you want the new copy placed. Defaults to the source media’s current folder if omitted or invalid.
+  -f, --folder-id int            The ID of the folder for the copy. Defaults to the source media’s folder if omitted or invalid.
   -h, --help                     help for copy
   -m, --media-hashed-id string   The hashed ID of the media. (or pass it as the [media-hashed-id] argument)
-      --owner string             An email address specifying the owner of the new media. Defaults to the source media’s current owner if omitted or invalid.
+      --owner string             Email of the copy’s owner. Defaults to the source media’s owner if omitted or invalid.
 ```
 
 ### Options inherited from parent commands

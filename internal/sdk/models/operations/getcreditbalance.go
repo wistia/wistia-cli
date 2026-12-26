@@ -23,6 +23,16 @@ func (e GetCreditBalanceCode) ToPointer() *GetCreditBalanceCode {
 	return &e
 }
 
+// GetCreditBalanceCodeValues returns every known GetCreditBalanceCode value in schema order.
+func GetCreditBalanceCodeValues() []GetCreditBalanceCode {
+	return []GetCreditBalanceCode{
+		GetCreditBalanceCodeUnauthorizedCredentials,
+		GetCreditBalanceCodeAccountInactive,
+		GetCreditBalanceCodeUnauthorizedScope,
+		GetCreditBalanceCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetCreditBalanceCode) IsExact() bool {
 	if e != nil {
@@ -34,12 +44,23 @@ func (e *GetCreditBalanceCode) IsExact() bool {
 	return false
 }
 
-// GetCreditBalanceResponseBody - The current account's available Credits balance and expected next recurring grant date.
+// GetCreditBalanceResponseBody - The current account's available Credits balance, monthly Credit allowance and expected next recurring grant.
 type GetCreditBalanceResponseBody struct {
 	// Available Credits as an exact, nonnegative decimal string.
 	Balance string `json:"balance"`
-	// Expected next recurring Credits grant boundary from the account's billing schedule, as an ISO 8601 timestamp. Null when no scheduled grant can be determined. Processing may occur later, and other grants may arrive sooner.
+	// Expected next recurring Credits grant boundary from the account's billing schedule, as an ISO 8601 timestamp. Null when no scheduled grant can be determined, or when the plan ends without renewing by then. Processing may occur later, and other grants may arrive sooner.
 	NextGrantAt *time.Time `json:"next_grant_at"`
+	// Credits the account's plan and Credits add-on grant each month, as an exact
+	// decimal string. Null when the account has no monthly allowance or is
+	// cancelled.
+	//
+	MonthlyAllowance *string `json:"monthly_allowance"`
+	// Credits expected in the grant at `next_grant_at`, as an exact decimal string:
+	// the monthly allowance from the account's current subscriptions, so a plan
+	// change scheduled for the end of the period is not reflected. Null when
+	// `next_grant_at` is null.
+	//
+	NextGrantAmount *string `json:"next_grant_amount"`
 }
 
 func (g GetCreditBalanceResponseBody) MarshalJSON() ([]byte, error) {
@@ -65,6 +86,20 @@ func (g *GetCreditBalanceResponseBody) GetNextGrantAt() *time.Time {
 		return nil
 	}
 	return g.NextGrantAt
+}
+
+func (g *GetCreditBalanceResponseBody) GetMonthlyAllowance() *string {
+	if g == nil {
+		return nil
+	}
+	return g.MonthlyAllowance
+}
+
+func (g *GetCreditBalanceResponseBody) GetNextGrantAmount() *string {
+	if g == nil {
+		return nil
+	}
+	return g.NextGrantAmount
 }
 
 type GetCreditBalanceResponse struct {

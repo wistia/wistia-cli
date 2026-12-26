@@ -44,8 +44,7 @@ wistia analytics-media get-embed-locations-timeseries [media-id] [flags]
 ### Options
 
 ```
-      --embed-url string     Filter results to a single embed URL. When provided, only analytics for
-                             the page matching this URL are returned. The protocol is optional (https is assumed).
+      --embed-url string     Only analytics for the page at this embed URL. The protocol is optional (https is assumed).
       --end-date string      End date for the analytics period in ISO 8601 format (YYYY-MM-DD). Exclusive — the range ends before the beginning of this date. Must be on or after 'start_date' and no more than 730 days after it. [required]
   -g, --granularity string   The time granularity for the timeseries data. (options: daily, weekly, monthly) [required]
   -h, --help                 help for get-embed-locations-timeseries

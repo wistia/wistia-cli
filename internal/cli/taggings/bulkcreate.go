@@ -16,7 +16,7 @@ import (
 
 var bulkCreateCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "hashed-ids", FieldPath: "HashedIds", Kind: flagutil.FlagKindStringArray, Required: true, Description: "An array of the media hashed IDs to be tagged. [required]"},
-	{FlagName: "tag-names", Shorthand: "t", FieldPath: "TagNames", Kind: flagutil.FlagKindStringArray, Required: true, Description: "An array of tag names to add to each media. Names are lowercased and their whitespace collapsed. Each name must be non-blank and at most 50 characters, and a request can include at most 100 names. [required]"},
+	{FlagName: "tag-names", Shorthand: "t", FieldPath: "TagNames", Kind: flagutil.FlagKindStringArray, Required: true, Description: "Tag names to add to each media, at most 100. Names are lowercased and whitespace-collapsed, and each must be non-blank and at most 50 characters. [required]"},
 }
 
 // initBulkCreateCmd initializes the bulk-create command.

@@ -4,7 +4,8 @@ Get Credit Balance
 
 ### Synopsis
 
-Retrieves the current account's available credit balance and expected next recurring credit grant time.
+Retrieves the current account's available credit balance, monthly credit allowance, and expected next
+recurring credit grant time and amount.
 
 The balance is a near-real-time hint and can lag one in-flight metered operation. A `402`
 response from an operation is authoritative when deciding whether more credits are required.

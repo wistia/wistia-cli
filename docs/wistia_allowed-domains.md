@@ -45,5 +45,6 @@ wistia allowed-domains [flags]
 * [wistia allowed-domains delete](wistia_allowed-domains_delete.md)	 - Delete Allowed Domain
 * [wistia allowed-domains get](wistia_allowed-domains_get.md)	 - Show Allowed Domain
 * [wistia allowed-domains list](wistia_allowed-domains_list.md)	 - List Allowed Domains
+* [wistia allowed-domains update-domain-restriction](wistia_allowed-domains_update-domain-restriction.md)	 - Update Domain Restriction
 
 Exit codes: 0 ok · 1 runtime · 2 usage · 3 authentication/authorization

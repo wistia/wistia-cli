@@ -16,7 +16,7 @@ import (
 type DeleteBrandsBrandIDRequest struct {
 	// The id of the brand
 	BrandID string `pathParam:"style=simple,explode=false,name=brandId"`
-	// When true, the brand's values are baked into the customizations of everything it was applied to before it is deleted, so those items keep their current appearance. Defaults to false.
+	// When true, the brand's values are written into the customizations of everything it was applied to before deletion, so they keep their current appearance. Defaults to false.
 	SyncToCustomizations *bool `queryParam:"style=form,explode=true,name=sync_to_customizations"`
 }
 
@@ -46,6 +46,16 @@ const (
 
 func (e DeleteBrandsBrandIDCode) ToPointer() *DeleteBrandsBrandIDCode {
 	return &e
+}
+
+// DeleteBrandsBrandIDCodeValues returns every known DeleteBrandsBrandIDCode value in schema order.
+func DeleteBrandsBrandIDCodeValues() []DeleteBrandsBrandIDCode {
+	return []DeleteBrandsBrandIDCode{
+		DeleteBrandsBrandIDCodeUnauthorizedCredentials,
+		DeleteBrandsBrandIDCodeAccountInactive,
+		DeleteBrandsBrandIDCodeUnauthorizedScope,
+		DeleteBrandsBrandIDCodeUnauthorizedParams,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -190,7 +200,7 @@ const (
 	DeleteBrandsBrandIDPageBackgroundColorTypeUnknown           DeleteBrandsBrandIDPageBackgroundColorType = "Unknown"
 )
 
-// DeleteBrandsBrandIDPageBackgroundColor - The brand color used for page backgrounds. Either a hex color string or a gradient represented as an array of [hexColor, percentage] tuples. Null when unset.
+// DeleteBrandsBrandIDPageBackgroundColor - The page background color: a hex color or a gradient as an array of [hexColor, percentage] tuples. Null when unset.
 type DeleteBrandsBrandIDPageBackgroundColor struct {
 	Str               *string         `queryParam:"inline" union:"member"`
 	ArrayOfArrayOfAny [][]any         `queryParam:"inline" union:"member"`
@@ -318,6 +328,15 @@ func (e DeleteBrandsBrandIDContrastIcons) ToPointer() *DeleteBrandsBrandIDContra
 	return &e
 }
 
+// DeleteBrandsBrandIDContrastIconsValues returns every known DeleteBrandsBrandIDContrastIcons value in schema order.
+func DeleteBrandsBrandIDContrastIconsValues() []DeleteBrandsBrandIDContrastIcons {
+	return []DeleteBrandsBrandIDContrastIcons{
+		DeleteBrandsBrandIDContrastIconsEnabled,
+		DeleteBrandsBrandIDContrastIconsDisabled,
+		DeleteBrandsBrandIDContrastIconsUnset,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DeleteBrandsBrandIDContrastIcons) IsExact() bool {
 	if e != nil {
@@ -340,6 +359,15 @@ const (
 
 func (e DeleteBrandsBrandIDOpaqueControls) ToPointer() *DeleteBrandsBrandIDOpaqueControls {
 	return &e
+}
+
+// DeleteBrandsBrandIDOpaqueControlsValues returns every known DeleteBrandsBrandIDOpaqueControls value in schema order.
+func DeleteBrandsBrandIDOpaqueControlsValues() []DeleteBrandsBrandIDOpaqueControls {
+	return []DeleteBrandsBrandIDOpaqueControls{
+		DeleteBrandsBrandIDOpaqueControlsEnabled,
+		DeleteBrandsBrandIDOpaqueControlsDisabled,
+		DeleteBrandsBrandIDOpaqueControlsUnset,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -374,7 +402,7 @@ func (d *DeleteBrandsBrandIDPageLogoDimensions) GetHeight() *int64 {
 
 // DeleteBrandsBrandIDPageLogo - The brand logo used for pages. Null when unset.
 type DeleteBrandsBrandIDPageLogo struct {
-	// The Wistia delivery URL of the logo image, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, this must reference an image already in the account: the `asset.url` returned by uploading a file to the Upload API with `asset_type=brand_image`, or a URL read back from a brand.
+	// The logo image's Wistia delivery URL, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, it must be an image already in the account: the `asset.url` from an Upload API upload with `asset_type=brand_image`, or a URL read back from a brand.
 	URL        *string                                                                  `json:"url,omitzero"`
 	Dimensions optionalnullable.OptionalNullable[DeleteBrandsBrandIDPageLogoDimensions] `json:"dimensions,omitzero"`
 	// The size multiplier of the logo.
@@ -434,7 +462,7 @@ func (d *DeleteBrandsBrandIDPlayerLogoDimensions) GetHeight() *int64 {
 
 // DeleteBrandsBrandIDPlayerLogo - The brand logo used for the player. Null when unset.
 type DeleteBrandsBrandIDPlayerLogo struct {
-	// The Wistia delivery URL of the logo image, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, this must reference an image already in the account: the `asset.url` returned by uploading a file to the Upload API with `asset_type=brand_image`, or a URL read back from a brand.
+	// The logo image's Wistia delivery URL, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, it must be an image already in the account: the `asset.url` from an Upload API upload with `asset_type=brand_image`, or a URL read back from a brand.
 	URL        *string                                                                    `json:"url,omitzero"`
 	Dimensions optionalnullable.OptionalNullable[DeleteBrandsBrandIDPlayerLogoDimensions] `json:"dimensions,omitzero"`
 	// The size multiplier of the logo.
@@ -488,7 +516,7 @@ type DeleteBrandsBrandIDResponseBody struct {
 	Updated *time.Time `json:"updated,omitzero"`
 	// The primary brand color, used for primary buttons and the player playbar. Either a hex color string or a gradient represented as an array of [hexColor, percentage] tuples. Null when unset.
 	PrimaryColor optionalnullable.OptionalNullable[DeleteBrandsBrandIDPrimaryColor] `json:"primary_color,omitzero"`
-	// The brand color used for page backgrounds. Either a hex color string or a gradient represented as an array of [hexColor, percentage] tuples. Null when unset.
+	// The page background color: a hex color or a gradient as an array of [hexColor, percentage] tuples. Null when unset.
 	PageBackgroundColor optionalnullable.OptionalNullable[DeleteBrandsBrandIDPageBackgroundColor] `json:"page_background_color,omitzero"`
 	// The brand font family for body text. Null when unset.
 	BodyFontFamily optionalnullable.OptionalNullable[string] `json:"body_font_family,omitzero"`

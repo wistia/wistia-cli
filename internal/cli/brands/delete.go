@@ -17,7 +17,7 @@ import (
 
 var deleteCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "brand-id", Shorthand: "b", FieldPath: "BrandID", Kind: flagutil.FlagKindString, Required: true, Description: "The id of the brand [required]"},
-	{FlagName: "sync-to-customizations", Shorthand: "s", FieldPath: "SyncToCustomizations", Kind: flagutil.FlagKindBool, Optional: true, Description: "When true, the brand's values are baked into the customizations of everything it was applied to before it is deleted, so those items keep their current appearance. Defaults to false."},
+	{FlagName: "sync-to-customizations", Shorthand: "s", FieldPath: "SyncToCustomizations", Kind: flagutil.FlagKindBool, Optional: true, Description: "When true, the brand's values are written into the customizations of everything it was applied to before deletion, so they keep their current appearance. Defaults to false."},
 }
 
 // initDeleteCmd initializes the delete command.

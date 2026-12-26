@@ -53,7 +53,7 @@ wistia brands update [brand-id] [flags]
   -n, --name string                    The brand's display name. Renaming the account-level default brand is ignored; its name is managed by Wistia.
       --opaque-controls string         Controls the opacity of the video player control bar and big play button. (options: enabled, disabled, unset)
       --page-background-color string   JSON value (one of: string | array of array of any)
-      --page-logo string               The brand logo used for pages. On accounts without custom branding the player logo is ignored, but the page logo is always applied.
+      --page-logo string               The brand logo used for pages, applied even on accounts without custom branding.
       --player-logo string             The brand logo used for the player. Ignored on accounts whose plan doesn't include custom branding.
       --primary-color string           JSON value (one of: string | array of array of any)
 ```

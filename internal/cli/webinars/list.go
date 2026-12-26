@@ -21,7 +21,7 @@ var listCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "sort-by", FieldPath: "SortBy", Kind: flagutil.FlagKindEnum, Optional: true, EnumValues: []string{"scheduled_for", "title", "created", "updated", "id"}, Description: "Field to sort by. When using cursor pagination (see cursor param),\nonly 'id' and 'scheduled_for' are supported. All other sort_by options\n('title', 'created', 'updated') require offset pagination.\n(options: scheduled_for, title, created, updated, id)"},
 	{FlagName: "sort-direction", FieldPath: "SortDirection", Kind: flagutil.FlagKindIntEnum, Optional: true, EnumValues: []string{"0", "1"}, Description: "Sort direction (0 = desc, 1 = asc; default is 1) (options: 0, 1)"},
 	{FlagName: "hashed-ids", FieldPath: "HashedIds", Kind: flagutil.FlagKindStringArray, Optional: true, Description: "Filter by specific webinars IDs"},
-	{FlagName: "started", FieldPath: "Started", Kind: flagutil.FlagKindEnum, Optional: true, EnumValues: []string{"true", "false"}, Description: "Filter by whether the webinar has started. Use \"true\" for webinars that have started, \"false\" for webinars that have not started yet (options: true, false)"},
+	{FlagName: "started", FieldPath: "Started", Kind: flagutil.FlagKindEnum, Optional: true, EnumValues: []string{"true", "false"}, Description: "Only webinars that have started (\"true\") or not yet started (\"false\"). (options: true, false)"},
 	{FlagName: "series-id", FieldPath: "SeriesID", Kind: flagutil.FlagKindString, Optional: true, Description: "Only return webinars belonging to the series with this hashed ID"},
 }
 

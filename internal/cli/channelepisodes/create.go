@@ -18,12 +18,12 @@ import (
 var createCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "channel-hashed-id", Shorthand: "c", FieldPath: "ChannelHashedID", Kind: flagutil.FlagKindString, Required: true, Description: "The hashed ID of the channel to add the episode to. [required]"},
 	{FlagName: "media-id", Shorthand: "m", FieldPath: "Body.MediaID", Kind: flagutil.FlagKindString, Optional: true, Description: "The alphanumeric hashed ID of the media to be added as a channel episode."},
-	{FlagName: "title", Shorthand: "t", FieldPath: "Body.Title", Kind: flagutil.FlagKindString, Optional: true, Description: "The episode's title.  If not provided, the channel episode uses the title of the media used to create it."},
+	{FlagName: "title", Shorthand: "t", FieldPath: "Body.Title", Kind: flagutil.FlagKindString, Optional: true, Description: "The episode's title. Defaults to the media's name."},
 	{FlagName: "description", FieldPath: "Body.Description", Kind: flagutil.FlagKindString, Optional: true, Description: "The episode's description or episode notes."},
 	{FlagName: "summary", Shorthand: "s", FieldPath: "Body.Summary", Kind: flagutil.FlagKindString, Optional: true, Description: "A short summary of the episode that is displayed when space is limited."},
 	{FlagName: "publish-status", FieldPath: "Body.PublishStatus", Kind: flagutil.FlagKindEnum, Optional: true, EnumValues: []string{"draft", "published", "scheduled"}, Description: "The status of whether or not the episode has been published to your channel. (options: draft, published, scheduled)"},
-	{FlagName: "publish-at", FieldPath: "Body.PublishAt", Kind: flagutil.FlagKindDateTime, Optional: true, Description: "The date and time when the episode should be published in UTC timezone. Required when publish_status is 'scheduled'. Must be a valid ISO8601 timestamp in UTC (ending with 'Z').  Can only be provided when publish_status is 'scheduled.'"},
-	{FlagName: "podcast-settings", FieldPath: "Body.PodcastSettings", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"podcast_settings,omitempty"`, Description: "Podcast specific settings for a channel episode. These settings only take effect\nif podcasting is enabled for the channel."},
+	{FlagName: "publish-at", FieldPath: "Body.PublishAt", Kind: flagutil.FlagKindDateTime, Optional: true, Description: "When to publish the episode, as an ISO 8601 UTC timestamp ending in 'Z'. Required when, and only allowed when, publish_status is 'scheduled'."},
+	{FlagName: "podcast-settings", FieldPath: "Body.PodcastSettings", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"podcast_settings,omitempty"`, Description: "Podcast settings for a channel episode, effective only when podcasting is enabled for the channel."},
 }
 
 // initCreateCmd initializes the create command.
@@ -31,7 +31,7 @@ func initCreateCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "create [channel-hashed-id]",
 		Short:   "Create Channel Episode",
-		Long:    "Creates a new channel episode in a channel.\n\n## Requires api token with one of the following permissions\n```\nRead, update & delete anything\n```\n\nTokens with the \"Act with a team member's permissions\" permission\n(`all:delegate_to_contact_permissions` scope) can also be used. Requests\nmade with such a token are authorized using the permissions of the\ncontact assigned to the token.\n\nAn [expiring access token](https://docs.wistia.com/reference/post_expiring-token)\ncreated with the `all:delegate_to_contact_permissions` scope and an\nauthorization granting the `update` permission on this channel can also\nbe used.",
+		Long:    "Creates a new channel episode in a channel.\n\n## Requires api token with one of the following permissions\n```\nRead, update & delete anything\n```\n\nTokens with the \"Act with a team member's permissions\" permission\n(`all:delegate_to_contact_permissions` scope) can also be used. Requests\nmade with such a token are authorized using the permissions of the\ncontact assigned to the token.\n\nAn [expiring access token](https://docs.wistia.com/reference/post_expiring-token)\ncreated with the `all:delegate_to_contact_permissions` scope and an\nauthorization granting the `update` permission on this channel can also\nbe used to add a media, when it also carries an authorization granting\nthe `share` permission on that media.",
 		Example: "  wistia channel-episodes create --channel-hashed-id <id>",
 		Args:    flagutil.PositionalFlagArgs,
 		RunE:    runCreateCmd,
