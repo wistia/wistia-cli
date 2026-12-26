@@ -35,18 +35,18 @@ wistia customizations update-playback [media-id] [flags]
 ### Options
 
 ```
-  -a, --auto-play                           If set to true, the video will play as soon as it’s ready. Note that autoplay might not work on some devices and browsers.
+  -a, --auto-play                           When true, the video plays as soon as it’s ready. Autoplay may not work on some devices and browsers.
       --body string                         Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF.
   -b, --bpb-time string                     Controls when the big play button appears, expressed as a string.
       --click-for-sound                     If set to true, viewers can click to enable sound on a muted video.
-      --controls-visible-on-load            If set to true, controls like the big play button, playbar, volume, etc. will be visible as soon as the video is embedded.
-      --copy-link-and-thumbnail-enabled     If set to false, the option to “Copy Link and Thumbnail” will be removed when right-clicking on the video.
+      --controls-visible-on-load            When true, controls such as the big play button, playbar, and volume show as soon as the video is embedded.
+      --copy-link-and-thumbnail-enabled     When false, the right-click menu has no “Copy Link and Thumbnail” option.
       --do-not-track                        If set to true, data for each viewing session will not be tracked.
       --email string                        Associate a specific email address with this video’s viewing sessions.
-      --end-video-behavior string           Determines what happens when the video ends. Options are "default" (stays on the last frame), "reset" (shows thumbnail and controls), and "loop" (plays again from the start).
+      --end-video-behavior string           What happens when the video ends: "default" stays on the last frame, "reset" shows the thumbnail and controls, and "loop" plays again from the start.
       --fake-full-screen                    If set to true, the video will try to play in a pseudo-fullscreen mode on certain mobile devices.
       --fullscreen-button                   If set to true, the fullscreen button will be available as a video control.
-      --fullscreen-on-rotate-to-landscape   If set to false, the video will not automatically go to fullscreen mode on mobile when rotated to landscape.
+      --fullscreen-on-rotate-to-landscape   When false, the video doesn’t go fullscreen on mobile when rotated to landscape.
   -g, --google-analytics string             Google Analytics tracking configuration to associate with this video’s viewing sessions.
   -h, --help                                help for update-playback
       --hls                                 If set to true, HLS adaptive bitrate streaming is enabled.
@@ -59,16 +59,16 @@ wistia customizations update-playback [media-id] [flags]
       --playback-rate-control               If set to false, the playback speed controls in the settings menu will be hidden.
       --playbar                             If set to true, the playbar will be available. If set to false, it will be hidden.
       --playlist-links                      Enables the use of specially crafted links on the page to associate with a video, turning them into a playlist.
-      --playlist-loop                       If set to true and this video has a playlist, it will loop back to the first video after the last one has finished.
+      --playlist-loop                       When true and the video has a playlist, it loops back to the first video after the last.
       --playsinline                         If set to false, videos will play within the native mobile player.
       --preload string                      Sets the video’s preload property. Possible values are metadata, auto, none, true, and false.
       --quality-control                     If set to false, the video quality selector in the settings menu will be hidden.
       --quality-max int                     Specifies the maximum quality the video will play at.
       --quality-min int                     Specifies the minimum quality the video will play at.
-  -r, --resumable string                    Determines if the video should resume from where the viewer left off. Options are "true", "false", and "auto".
+  -r, --resumable string                    Whether the video resumes where the viewer left off: "true", "false", or "auto".
       --seo                                 If set to true, the video’s metadata will be injected into the page’s markup for SEO.
       --settings-control                    If set to true, the settings control will be available.
-      --silent-auto-play string             Determines how videos handle autoplay in contexts where normal autoplay might be blocked. Options are "true", "allow", and "false".
+      --silent-auto-play string             How the video handles autoplay where normal autoplay may be blocked: "true", "allow", or "false".
       --small-play-button                   If set to true, the small play button control is shown.
       --spherical                           If set to true, the video is rendered as a spherical (360-degree) video.
   -t, --time string                         Sets the starting time of the video.

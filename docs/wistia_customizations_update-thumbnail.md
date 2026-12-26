@@ -36,11 +36,11 @@ wistia customizations update-thumbnail [media-id] [flags]
 
 ```
       --body string                          Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF.
-  -f, --fit-strategy string                  Resizes the thumbnail when there's a discrepancy between its aspect ratio and that of its parent container. Options are contain, cover, fill, and none.
+  -f, --fit-strategy string                  How the thumbnail fits a container with a different aspect ratio: contain, cover, fill, or none.
   -h, --help                                 help for update-thumbnail
   -m, --media-id string                      The hashed ID of the video to be customized. (or pass it as the [media-id] argument)
   -p, --plugin string                        Container for thumbnail-related player plugin configurations.
-  -s, --still-url string                     Overrides the thumbnail image that appears before the video plays. When a text overlay is included, the text is drawn into this image. Send null to go back to the video's own thumbnail.
+  -s, --still-url string                     Replaces the thumbnail shown before the video plays; a text overlay is drawn into this image. Null restores the video's own thumbnail.
   -t, --thumbnail-alt-text string            Alt text for the thumbnail image, used for accessibility.
   -u, --unaltered-still-image-asset string   The thumbnail image before any text overlay is drawn on it. Send null to clear it.
 ```

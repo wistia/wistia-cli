@@ -45,7 +45,7 @@ wistia media move [flags]
   -f, --folder-id string         The hashed ID of the folder where you want the media moved. [required]
       --hashed-ids stringArray   An array of the media hashed IDs to be moved. [required]
   -h, --help                     help for move
-  -s, --subfolder-id string      Optional. The hashed ID of the subfolder where you want the media moved. If not provided, media will be moved to the folder's default subfolder. The subfolder must belong to the specified folder.
+  -s, --subfolder-id string      The hashed ID of the destination subfolder, which must belong to the folder. Omit to move media to the folder's default subfolder.
 ```
 
 ### Options inherited from parent commands

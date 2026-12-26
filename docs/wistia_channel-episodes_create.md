@@ -19,7 +19,8 @@ contact assigned to the token.
 An [expiring access token](https://docs.wistia.com/reference/post_expiring-token)
 created with the `all:delegate_to_contact_permissions` scope and an
 authorization granting the `update` permission on this channel can also
-be used.
+be used to add a media, when it also carries an authorization granting
+the `share` permission on that media.
 
 ```
 wistia channel-episodes create [channel-hashed-id] [flags]
@@ -39,12 +40,11 @@ wistia channel-episodes create [channel-hashed-id] [flags]
       --description string         The episode's description or episode notes.
   -h, --help                       help for create
   -m, --media-id string            The alphanumeric hashed ID of the media to be added as a channel episode.
-      --podcast-settings string    Podcast specific settings for a channel episode. These settings only take effect
-                                   if podcasting is enabled for the channel.
-      --publish-at string          The date and time when the episode should be published in UTC timezone. Required when publish_status is 'scheduled'. Must be a valid ISO8601 timestamp in UTC (ending with 'Z').  Can only be provided when publish_status is 'scheduled.'
+      --podcast-settings string    Podcast settings for a channel episode, effective only when podcasting is enabled for the channel.
+      --publish-at string          When to publish the episode, as an ISO 8601 UTC timestamp ending in 'Z'. Required when, and only allowed when, publish_status is 'scheduled'.
       --publish-status string      The status of whether or not the episode has been published to your channel. (options: draft, published, scheduled)
   -s, --summary string             A short summary of the episode that is displayed when space is limited.
-  -t, --title string               The episode's title.  If not provided, the channel episode uses the title of the media used to create it.
+  -t, --title string               The episode's title. Defaults to the media's name.
 ```
 
 ### Options inherited from parent commands

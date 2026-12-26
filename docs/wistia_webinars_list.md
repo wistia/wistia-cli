@@ -55,7 +55,7 @@ wistia webinars list [flags]
                                  ('title', 'created', 'updated') require offset pagination.
                                  (options: scheduled_for, title, created, updated, id)
       --sort-direction string    Sort direction (0 = desc, 1 = asc; default is 1) (options: 0, 1)
-      --started string           Filter by whether the webinar has started. Use "true" for webinars that have started, "false" for webinars that have not started yet (options: true, false)
+      --started string           Only webinars that have started ("true") or not yet started ("false"). (options: true, false)
 ```
 
 ### Options inherited from parent commands

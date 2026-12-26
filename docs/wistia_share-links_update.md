@@ -37,15 +37,14 @@ wistia share-links update [media-id] [flags]
       --body string         Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF.
   -h, --help                help for update
   -m, --media-id string     The hashed ID of the media. (or pass it as the [media-id] argument)
-  -v, --visibility string   Controls who can view the media via this share link.
+  -v, --visibility string   Who can view the media through this share link:
                             
-                            - 'unlocked': anyone with the link can view the media.
-                            - 'account': only signed-in members of the media's account can view.
-                            - 'locked': only contacts with access to the media's folder can view.
-                            - 'domain_verified': only viewers signed in with an email address at a
-                              domain verified on the media's account can view. Requires the account
-                              to be enrolled in the domain validation gate; otherwise setting this
-                              value returns 400.
+                            - 'unlocked': anyone with the link.
+                            - 'account': signed-in members of the media's account.
+                            - 'locked': contacts with access to the media's folder.
+                            - 'domain_verified': viewers signed in with an email address at a domain
+                              verified on the media's account. Requires the account to be enrolled in
+                              the domain validation gate; otherwise setting it returns 400.
                             (options: unlocked, account, locked, domain_verified) [required]
 ```
 

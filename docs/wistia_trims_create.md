@@ -39,9 +39,9 @@ wistia trims create [media-hashed-id] [flags]
 ```
       --body string              Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF.
   -h, --help                     help for create
-  -k, --keep-trims               When set to true, the trims parameter is treated as ranges to keep rather than ranges to remove. Defaults to false.
+  -k, --keep-trims               When true, trims are the ranges to keep rather than remove.
   -m, --media-hashed-id string   The hashed ID of the media. (or pass it as the [media-hashed-id] argument)
-  -t, --trims stringArray        An array of strings matching the format of HH:MM:SS.mmm-HH:MM:SS.mmm where HH is hours, MM is minutes, SS is seconds and mmm is milliseconds. When keep_trims is false (default), the ranges specify parts of the media to remove. When keep_trims is true, the ranges specify parts of the media to keep. [required]
+  -t, --trims stringArray        Time ranges formatted HH:MM:SS.mmm-HH:MM:SS.mmm (hours, minutes, seconds, milliseconds). With keep_trims false (the default) they are the parts to remove; with it true, the parts to keep. [required]
 ```
 
 ### Options inherited from parent commands

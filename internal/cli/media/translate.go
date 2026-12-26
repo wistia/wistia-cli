@@ -18,7 +18,7 @@ import (
 var translateCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "media-hashed-id", Shorthand: "m", FieldPath: "MediaHashedID", Kind: flagutil.FlagKindString, Required: true, Description: "The hashed ID of the media. [required]"},
 	{FlagName: "target-language", Shorthand: "t", FieldPath: "Body.TargetLanguage", Kind: flagutil.FlagKindString, Required: true, Description: "The language to translate the transcript to. Use the bibliographic ISO 639-2 form or a supported regional or script IETF tag. [required]"},
-	{FlagName: "source-language", Shorthand: "s", FieldPath: "Body.SourceLanguage", Kind: flagutil.FlagKindString, Optional: true, Description: "The language of the source transcript. Use the bibliographic ISO 639-2 form or a supported regional or script IETF tag. If not provided, the media's default transcript language will be used."},
+	{FlagName: "source-language", Shorthand: "s", FieldPath: "Body.SourceLanguage", Kind: flagutil.FlagKindString, Optional: true, Description: "The source transcript's language, as a bibliographic ISO 639-2 code or a supported regional or script IETF tag. Defaults to the media's default transcript language."},
 }
 
 // initTranslateCmd initializes the translate command.

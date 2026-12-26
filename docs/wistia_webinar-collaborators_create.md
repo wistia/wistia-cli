@@ -35,7 +35,7 @@ wistia webinar-collaborators create [webinar-id] [flags]
 
 ```
       --body string         Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF.
-  -e, --email string        Email address of the contact to invite. Creates a new contact if one doesn't exist. Note that viewers cannot be webinar collaborators. [required]
+  -e, --email string        Email address of the contact to invite, created if it doesn't exist. Viewers can't be webinar collaborators. [required]
   -h, --help                help for create
   -w, --webinar-id string   Hashed ID of the webinar (or pass it as the [webinar-id] argument)
 ```

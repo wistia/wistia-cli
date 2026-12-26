@@ -53,7 +53,7 @@ wistia brands apply [brand-id] [flags]
 ```
       --body string            Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF.
   -b, --brand-id string        The id of the brand to apply (or pass it as the [brand-id] argument)
-  -c, --clear-overrides        When true (the default), appearance settings the resource had set directly are cleared for the fields the brand controls, so the brand is what shows. Set to false to leave them in place, in which case they continue to win over the brand. (default true)
+  -c, --clear-overrides        Clear appearance settings the resource set directly for the fields the brand controls, so the brand shows. When false, they stay and keep winning over the brand. (default true)
   -h, --help                   help for apply
       --resource-id string     The id of the resource being branded. [required]
       --resource-type string   The kind of resource being branded. Webinars can't be branded through this endpoint yet. (options: media, folder, channel) [required]

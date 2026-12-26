@@ -42,7 +42,7 @@ wistia folders copy [id] [flags]
 ### Options
 
 ```
-  -a, --admin-email string   The email address of the account Manager that will be the owner of the new folder. Defaults to the Account Owner if invalid or omitted.
+  -a, --admin-email string   Email of the account Manager to own the new folder. Defaults to the Account Owner if invalid or omitted.
       --body string          Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF.
   -h, --help                 help for copy
   -i, --id string            Folder Hashed ID (or pass it as the [id] argument)

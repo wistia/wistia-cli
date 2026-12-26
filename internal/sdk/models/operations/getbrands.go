@@ -24,6 +24,14 @@ const (
 func (e GetBrandsEnabled) ToPointer() *GetBrandsEnabled {
 	return &e
 }
+
+// GetBrandsEnabledValues returns every known GetBrandsEnabled value in schema order.
+func GetBrandsEnabledValues() []GetBrandsEnabled {
+	return []GetBrandsEnabled{
+		GetBrandsEnabledZero,
+		GetBrandsEnabledOne,
+	}
+}
 func (e *GetBrandsEnabled) UnmarshalJSON(data []byte) error {
 	var v int64
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -97,6 +105,16 @@ const (
 func (e GetBrandsSortBy) ToPointer() *GetBrandsSortBy {
 	return &e
 }
+
+// GetBrandsSortByValues returns every known GetBrandsSortBy value in schema order.
+func GetBrandsSortByValues() []GetBrandsSortBy {
+	return []GetBrandsSortBy{
+		GetBrandsSortByName,
+		GetBrandsSortByCreated,
+		GetBrandsSortByUpdated,
+		GetBrandsSortByID,
+	}
+}
 func (e *GetBrandsSortBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -127,6 +145,14 @@ const (
 
 func (e GetBrandsSortDirection) ToPointer() *GetBrandsSortDirection {
 	return &e
+}
+
+// GetBrandsSortDirectionValues returns every known GetBrandsSortDirection value in schema order.
+func GetBrandsSortDirectionValues() []GetBrandsSortDirection {
+	return []GetBrandsSortDirection{
+		GetBrandsSortDirectionZero,
+		GetBrandsSortDirectionOne,
+	}
 }
 func (e *GetBrandsSortDirection) UnmarshalJSON(data []byte) error {
 	var v int64
@@ -229,6 +255,16 @@ const (
 
 func (e GetBrandsCode) ToPointer() *GetBrandsCode {
 	return &e
+}
+
+// GetBrandsCodeValues returns every known GetBrandsCode value in schema order.
+func GetBrandsCodeValues() []GetBrandsCode {
+	return []GetBrandsCode{
+		GetBrandsCodeUnauthorizedCredentials,
+		GetBrandsCodeAccountInactive,
+		GetBrandsCodeUnauthorizedScope,
+		GetBrandsCodeUnauthorizedParams,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -373,7 +409,7 @@ const (
 	GetBrandsPageBackgroundColorTypeUnknown           GetBrandsPageBackgroundColorType = "Unknown"
 )
 
-// GetBrandsPageBackgroundColor - The brand color used for page backgrounds. Either a hex color string or a gradient represented as an array of [hexColor, percentage] tuples. Null when unset.
+// GetBrandsPageBackgroundColor - The page background color: a hex color or a gradient as an array of [hexColor, percentage] tuples. Null when unset.
 type GetBrandsPageBackgroundColor struct {
 	Str               *string         `queryParam:"inline" union:"member"`
 	ArrayOfArrayOfAny [][]any         `queryParam:"inline" union:"member"`
@@ -501,6 +537,15 @@ func (e GetBrandsContrastIcons) ToPointer() *GetBrandsContrastIcons {
 	return &e
 }
 
+// GetBrandsContrastIconsValues returns every known GetBrandsContrastIcons value in schema order.
+func GetBrandsContrastIconsValues() []GetBrandsContrastIcons {
+	return []GetBrandsContrastIcons{
+		GetBrandsContrastIconsEnabled,
+		GetBrandsContrastIconsDisabled,
+		GetBrandsContrastIconsUnset,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetBrandsContrastIcons) IsExact() bool {
 	if e != nil {
@@ -523,6 +568,15 @@ const (
 
 func (e GetBrandsOpaqueControls) ToPointer() *GetBrandsOpaqueControls {
 	return &e
+}
+
+// GetBrandsOpaqueControlsValues returns every known GetBrandsOpaqueControls value in schema order.
+func GetBrandsOpaqueControlsValues() []GetBrandsOpaqueControls {
+	return []GetBrandsOpaqueControls{
+		GetBrandsOpaqueControlsEnabled,
+		GetBrandsOpaqueControlsDisabled,
+		GetBrandsOpaqueControlsUnset,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -557,7 +611,7 @@ func (g *GetBrandsPageLogoDimensions) GetHeight() *int64 {
 
 // GetBrandsPageLogo - The brand logo used for pages. Null when unset.
 type GetBrandsPageLogo struct {
-	// The Wistia delivery URL of the logo image, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, this must reference an image already in the account: the `asset.url` returned by uploading a file to the Upload API with `asset_type=brand_image`, or a URL read back from a brand.
+	// The logo image's Wistia delivery URL, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, it must be an image already in the account: the `asset.url` from an Upload API upload with `asset_type=brand_image`, or a URL read back from a brand.
 	URL        *string                                                        `json:"url,omitzero"`
 	Dimensions optionalnullable.OptionalNullable[GetBrandsPageLogoDimensions] `json:"dimensions,omitzero"`
 	// The size multiplier of the logo.
@@ -617,7 +671,7 @@ func (g *GetBrandsPlayerLogoDimensions) GetHeight() *int64 {
 
 // GetBrandsPlayerLogo - The brand logo used for the player. Null when unset.
 type GetBrandsPlayerLogo struct {
-	// The Wistia delivery URL of the logo image, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, this must reference an image already in the account: the `asset.url` returned by uploading a file to the Upload API with `asset_type=brand_image`, or a URL read back from a brand.
+	// The logo image's Wistia delivery URL, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, it must be an image already in the account: the `asset.url` from an Upload API upload with `asset_type=brand_image`, or a URL read back from a brand.
 	URL        *string                                                          `json:"url,omitzero"`
 	Dimensions optionalnullable.OptionalNullable[GetBrandsPlayerLogoDimensions] `json:"dimensions,omitzero"`
 	// The size multiplier of the logo.
@@ -671,7 +725,7 @@ type GetBrandsResponseBody struct {
 	Updated *time.Time `json:"updated,omitzero"`
 	// The primary brand color, used for primary buttons and the player playbar. Either a hex color string or a gradient represented as an array of [hexColor, percentage] tuples. Null when unset.
 	PrimaryColor optionalnullable.OptionalNullable[GetBrandsPrimaryColor] `json:"primary_color,omitzero"`
-	// The brand color used for page backgrounds. Either a hex color string or a gradient represented as an array of [hexColor, percentage] tuples. Null when unset.
+	// The page background color: a hex color or a gradient as an array of [hexColor, percentage] tuples. Null when unset.
 	PageBackgroundColor optionalnullable.OptionalNullable[GetBrandsPageBackgroundColor] `json:"page_background_color,omitzero"`
 	// The brand font family for body text. Null when unset.
 	BodyFontFamily optionalnullable.OptionalNullable[string] `json:"body_font_family,omitzero"`

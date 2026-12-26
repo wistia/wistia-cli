@@ -42,10 +42,13 @@ wistia analytics-media [flags]
 
 * [wistia](wistia.md)	 - Data API: Wistia Data API
 * [wistia analytics-media get](wistia_analytics-media_get.md)	 - Show Media Analytics
+* [wistia analytics-media get-audience](wistia_analytics-media_get-audience.md)	 - Show Media Audience
 * [wistia analytics-media get-conversions](wistia_analytics-media_get-conversions.md)	 - Show Media Form Conversions
 * [wistia analytics-media get-embed-locations](wistia_analytics-media_get-embed-locations.md)	 - Show Media Embed Locations
 * [wistia analytics-media get-embed-locations-timeseries](wistia_analytics-media_get-embed-locations-timeseries.md)	 - Show Media Embed Locations Timeseries
 * [wistia analytics-media get-languages](wistia_analytics-media_get-languages.md)	 - Show Media Languages
+* [wistia analytics-media get-reaction-moments](wistia_analytics-media_get-reaction-moments.md)	 - Show Media Reaction Moments
+* [wistia analytics-media get-reactions](wistia_analytics-media_get-reactions.md)	 - Show Media Reactions
 * [wistia analytics-media get-timeseries](wistia_analytics-media_get-timeseries.md)	 - Show Media Analytics Timeseries
 * [wistia analytics-media get-traffic](wistia_analytics-media_get-traffic.md)	 - Show Media Traffic Breakdown
 

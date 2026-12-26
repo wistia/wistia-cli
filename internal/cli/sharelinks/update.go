@@ -17,7 +17,7 @@ import (
 
 var updateCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "media-id", Shorthand: "m", FieldPath: "MediaID", Kind: flagutil.FlagKindString, Required: true, Description: "The hashed ID of the media. [required]"},
-	{FlagName: "visibility", Shorthand: "v", FieldPath: "Body.Visibility", Kind: flagutil.FlagKindEnum, Required: true, EnumValues: []string{"unlocked", "account", "locked", "domain_verified"}, Description: "Controls who can view the media via this share link.\n\n- 'unlocked': anyone with the link can view the media.\n- 'account': only signed-in members of the media's account can view.\n- 'locked': only contacts with access to the media's folder can view.\n- 'domain_verified': only viewers signed in with an email address at a\n  domain verified on the media's account can view. Requires the account\n  to be enrolled in the domain validation gate; otherwise setting this\n  value returns 400.\n(options: unlocked, account, locked, domain_verified) [required]"},
+	{FlagName: "visibility", Shorthand: "v", FieldPath: "Body.Visibility", Kind: flagutil.FlagKindEnum, Required: true, EnumValues: []string{"unlocked", "account", "locked", "domain_verified"}, Description: "Who can view the media through this share link:\n\n- 'unlocked': anyone with the link.\n- 'account': signed-in members of the media's account.\n- 'locked': contacts with access to the media's folder.\n- 'domain_verified': viewers signed in with an email address at a domain\n  verified on the media's account. Requires the account to be enrolled in\n  the domain validation gate; otherwise setting it returns 400.\n(options: unlocked, account, locked, domain_verified) [required]"},
 }
 
 // initUpdateCmd initializes the update command.
