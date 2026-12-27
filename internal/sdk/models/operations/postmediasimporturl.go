@@ -11,7 +11,7 @@ import (
 type PostMediasImportURLRequest struct {
 	// The publicly accessible URL of the media file to import.
 	URL string `json:"url"`
-	// The hashed ID of the folder (project) to import the media into. If not provided, a new folder will be created.
+	// The hashed ID of the folder (project) to import into. Omit to create a new folder.
 	FolderID *string `json:"folder_id,omitzero"`
 }
 
@@ -43,6 +43,16 @@ func (e PostMediasImportURLCode) ToPointer() *PostMediasImportURLCode {
 	return &e
 }
 
+// PostMediasImportURLCodeValues returns every known PostMediasImportURLCode value in schema order.
+func PostMediasImportURLCodeValues() []PostMediasImportURLCode {
+	return []PostMediasImportURLCode{
+		PostMediasImportURLCodeUnauthorizedCredentials,
+		PostMediasImportURLCodeAccountInactive,
+		PostMediasImportURLCodeUnauthorizedScope,
+		PostMediasImportURLCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PostMediasImportURLCode) IsExact() bool {
 	if e != nil {
@@ -66,6 +76,16 @@ const (
 
 func (e PostMediasImportURLStatus) ToPointer() *PostMediasImportURLStatus {
 	return &e
+}
+
+// PostMediasImportURLStatusValues returns every known PostMediasImportURLStatus value in schema order.
+func PostMediasImportURLStatusValues() []PostMediasImportURLStatus {
+	return []PostMediasImportURLStatus{
+		PostMediasImportURLStatusQueued,
+		PostMediasImportURLStatusStarted,
+		PostMediasImportURLStatusFinished,
+		PostMediasImportURLStatusFailed,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
