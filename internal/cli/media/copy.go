@@ -17,8 +17,8 @@ import (
 
 var copyCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "media-hashed-id", Shorthand: "m", FieldPath: "MediaHashedID", Kind: flagutil.FlagKindString, Required: true, Description: "The hashed ID of the media. [required]"},
-	{FlagName: "folder-id", Shorthand: "f", FieldPath: "Body.FolderID", Kind: flagutil.FlagKindInt64, Optional: true, Description: "The ID of the folder where you want the new copy placed. Defaults to the source media’s current folder if omitted or invalid."},
-	{FlagName: "owner", FieldPath: "Body.Owner", Kind: flagutil.FlagKindString, Optional: true, Description: "An email address specifying the owner of the new media. Defaults to the source media’s current owner if omitted or invalid."},
+	{FlagName: "folder-id", Shorthand: "f", FieldPath: "Body.FolderID", Kind: flagutil.FlagKindInt64, Optional: true, Description: "The ID of the folder for the copy. Defaults to the source media’s folder if omitted or invalid."},
+	{FlagName: "owner", FieldPath: "Body.Owner", Kind: flagutil.FlagKindString, Optional: true, Description: "Email of the copy’s owner. Defaults to the source media’s owner if omitted or invalid."},
 }
 
 // initCopyCmd initializes the copy command.

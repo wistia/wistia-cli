@@ -17,7 +17,7 @@ const (
 	PutMediasMediaIDCustomizationsEngagementTimeTypeNumber PutMediasMediaIDCustomizationsEngagementTimeType = "number"
 )
 
-// PutMediasMediaIDCustomizationsEngagementTime - The time when the post-roll should be displayed. Can be a string like "end" or a number representing seconds.
+// PutMediasMediaIDCustomizationsEngagementTime - When the post-roll shows: "end" or a number of seconds.
 type PutMediasMediaIDCustomizationsEngagementTime struct {
 	Str    *string  `queryParam:"inline" union:"member"`
 	Number *float64 `queryParam:"inline" union:"member"`
@@ -127,12 +127,12 @@ type PutMediasMediaIDCustomizationsEngagementPostRollV1Request struct {
 	Text *string `json:"text,omitzero"`
 	// The URL of the link to be displayed.
 	Link *string `json:"link,omitzero"`
-	// The time when the post-roll should be displayed. Can be a string like "end" or a number representing seconds.
+	// When the post-roll shows: "end" or a number of seconds.
 	Time *PutMediasMediaIDCustomizationsEngagementTime `json:"time,omitzero"`
 	// If set to true, the post-roll will automatically adjust its size.
 	AutoSize *bool                                                 `json:"autoSize,omitzero"`
 	Style    *PutMediasMediaIDCustomizationsEngagementStyleRequest `json:"style,omitzero"`
-	// The type of call-to-action to be displayed. Typically set to "text". Other options are "image" which allows for "altText", and "html".
+	// The call-to-action type: usually "text", or "image" (which allows "altText") or "html".
 	CtaType *string `json:"ctaType,omitzero"`
 	// If set to true, the post-roll is enabled.
 	On *bool `json:"on,omitzero"`
@@ -384,6 +384,16 @@ const (
 
 func (e PutMediasMediaIDCustomizationsEngagementCode) ToPointer() *PutMediasMediaIDCustomizationsEngagementCode {
 	return &e
+}
+
+// PutMediasMediaIDCustomizationsEngagementCodeValues returns every known PutMediasMediaIDCustomizationsEngagementCode value in schema order.
+func PutMediasMediaIDCustomizationsEngagementCodeValues() []PutMediasMediaIDCustomizationsEngagementCode {
+	return []PutMediasMediaIDCustomizationsEngagementCode{
+		PutMediasMediaIDCustomizationsEngagementCodeUnauthorizedCredentials,
+		PutMediasMediaIDCustomizationsEngagementCodeAccountInactive,
+		PutMediasMediaIDCustomizationsEngagementCodeUnauthorizedScope,
+		PutMediasMediaIDCustomizationsEngagementCodeUnauthorizedParams,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

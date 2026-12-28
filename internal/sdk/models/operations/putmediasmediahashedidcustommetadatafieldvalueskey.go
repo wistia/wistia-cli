@@ -22,13 +22,7 @@ const (
 	ValueRequestTypeArrayOfAny ValueRequestType = "arrayOfAny"
 )
 
-// ValueRequest - The new value for this field, typed to match the definition's `field_type`:
-// a string for text-like types (text, short_text, time, datetime),
-// a number for `number`, an ISO 8601 date string like "2026-07-10" for `date`,
-// a boolean for `boolean`, the chosen option's key (a string) for `single_select`,
-// and an array of the chosen options' keys for `multi_select`.
-// Null (or omitting the property) clears the field; for `multi_select`,
-// an empty array also clears it.
+// ValueRequest - The new value, typed by the definition's `field_type`: a string for text, short_text, time, and datetime; a number for `number`; an ISO 8601 date string like "2026-07-10" for `date`; a boolean for `boolean`; the chosen option's key (a string) for `single_select`; an array of option keys for `multi_select`. Null or omitting it clears the field, as does an empty array for `multi_select`.
 type ValueRequest struct {
 	Str        *string  `queryParam:"inline" union:"member"`
 	Number     *float64 `queryParam:"inline" union:"member"`
@@ -169,14 +163,7 @@ func (u ValueRequest) MarshalJSON() ([]byte, error) {
 }
 
 type PutMediasMediaHashedIDCustomMetadataFieldValuesKeyRequestBody struct {
-	// The new value for this field, typed to match the definition's `field_type`:
-	// a string for text-like types (text, short_text, time, datetime),
-	// a number for `number`, an ISO 8601 date string like "2026-07-10" for `date`,
-	// a boolean for `boolean`, the chosen option's key (a string) for `single_select`,
-	// and an array of the chosen options' keys for `multi_select`.
-	// Null (or omitting the property) clears the field; for `multi_select`,
-	// an empty array also clears it.
-	//
+	// The new value, typed by the definition's `field_type`: a string for text, short_text, time, and datetime; a number for `number`; an ISO 8601 date string like "2026-07-10" for `date`; a boolean for `boolean`; the chosen option's key (a string) for `single_select`; an array of option keys for `multi_select`. Null or omitting it clears the field, as does an empty array for `multi_select`.
 	Value optionalnullable.OptionalNullable[ValueRequest] `json:"value,omitzero"`
 }
 
@@ -230,6 +217,16 @@ func (e PutMediasMediaHashedIDCustomMetadataFieldValuesKeyCode) ToPointer() *Put
 	return &e
 }
 
+// PutMediasMediaHashedIDCustomMetadataFieldValuesKeyCodeValues returns every known PutMediasMediaHashedIDCustomMetadataFieldValuesKeyCode value in schema order.
+func PutMediasMediaHashedIDCustomMetadataFieldValuesKeyCodeValues() []PutMediasMediaHashedIDCustomMetadataFieldValuesKeyCode {
+	return []PutMediasMediaHashedIDCustomMetadataFieldValuesKeyCode{
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeyCodeUnauthorizedCredentials,
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeyCodeAccountInactive,
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeyCodeUnauthorizedScope,
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeyCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PutMediasMediaHashedIDCustomMetadataFieldValuesKeyCode) IsExact() bool {
 	if e != nil {
@@ -265,6 +262,26 @@ func (e PutMediasMediaHashedIDCustomMetadataFieldValuesKeyFieldType) ToPointer()
 	return &e
 }
 
+// PutMediasMediaHashedIDCustomMetadataFieldValuesKeyFieldTypeValues returns every known PutMediasMediaHashedIDCustomMetadataFieldValuesKeyFieldType value in schema order.
+func PutMediasMediaHashedIDCustomMetadataFieldValuesKeyFieldTypeValues() []PutMediasMediaHashedIDCustomMetadataFieldValuesKeyFieldType {
+	return []PutMediasMediaHashedIDCustomMetadataFieldValuesKeyFieldType{
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeyFieldTypeText,
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeyFieldTypeNumber,
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeyFieldTypeDate,
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeyFieldTypeBoolean,
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeyFieldTypeSingleSelect,
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeyFieldTypeShortText,
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeyFieldTypeURL,
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeyFieldTypeEmail,
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeyFieldTypeMoney,
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeyFieldTypeTime,
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeyFieldTypeDatetime,
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeyFieldTypeMultiSelect,
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeyFieldTypeContactRef,
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeyFieldTypeContactMultiRef,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PutMediasMediaHashedIDCustomMetadataFieldValuesKeyFieldType) IsExact() bool {
 	if e != nil {
@@ -285,6 +302,14 @@ const (
 
 func (e PutMediasMediaHashedIDCustomMetadataFieldValuesKeyValueType) ToPointer() *PutMediasMediaHashedIDCustomMetadataFieldValuesKeyValueType {
 	return &e
+}
+
+// PutMediasMediaHashedIDCustomMetadataFieldValuesKeyValueTypeValues returns every known PutMediasMediaHashedIDCustomMetadataFieldValuesKeyValueType value in schema order.
+func PutMediasMediaHashedIDCustomMetadataFieldValuesKeyValueTypeValues() []PutMediasMediaHashedIDCustomMetadataFieldValuesKeyValueType {
+	return []PutMediasMediaHashedIDCustomMetadataFieldValuesKeyValueType{
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeyValueTypeContact,
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeyValueTypeContactGroup,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -549,6 +574,15 @@ func (e PutMediasMediaHashedIDCustomMetadataFieldValuesKeySource) ToPointer() *P
 	return &e
 }
 
+// PutMediasMediaHashedIDCustomMetadataFieldValuesKeySourceValues returns every known PutMediasMediaHashedIDCustomMetadataFieldValuesKeySource value in schema order.
+func PutMediasMediaHashedIDCustomMetadataFieldValuesKeySourceValues() []PutMediasMediaHashedIDCustomMetadataFieldValuesKeySource {
+	return []PutMediasMediaHashedIDCustomMetadataFieldValuesKeySource{
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeySourceUI,
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeySourceAPI,
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeySourceMcp,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PutMediasMediaHashedIDCustomMetadataFieldValuesKeySource) IsExact() bool {
 	if e != nil {
@@ -568,6 +602,13 @@ const (
 
 func (e PutMediasMediaHashedIDCustomMetadataFieldValuesKeyLastWriteType) ToPointer() *PutMediasMediaHashedIDCustomMetadataFieldValuesKeyLastWriteType {
 	return &e
+}
+
+// PutMediasMediaHashedIDCustomMetadataFieldValuesKeyLastWriteTypeValues returns every known PutMediasMediaHashedIDCustomMetadataFieldValuesKeyLastWriteType value in schema order.
+func PutMediasMediaHashedIDCustomMetadataFieldValuesKeyLastWriteTypeValues() []PutMediasMediaHashedIDCustomMetadataFieldValuesKeyLastWriteType {
+	return []PutMediasMediaHashedIDCustomMetadataFieldValuesKeyLastWriteType{
+		PutMediasMediaHashedIDCustomMetadataFieldValuesKeyLastWriteTypeContact,
+	}
 }
 func (e *PutMediasMediaHashedIDCustomMetadataFieldValuesKeyLastWriteType) UnmarshalJSON(data []byte) error {
 	var v string

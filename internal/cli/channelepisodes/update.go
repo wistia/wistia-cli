@@ -17,10 +17,10 @@ import (
 
 var updateCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "channel-episode-hashed-id", Shorthand: "c", FieldPath: "ChannelEpisodeHashedID", Kind: flagutil.FlagKindString, Required: true, Description: "The hashed id of the Channel Episode [required]"},
-	{FlagName: "title", Shorthand: "t", FieldPath: "Body.Title", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"title,omitempty"`, Description: "The episode's title. If not provided, the channel episode uses the title of the media used to create it."},
+	{FlagName: "title", Shorthand: "t", FieldPath: "Body.Title", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"title,omitempty"`, Description: "The episode's title; omit it to keep the current one."},
 	{FlagName: "description", FieldPath: "Body.Description", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"description,omitempty"`, Description: "A short summary of the episode that is displayed when space is limited. Returned as the episode's summary."},
 	{FlagName: "episode-notes", Shorthand: "e", FieldPath: "Body.EpisodeNotes", Kind: flagutil.FlagKindString, Optional: true, Description: "Additional notes for the episode. Returned as the episode's description."},
-	{FlagName: "podcast-settings", Shorthand: "p", FieldPath: "Body.PodcastSettings", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"podcast_settings,omitempty"`, Description: "Podcast specific settings for a channel episode. These settings only take effect\nif podcasting is enabled for the channel."},
+	{FlagName: "podcast-settings", Shorthand: "p", FieldPath: "Body.PodcastSettings", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"podcast_settings,omitempty"`, Description: "Podcast settings for a channel episode, effective only when podcasting is enabled for the channel."},
 }
 
 // initUpdateCmd initializes the update command.

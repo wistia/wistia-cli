@@ -25,6 +25,15 @@ const (
 func (e PostBrandsBrandIDApplyResourceType) ToPointer() *PostBrandsBrandIDApplyResourceType {
 	return &e
 }
+
+// PostBrandsBrandIDApplyResourceTypeValues returns every known PostBrandsBrandIDApplyResourceType value in schema order.
+func PostBrandsBrandIDApplyResourceTypeValues() []PostBrandsBrandIDApplyResourceType {
+	return []PostBrandsBrandIDApplyResourceType{
+		PostBrandsBrandIDApplyResourceTypeMedia,
+		PostBrandsBrandIDApplyResourceTypeFolder,
+		PostBrandsBrandIDApplyResourceTypeChannel,
+	}
+}
 func (e *PostBrandsBrandIDApplyResourceType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -49,7 +58,7 @@ type PostBrandsBrandIDApplyRequestBody struct {
 	ResourceType PostBrandsBrandIDApplyResourceType `json:"resource_type"`
 	// The id of the resource being branded.
 	ResourceID string `json:"resource_id"`
-	// When true (the default), appearance settings the resource had set directly are cleared for the fields the brand controls, so the brand is what shows. Set to false to leave them in place, in which case they continue to win over the brand.
+	// Clear appearance settings the resource set directly for the fields the brand controls, so the brand shows. When false, they stay and keep winning over the brand.
 	ClearOverrides *bool `default:"true" json:"clear_overrides"`
 }
 
@@ -128,6 +137,16 @@ const (
 
 func (e PostBrandsBrandIDApplyCode) ToPointer() *PostBrandsBrandIDApplyCode {
 	return &e
+}
+
+// PostBrandsBrandIDApplyCodeValues returns every known PostBrandsBrandIDApplyCode value in schema order.
+func PostBrandsBrandIDApplyCodeValues() []PostBrandsBrandIDApplyCode {
+	return []PostBrandsBrandIDApplyCode{
+		PostBrandsBrandIDApplyCodeUnauthorizedCredentials,
+		PostBrandsBrandIDApplyCodeAccountInactive,
+		PostBrandsBrandIDApplyCodeUnauthorizedScope,
+		PostBrandsBrandIDApplyCodeUnauthorizedParams,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -272,7 +291,7 @@ const (
 	PostBrandsBrandIDApplyPageBackgroundColorTypeUnknown           PostBrandsBrandIDApplyPageBackgroundColorType = "Unknown"
 )
 
-// PostBrandsBrandIDApplyPageBackgroundColor - The brand color used for page backgrounds. Either a hex color string or a gradient represented as an array of [hexColor, percentage] tuples. Null when unset.
+// PostBrandsBrandIDApplyPageBackgroundColor - The page background color: a hex color or a gradient as an array of [hexColor, percentage] tuples. Null when unset.
 type PostBrandsBrandIDApplyPageBackgroundColor struct {
 	Str               *string         `queryParam:"inline" union:"member"`
 	ArrayOfArrayOfAny [][]any         `queryParam:"inline" union:"member"`
@@ -400,6 +419,15 @@ func (e PostBrandsBrandIDApplyContrastIcons) ToPointer() *PostBrandsBrandIDApply
 	return &e
 }
 
+// PostBrandsBrandIDApplyContrastIconsValues returns every known PostBrandsBrandIDApplyContrastIcons value in schema order.
+func PostBrandsBrandIDApplyContrastIconsValues() []PostBrandsBrandIDApplyContrastIcons {
+	return []PostBrandsBrandIDApplyContrastIcons{
+		PostBrandsBrandIDApplyContrastIconsEnabled,
+		PostBrandsBrandIDApplyContrastIconsDisabled,
+		PostBrandsBrandIDApplyContrastIconsUnset,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PostBrandsBrandIDApplyContrastIcons) IsExact() bool {
 	if e != nil {
@@ -422,6 +450,15 @@ const (
 
 func (e PostBrandsBrandIDApplyOpaqueControls) ToPointer() *PostBrandsBrandIDApplyOpaqueControls {
 	return &e
+}
+
+// PostBrandsBrandIDApplyOpaqueControlsValues returns every known PostBrandsBrandIDApplyOpaqueControls value in schema order.
+func PostBrandsBrandIDApplyOpaqueControlsValues() []PostBrandsBrandIDApplyOpaqueControls {
+	return []PostBrandsBrandIDApplyOpaqueControls{
+		PostBrandsBrandIDApplyOpaqueControlsEnabled,
+		PostBrandsBrandIDApplyOpaqueControlsDisabled,
+		PostBrandsBrandIDApplyOpaqueControlsUnset,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -456,7 +493,7 @@ func (p *PostBrandsBrandIDApplyPageLogoDimensions) GetHeight() *int64 {
 
 // PostBrandsBrandIDApplyPageLogo - The brand logo used for pages. Null when unset.
 type PostBrandsBrandIDApplyPageLogo struct {
-	// The Wistia delivery URL of the logo image, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, this must reference an image already in the account: the `asset.url` returned by uploading a file to the Upload API with `asset_type=brand_image`, or a URL read back from a brand.
+	// The logo image's Wistia delivery URL, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, it must be an image already in the account: the `asset.url` from an Upload API upload with `asset_type=brand_image`, or a URL read back from a brand.
 	URL        *string                                                                     `json:"url,omitzero"`
 	Dimensions optionalnullable.OptionalNullable[PostBrandsBrandIDApplyPageLogoDimensions] `json:"dimensions,omitzero"`
 	// The size multiplier of the logo.
@@ -516,7 +553,7 @@ func (p *PostBrandsBrandIDApplyPlayerLogoDimensions) GetHeight() *int64 {
 
 // PostBrandsBrandIDApplyPlayerLogo - The brand logo used for the player. Null when unset.
 type PostBrandsBrandIDApplyPlayerLogo struct {
-	// The Wistia delivery URL of the logo image, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, this must reference an image already in the account: the `asset.url` returned by uploading a file to the Upload API with `asset_type=brand_image`, or a URL read back from a brand.
+	// The logo image's Wistia delivery URL, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, it must be an image already in the account: the `asset.url` from an Upload API upload with `asset_type=brand_image`, or a URL read back from a brand.
 	URL        *string                                                                       `json:"url,omitzero"`
 	Dimensions optionalnullable.OptionalNullable[PostBrandsBrandIDApplyPlayerLogoDimensions] `json:"dimensions,omitzero"`
 	// The size multiplier of the logo.
@@ -570,7 +607,7 @@ type PostBrandsBrandIDApplyResponseBody struct {
 	Updated *time.Time `json:"updated,omitzero"`
 	// The primary brand color, used for primary buttons and the player playbar. Either a hex color string or a gradient represented as an array of [hexColor, percentage] tuples. Null when unset.
 	PrimaryColor optionalnullable.OptionalNullable[PostBrandsBrandIDApplyPrimaryColor] `json:"primary_color,omitzero"`
-	// The brand color used for page backgrounds. Either a hex color string or a gradient represented as an array of [hexColor, percentage] tuples. Null when unset.
+	// The page background color: a hex color or a gradient as an array of [hexColor, percentage] tuples. Null when unset.
 	PageBackgroundColor optionalnullable.OptionalNullable[PostBrandsBrandIDApplyPageBackgroundColor] `json:"page_background_color,omitzero"`
 	// The brand font family for body text. Null when unset.
 	BodyFontFamily optionalnullable.OptionalNullable[string] `json:"body_font_family,omitzero"`
