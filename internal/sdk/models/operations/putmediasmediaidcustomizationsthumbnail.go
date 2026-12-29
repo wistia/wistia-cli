@@ -387,11 +387,11 @@ func (p *PutMediasMediaIDCustomizationsThumbnailPluginRequest) GetThumbnailTextO
 // a video. Every field is optional; only the fields you send are changed
 // (partial update). Send a field as null to reset it to its default.
 type PutMediasMediaIDCustomizationsThumbnailRequestBody struct {
-	// Overrides the thumbnail image that appears before the video plays. When a text overlay is included, the text is drawn into this image. Send null to go back to the video's own thumbnail.
+	// Replaces the thumbnail shown before the video plays; a text overlay is drawn into this image. Null restores the video's own thumbnail.
 	StillURL optionalnullable.OptionalNullable[string] `json:"stillUrl,omitzero"`
 	// Alt text for the thumbnail image, used for accessibility.
 	ThumbnailAltText *string `json:"thumbnailAltText,omitzero"`
-	// Resizes the thumbnail when there's a discrepancy between its aspect ratio and that of its parent container. Options are contain, cover, fill, and none.
+	// How the thumbnail fits a container with a different aspect ratio: contain, cover, fill, or none.
 	FitStrategy *string `json:"fitStrategy,omitzero"`
 	// The thumbnail image before any text overlay is drawn on it. Send null to clear it.
 	UnalteredStillImageAsset optionalnullable.OptionalNullable[UnalteredStillImageAssetRequest] `json:"unalteredStillImageAsset,omitzero"`
@@ -477,6 +477,16 @@ const (
 
 func (e PutMediasMediaIDCustomizationsThumbnailCode) ToPointer() *PutMediasMediaIDCustomizationsThumbnailCode {
 	return &e
+}
+
+// PutMediasMediaIDCustomizationsThumbnailCodeValues returns every known PutMediasMediaIDCustomizationsThumbnailCode value in schema order.
+func PutMediasMediaIDCustomizationsThumbnailCodeValues() []PutMediasMediaIDCustomizationsThumbnailCode {
+	return []PutMediasMediaIDCustomizationsThumbnailCode{
+		PutMediasMediaIDCustomizationsThumbnailCodeUnauthorizedCredentials,
+		PutMediasMediaIDCustomizationsThumbnailCodeAccountInactive,
+		PutMediasMediaIDCustomizationsThumbnailCodeUnauthorizedScope,
+		PutMediasMediaIDCustomizationsThumbnailCodeUnauthorizedParams,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -23,6 +23,15 @@ const (
 func (e PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeRequest) ToPointer() *PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeRequest {
 	return &e
 }
+
+// PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeRequestValues returns every known PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeRequest value in schema order.
+func PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeRequestValues() []PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeRequest {
+	return []PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeRequest{
+		PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeRequestFull,
+		PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeRequestTrailer,
+		PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeRequestBonus,
+	}
+}
 func (e *PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeRequest) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -41,8 +50,7 @@ func (e *PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeRequest) UnmarshalJS
 	}
 }
 
-// PutChannelEpisodesChannelEpisodeHashedIDPodcastSettingsRequest - Podcast specific settings for a channel episode. These settings only take effect
-// if podcasting is enabled for the channel.
+// PutChannelEpisodesChannelEpisodeHashedIDPodcastSettingsRequest - Podcast settings for a channel episode, effective only when podcasting is enabled for the channel.
 type PutChannelEpisodesChannelEpisodeHashedIDPodcastSettingsRequest struct {
 	// The type of episode.
 	EpisodeType optionalnullable.OptionalNullable[PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeRequest] `json:"episode_type,omitzero"`
@@ -92,15 +100,13 @@ func (p *PutChannelEpisodesChannelEpisodeHashedIDPodcastSettingsRequest) GetHide
 }
 
 type PutChannelEpisodesChannelEpisodeHashedIDRequestBody struct {
-	// The episode's title. If not provided, the channel episode uses the title of the media used to create it.
+	// The episode's title; omit it to keep the current one.
 	Title optionalnullable.OptionalNullable[string] `json:"title,omitzero"`
 	// A short summary of the episode that is displayed when space is limited. Returned as the episode's summary.
 	Description optionalnullable.OptionalNullable[string] `json:"description,omitzero"`
 	// Additional notes for the episode. Returned as the episode's description.
 	EpisodeNotes *string `json:"episode_notes,omitzero"`
-	// Podcast specific settings for a channel episode. These settings only take effect
-	// if podcasting is enabled for the channel.
-	//
+	// Podcast settings for a channel episode, effective only when podcasting is enabled for the channel.
 	PodcastSettings *PutChannelEpisodesChannelEpisodeHashedIDPodcastSettingsRequest `json:"podcast_settings,omitzero"`
 }
 
@@ -188,6 +194,16 @@ func (e PutChannelEpisodesChannelEpisodeHashedIDCode) ToPointer() *PutChannelEpi
 	return &e
 }
 
+// PutChannelEpisodesChannelEpisodeHashedIDCodeValues returns every known PutChannelEpisodesChannelEpisodeHashedIDCode value in schema order.
+func PutChannelEpisodesChannelEpisodeHashedIDCodeValues() []PutChannelEpisodesChannelEpisodeHashedIDCode {
+	return []PutChannelEpisodesChannelEpisodeHashedIDCode{
+		PutChannelEpisodesChannelEpisodeHashedIDCodeUnauthorizedCredentials,
+		PutChannelEpisodesChannelEpisodeHashedIDCodeAccountInactive,
+		PutChannelEpisodesChannelEpisodeHashedIDCodeUnauthorizedScope,
+		PutChannelEpisodesChannelEpisodeHashedIDCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PutChannelEpisodesChannelEpisodeHashedIDCode) IsExact() bool {
 	if e != nil {
@@ -209,6 +225,15 @@ const (
 
 func (e PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeResponse) ToPointer() *PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeResponse {
 	return &e
+}
+
+// PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeResponseValues returns every known PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeResponse value in schema order.
+func PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeResponseValues() []PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeResponse {
+	return []PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeResponse{
+		PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeResponseFull,
+		PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeResponseTrailer,
+		PutChannelEpisodesChannelEpisodeHashedIDEpisodeTypeResponseBonus,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -289,8 +314,8 @@ type PutChannelEpisodesChannelEpisodeHashedIDResponseBody struct {
 	Summary string `json:"summary"`
 	// A unique alphanumeric identifier for the channel episode.
 	HashedID string `json:"hashed_id"`
-	// A unique alphanumeric identifier for the channel episode's media.
-	MediaHashedID string `json:"media_hashed_id"`
+	// A unique alphanumeric identifier for the channel episode's media. Null when the episode is backed by a live stream event instead of a media.
+	MediaHashedID *string `json:"media_hashed_id"`
 	// A unique alphanumeric identifier for the channel episode's live stream event, if any. Null when the episode is not linked to a live stream event.
 	LiveStreamEventHashedID optionalnullable.OptionalNullable[string] `json:"live_stream_event_hashed_id,omitzero"`
 	// Whether the channel episode has been published or is still in draft form.
@@ -367,9 +392,9 @@ func (p *PutChannelEpisodesChannelEpisodeHashedIDResponseBody) GetHashedID() str
 	return p.HashedID
 }
 
-func (p *PutChannelEpisodesChannelEpisodeHashedIDResponseBody) GetMediaHashedID() string {
+func (p *PutChannelEpisodesChannelEpisodeHashedIDResponseBody) GetMediaHashedID() *string {
 	if p == nil {
-		return ""
+		return nil
 	}
 	return p.MediaHashedID
 }

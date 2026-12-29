@@ -12,7 +12,7 @@ import (
 
 // PutRecordingRoomsRecordingRoomSlugRequestBody - The changes to make. Send at least one field.
 type PutRecordingRoomsRecordingRoomSlugRequestBody struct {
-	// The room's new name, used as the last part of its URLs. Lowercase letters, numbers, hyphens and underscores only, with at least one letter or number, and unique within the account. Changing it changes both URLs, and the old URLs stop working.
+	// The room's new name, used as the last part of its URLs: lowercase letters, numbers, - and _, with at least one letter or number. Unique within the account. Changing it changes both URLs, and the old ones stop working.
 	Slug *string `json:"slug,omitzero"`
 	// Whether the host has to let each guest in. When false, guests join as soon as they open the guest link.
 	RequiresManualAdmission *bool `json:"requires_manual_admission,omitzero"`
@@ -64,6 +64,16 @@ const (
 
 func (e PutRecordingRoomsRecordingRoomSlugCode) ToPointer() *PutRecordingRoomsRecordingRoomSlugCode {
 	return &e
+}
+
+// PutRecordingRoomsRecordingRoomSlugCodeValues returns every known PutRecordingRoomsRecordingRoomSlugCode value in schema order.
+func PutRecordingRoomsRecordingRoomSlugCodeValues() []PutRecordingRoomsRecordingRoomSlugCode {
+	return []PutRecordingRoomsRecordingRoomSlugCode{
+		PutRecordingRoomsRecordingRoomSlugCodeUnauthorizedCredentials,
+		PutRecordingRoomsRecordingRoomSlugCodeAccountInactive,
+		PutRecordingRoomsRecordingRoomSlugCodeUnauthorizedScope,
+		PutRecordingRoomsRecordingRoomSlugCodeUnauthorizedParams,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -52,6 +52,18 @@ func InitAnalyticsMediaRoot(parent *cobra.Command) error {
 		return err
 	}
 
+	if err := initGetReactionsCmd(AnalyticsMediaCmd); err != nil {
+		return err
+	}
+
+	if err := initGetReactionMomentsCmd(AnalyticsMediaCmd); err != nil {
+		return err
+	}
+
+	if err := initGetAudienceCmd(AnalyticsMediaCmd); err != nil {
+		return err
+	}
+
 	parent.AddCommand(AnalyticsMediaCmd)
 	return nil
 }

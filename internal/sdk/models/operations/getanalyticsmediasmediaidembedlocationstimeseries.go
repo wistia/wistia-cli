@@ -25,6 +25,15 @@ const (
 func (e GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesGranularity) ToPointer() *GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesGranularity {
 	return &e
 }
+
+// GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesGranularityValues returns every known GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesGranularity value in schema order.
+func GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesGranularityValues() []GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesGranularity {
+	return []GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesGranularity{
+		GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesGranularityDaily,
+		GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesGranularityWeekly,
+		GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesGranularityMonthly,
+	}
+}
 func (e *GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesGranularity) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -57,6 +66,18 @@ const (
 
 func (e GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesSortBy) ToPointer() *GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesSortBy {
 	return &e
+}
+
+// GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesSortByValues returns every known GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesSortBy value in schema order.
+func GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesSortByValues() []GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesSortBy {
+	return []GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesSortBy{
+		GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesSortByPlays,
+		GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesSortByLoads,
+		GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesSortByEngagementRate,
+		GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesSortByPlayRate,
+		GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesSortByPlayedTime,
+		GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesSortByUniqueVisitors,
+	}
 }
 func (e *GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesSortBy) UnmarshalJSON(data []byte) error {
 	var v string
@@ -93,9 +114,7 @@ type GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesRequest struct {
 	Granularity GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesGranularity `queryParam:"style=form,explode=true,name=granularity"`
 	// The metric used to rank and select the top embed locations.
 	SortBy *GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesSortBy `default:"plays" queryParam:"style=form,explode=true,name=sort_by"`
-	// Filter results to a single embed URL. When provided, only analytics for
-	// the page matching this URL are returned. The protocol is optional (https is assumed).
-	//
+	// Only analytics for the page at this embed URL. The protocol is optional (https is assumed).
 	EmbedURL *string `queryParam:"style=form,explode=true,name=embed_url"`
 	// Number of top embed locations per time bucket (max 100). Remaining locations are aggregated into an "All other" entry.
 	PerPage *int64 `default:"5" queryParam:"style=form,explode=true,name=per_page"`
@@ -173,6 +192,16 @@ const (
 
 func (e GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesCode) ToPointer() *GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesCode {
 	return &e
+}
+
+// GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesCodeValues returns every known GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesCode value in schema order.
+func GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesCodeValues() []GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesCode {
+	return []GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesCode{
+		GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesCodeUnauthorizedCredentials,
+		GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesCodeAccountInactive,
+		GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesCodeUnauthorizedScope,
+		GetAnalyticsMediasMediaIDEmbedLocationsTimeseriesCodeUnauthorizedParams,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
