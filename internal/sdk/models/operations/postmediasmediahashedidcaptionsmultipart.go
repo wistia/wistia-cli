@@ -29,7 +29,7 @@ func (p *PostMediasMediaHashedIDCaptionsMultipartCaptionFile) GetContent() []byt
 type PostMediasMediaHashedIDCaptionsMultipartRequestBody struct {
 	// Either an attached SRT file or a string parameter with the contents of an SRT file.
 	CaptionFile PostMediasMediaHashedIDCaptionsMultipartCaptionFile `multipartForm:"file,name=caption_file"`
-	// An optional parameter that denotes which language this file represents. Should conform to ISO-639–2. If left unspecified, the language code will be detected automatically.
+	// The file's ISO 639-2 language code, detected automatically when omitted.
 	Language *string `multipartForm:"name=language"`
 }
 
@@ -79,6 +79,16 @@ const (
 
 func (e PostMediasMediaHashedIDCaptionsMultipartCode) ToPointer() *PostMediasMediaHashedIDCaptionsMultipartCode {
 	return &e
+}
+
+// PostMediasMediaHashedIDCaptionsMultipartCodeValues returns every known PostMediasMediaHashedIDCaptionsMultipartCode value in schema order.
+func PostMediasMediaHashedIDCaptionsMultipartCodeValues() []PostMediasMediaHashedIDCaptionsMultipartCode {
+	return []PostMediasMediaHashedIDCaptionsMultipartCode{
+		PostMediasMediaHashedIDCaptionsMultipartCodeUnauthorizedCredentials,
+		PostMediasMediaHashedIDCaptionsMultipartCodeAccountInactive,
+		PostMediasMediaHashedIDCaptionsMultipartCodeUnauthorizedScope,
+		PostMediasMediaHashedIDCaptionsMultipartCodeUnauthorizedParams,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
