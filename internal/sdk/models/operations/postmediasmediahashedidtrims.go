@@ -9,9 +9,9 @@ import (
 )
 
 type PostMediasMediaHashedIDTrimsRequestBody struct {
-	// An array of strings matching the format of HH:MM:SS.mmm-HH:MM:SS.mmm where HH is hours, MM is minutes, SS is seconds and mmm is milliseconds. When keep_trims is false (default), the ranges specify parts of the media to remove. When keep_trims is true, the ranges specify parts of the media to keep.
+	// Time ranges formatted HH:MM:SS.mmm-HH:MM:SS.mmm (hours, minutes, seconds, milliseconds). With keep_trims false (the default) they are the parts to remove; with it true, the parts to keep.
 	Trims []string `json:"trims"`
-	// When set to true, the trims parameter is treated as ranges to keep rather than ranges to remove. Defaults to false.
+	// When true, trims are the ranges to keep rather than remove.
 	KeepTrims *bool `default:"false" json:"keep_trims"`
 }
 
@@ -74,6 +74,16 @@ func (e PostMediasMediaHashedIDTrimsCode) ToPointer() *PostMediasMediaHashedIDTr
 	return &e
 }
 
+// PostMediasMediaHashedIDTrimsCodeValues returns every known PostMediasMediaHashedIDTrimsCode value in schema order.
+func PostMediasMediaHashedIDTrimsCodeValues() []PostMediasMediaHashedIDTrimsCode {
+	return []PostMediasMediaHashedIDTrimsCode{
+		PostMediasMediaHashedIDTrimsCodeUnauthorizedCredentials,
+		PostMediasMediaHashedIDTrimsCodeAccountInactive,
+		PostMediasMediaHashedIDTrimsCodeUnauthorizedScope,
+		PostMediasMediaHashedIDTrimsCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PostMediasMediaHashedIDTrimsCode) IsExact() bool {
 	if e != nil {
@@ -97,6 +107,16 @@ const (
 
 func (e PostMediasMediaHashedIDTrimsStatus) ToPointer() *PostMediasMediaHashedIDTrimsStatus {
 	return &e
+}
+
+// PostMediasMediaHashedIDTrimsStatusValues returns every known PostMediasMediaHashedIDTrimsStatus value in schema order.
+func PostMediasMediaHashedIDTrimsStatusValues() []PostMediasMediaHashedIDTrimsStatus {
+	return []PostMediasMediaHashedIDTrimsStatus{
+		PostMediasMediaHashedIDTrimsStatusQueued,
+		PostMediasMediaHashedIDTrimsStatusStarted,
+		PostMediasMediaHashedIDTrimsStatusFinished,
+		PostMediasMediaHashedIDTrimsStatusFailed,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

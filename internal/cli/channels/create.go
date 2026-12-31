@@ -20,7 +20,7 @@ var createCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "auto-publish-enabled", Shorthand: "a", FieldPath: "AutoPublishEnabled", Kind: flagutil.FlagKindBool, Optional: true, Description: "Whether the episodes are automatically published when added to the channel. Cannot be enabled if podcasting is on."},
 	{FlagName: "podcast-enabled", FieldPath: "PodcastEnabled", Kind: flagutil.FlagKindBool, Optional: true, Description: "Whether podcasting is enabled for this channel."},
 	{FlagName: "custom-url", Shorthand: "c", FieldPath: "CustomURL", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"custom_url,omitempty"`, Description: "The page on your own website where you embedded this channel."},
-	{FlagName: "podcast-settings", FieldPath: "PodcastSettings", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"podcast_settings,omitempty"`, Description: "Podcast specific settings for a channel. These settings only take effect if\npodcasting is enabled for the channel. These values appear in the channel's\npublicly accessible podcast RSS feed."},
+	{FlagName: "podcast-settings", FieldPath: "PodcastSettings", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"podcast_settings,omitempty"`, Description: "Podcast settings for a channel, published in its public podcast RSS feed. They take effect only when podcasting is enabled for the channel."},
 }
 
 // initCreateCmd initializes the create command.

@@ -21,7 +21,7 @@ func InitAnalyticsAccountRoot(parent *cobra.Command) error {
 			}
 			return cmd.Help()
 		},
-		Aliases: []string{"aa"},
+		Aliases: []string{"aac"},
 	}
 
 	if err := initGetCmd(AnalyticsAccountCmd); err != nil {
@@ -41,6 +41,10 @@ func InitAnalyticsAccountRoot(parent *cobra.Command) error {
 	}
 
 	if err := initFindMediaByEmbedLocationCmd(AnalyticsAccountCmd); err != nil {
+		return err
+	}
+
+	if err := initGetTopWebinarsCmd(AnalyticsAccountCmd); err != nil {
 		return err
 	}
 

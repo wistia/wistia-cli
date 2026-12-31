@@ -23,6 +23,16 @@ const (
 func (e Provider) ToPointer() *Provider {
 	return &e
 }
+
+// ProviderValues returns every known Provider value in schema order.
+func ProviderValues() []Provider {
+	return []Provider{
+		ProviderWistiaForm,
+		ProviderHubspot,
+		ProviderMarketo,
+		ProviderPardot,
+	}
+}
 func (e *Provider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -49,7 +59,9 @@ type Settings struct {
 	Time *string `json:"time,omitzero"`
 	// Whether the viewer may skip the form.
 	AllowSkip *bool `json:"allowSkip,omitzero"`
-	// (Wistia Form) The hashed ID of the Wistia form to embed.
+	// (Wistia Form) Ignored. A video always uses its own Wistia form, and its hashed ID is returned in the response.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	HashedID *string `json:"hashedId,omitzero"`
 	// (Wistia Form) How the form is displayed.
 	DisplayMode *string `json:"displayMode,omitzero"`
@@ -121,8 +133,9 @@ func (s *Settings) GetPortalID() *string {
 
 // PutMediasMediaIDCustomizationsLeadCaptureRequestBody - Configure viewer email collection for a video using a single provider
 // discriminator. Choose a provider, whether it is enabled, and provider-specific
-// settings. Which settings apply depends on the provider (e.g. a Wistia Form
-// uses hashedId; CRM providers reference an external form).
+// settings. Which settings apply depends on the provider. A Wistia Form is
+// always the video's own form, which is created when the provider is first
+// enabled; CRM providers reference an external form.
 type PutMediasMediaIDCustomizationsLeadCaptureRequestBody struct {
 	// Which lead-capture mechanism to configure.
 	Provider Provider `json:"provider"`
@@ -196,6 +209,16 @@ const (
 
 func (e PutMediasMediaIDCustomizationsLeadCaptureCode) ToPointer() *PutMediasMediaIDCustomizationsLeadCaptureCode {
 	return &e
+}
+
+// PutMediasMediaIDCustomizationsLeadCaptureCodeValues returns every known PutMediasMediaIDCustomizationsLeadCaptureCode value in schema order.
+func PutMediasMediaIDCustomizationsLeadCaptureCodeValues() []PutMediasMediaIDCustomizationsLeadCaptureCode {
+	return []PutMediasMediaIDCustomizationsLeadCaptureCode{
+		PutMediasMediaIDCustomizationsLeadCaptureCodeUnauthorizedCredentials,
+		PutMediasMediaIDCustomizationsLeadCaptureCodeAccountInactive,
+		PutMediasMediaIDCustomizationsLeadCaptureCodeUnauthorizedScope,
+		PutMediasMediaIDCustomizationsLeadCaptureCodeUnauthorizedParams,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

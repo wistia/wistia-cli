@@ -17,8 +17,8 @@ import (
 
 var createCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "media-hashed-id", Shorthand: "m", FieldPath: "MediaHashedID", Kind: flagutil.FlagKindString, Required: true, Description: "The hashed ID of the media. [required]"},
-	{FlagName: "trims", Shorthand: "t", FieldPath: "Body.Trims", Kind: flagutil.FlagKindStringArray, Required: true, Description: "An array of strings matching the format of HH:MM:SS.mmm-HH:MM:SS.mmm where HH is hours, MM is minutes, SS is seconds and mmm is milliseconds. When keep_trims is false (default), the ranges specify parts of the media to remove. When keep_trims is true, the ranges specify parts of the media to keep. [required]"},
-	{FlagName: "keep-trims", Shorthand: "k", FieldPath: "Body.KeepTrims", Kind: flagutil.FlagKindBool, Optional: true, HasDefault: true, Description: "When set to true, the trims parameter is treated as ranges to keep rather than ranges to remove. Defaults to false."},
+	{FlagName: "trims", Shorthand: "t", FieldPath: "Body.Trims", Kind: flagutil.FlagKindStringArray, Required: true, Description: "Time ranges formatted HH:MM:SS.mmm-HH:MM:SS.mmm (hours, minutes, seconds, milliseconds). With keep_trims false (the default) they are the parts to remove; with it true, the parts to keep. [required]"},
+	{FlagName: "keep-trims", Shorthand: "k", FieldPath: "Body.KeepTrims", Kind: flagutil.FlagKindBool, Optional: true, HasDefault: true, Description: "When true, trims are the ranges to keep rather than remove."},
 }
 
 // initCreateCmd initializes the create command.

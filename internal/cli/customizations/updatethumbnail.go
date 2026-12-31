@@ -17,9 +17,9 @@ import (
 
 var updateThumbnailCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "media-id", Shorthand: "m", FieldPath: "MediaID", Kind: flagutil.FlagKindString, Required: true, Description: "The hashed ID of the video to be customized. [required]"},
-	{FlagName: "still-url", Shorthand: "s", FieldPath: "Body.StillURL", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"stillUrl,omitempty"`, Description: "Overrides the thumbnail image that appears before the video plays. When a text overlay is included, the text is drawn into this image. Send null to go back to the video's own thumbnail."},
+	{FlagName: "still-url", Shorthand: "s", FieldPath: "Body.StillURL", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"stillUrl,omitempty"`, Description: "Replaces the thumbnail shown before the video plays; a text overlay is drawn into this image. Null restores the video's own thumbnail."},
 	{FlagName: "thumbnail-alt-text", Shorthand: "t", FieldPath: "Body.ThumbnailAltText", Kind: flagutil.FlagKindString, Optional: true, Description: "Alt text for the thumbnail image, used for accessibility."},
-	{FlagName: "fit-strategy", Shorthand: "f", FieldPath: "Body.FitStrategy", Kind: flagutil.FlagKindString, Optional: true, Description: "Resizes the thumbnail when there's a discrepancy between its aspect ratio and that of its parent container. Options are contain, cover, fill, and none."},
+	{FlagName: "fit-strategy", Shorthand: "f", FieldPath: "Body.FitStrategy", Kind: flagutil.FlagKindString, Optional: true, Description: "How the thumbnail fits a container with a different aspect ratio: contain, cover, fill, or none."},
 	{FlagName: "unaltered-still-image-asset", Shorthand: "u", FieldPath: "Body.UnalteredStillImageAsset", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"unalteredStillImageAsset,omitempty"`, Description: "The thumbnail image before any text overlay is drawn on it. Send null to clear it."},
 	{FlagName: "plugin", Shorthand: "p", FieldPath: "Body.Plugin", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"plugin,omitempty"`, Description: "Container for thumbnail-related player plugin configurations."},
 }
