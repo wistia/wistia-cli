@@ -17,7 +17,7 @@ import (
 
 var updateCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "recording-room-slug", Shorthand: "r", FieldPath: "RecordingRoomSlug", Kind: flagutil.FlagKindString, Required: true, Description: "The current 'slug' of the room to change. [required]"},
-	{FlagName: "slug", Shorthand: "s", FieldPath: "Body.Slug", Kind: flagutil.FlagKindString, Optional: true, MinLength: 1, Pattern: "^[a-z0-9_-]*[a-z0-9][a-z0-9_-]*$", Description: "The room's new name, used as the last part of its URLs. Lowercase letters, numbers, hyphens and underscores only, with at least one letter or number, and unique within the account. Changing it changes both URLs, and the old URLs stop working."},
+	{FlagName: "slug", Shorthand: "s", FieldPath: "Body.Slug", Kind: flagutil.FlagKindString, Optional: true, MinLength: 1, Pattern: "^[a-z0-9_-]*[a-z0-9][a-z0-9_-]*$", Description: "The room's new name, used as the last part of its URLs: lowercase letters, numbers, - and _, with at least one letter or number. Unique within the account. Changing it changes both URLs, and the old ones stop working."},
 	{FlagName: "requires-manual-admission", FieldPath: "Body.RequiresManualAdmission", Kind: flagutil.FlagKindBool, Optional: true, Description: "Whether the host has to let each guest in. When false, guests join as soon as they open the guest link."},
 }
 

@@ -36,6 +36,16 @@ func (e GetWebinarsIDCode) ToPointer() *GetWebinarsIDCode {
 	return &e
 }
 
+// GetWebinarsIDCodeValues returns every known GetWebinarsIDCode value in schema order.
+func GetWebinarsIDCodeValues() []GetWebinarsIDCode {
+	return []GetWebinarsIDCode{
+		GetWebinarsIDCodeUnauthorizedCredentials,
+		GetWebinarsIDCodeAccountInactive,
+		GetWebinarsIDCodeUnauthorizedScope,
+		GetWebinarsIDCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetWebinarsIDCode) IsExact() bool {
 	if e != nil {
@@ -62,6 +72,19 @@ const (
 
 func (e GetWebinarsIDLifecycleStatus) ToPointer() *GetWebinarsIDLifecycleStatus {
 	return &e
+}
+
+// GetWebinarsIDLifecycleStatusValues returns every known GetWebinarsIDLifecycleStatus value in schema order.
+func GetWebinarsIDLifecycleStatusValues() []GetWebinarsIDLifecycleStatus {
+	return []GetWebinarsIDLifecycleStatus{
+		GetWebinarsIDLifecycleStatusPending,
+		GetWebinarsIDLifecycleStatusReady,
+		GetWebinarsIDLifecycleStatusStarting,
+		GetWebinarsIDLifecycleStatusStarted,
+		GetWebinarsIDLifecycleStatusEnded,
+		GetWebinarsIDLifecycleStatusVodReady,
+		GetWebinarsIDLifecycleStatusFailed,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -159,13 +182,19 @@ type GetWebinarsIDResponseBody struct {
 	TimeZone string `json:"time_zone"`
 	// The current lifecycle status of the webinar. This is a read-only, system-managed field that Wistia updates as the event moves through its lifecycle; it cannot be set or changed via the API.
 	LifecycleStatus GetWebinarsIDLifecycleStatus `json:"lifecycle_status"`
-	// Registration status of the event
+	// Selected video for scheduled playback, or null for a live webinar.
+	PreRecordedMediaID *string `json:"pre_recorded_media_id"`
+	// Whether attendees must register to join. `published` means registration is on. `unpublished` and `never_published` both mean it is off, and attendees join without registering.
 	RegistrationStatus string `json:"registration_status"`
 	// When the event was created (UTC)
 	CreatedAt time.Time `json:"created_at"`
 	// When the event was last updated (UTC)
 	UpdatedAt time.Time `json:"updated_at"`
-	// Link for the audience to join the event
+	// External URL configured for this webinar, or null if it has none.
+	EmbedLocationURL *string `json:"embed_location_url"`
+	// Full-event embed snippet for the destination page. Included only when the account can embed full webinars.
+	EmbedCode *string `json:"embed_code,omitzero"`
+	// Wistia-hosted audience link, even when an external embed location is configured
 	AudienceLink string `json:"audience_link"`
 	// Link for the host to manage the event
 	HostLink string `json:"host_link"`
@@ -177,6 +206,8 @@ type GetWebinarsIDResponseBody struct {
 	Folder optionalnullable.OptionalNullable[GetWebinarsIDFolder] `json:"folder,omitzero"`
 	// The series this webinar belongs to, or null if it is not part of a series
 	Series optionalnullable.OptionalNullable[GetWebinarsIDSeries] `json:"series,omitzero"`
+	// Hashed ID of the webinar's full event video, or null until the webinar ends and again if that media is deleted. Use it with the media endpoints for the video, captions, transcript and stats. The media may still be processing just after the event ends; check its status.
+	MediaID *string `json:"media_id"`
 	// A cursor for stable pagination based on current `sort_by` order. You can pass this to `cursor[before]` or `cursor[after]` as a parameter to fetch the records before or after this record in the same sort order. This is only populated if records were fetched with `cursor[enabled]`, or `cursor[before]` or `cursor[after]`.
 	Cursor optionalnullable.OptionalNullable[string] `json:"cursor,omitzero"`
 }
@@ -248,6 +279,13 @@ func (g *GetWebinarsIDResponseBody) GetLifecycleStatus() GetWebinarsIDLifecycleS
 	return g.LifecycleStatus
 }
 
+func (g *GetWebinarsIDResponseBody) GetPreRecordedMediaID() *string {
+	if g == nil {
+		return nil
+	}
+	return g.PreRecordedMediaID
+}
+
 func (g *GetWebinarsIDResponseBody) GetRegistrationStatus() string {
 	if g == nil {
 		return ""
@@ -267,6 +305,20 @@ func (g *GetWebinarsIDResponseBody) GetUpdatedAt() time.Time {
 		return time.Time{}
 	}
 	return g.UpdatedAt
+}
+
+func (g *GetWebinarsIDResponseBody) GetEmbedLocationURL() *string {
+	if g == nil {
+		return nil
+	}
+	return g.EmbedLocationURL
+}
+
+func (g *GetWebinarsIDResponseBody) GetEmbedCode() *string {
+	if g == nil {
+		return nil
+	}
+	return g.EmbedCode
 }
 
 func (g *GetWebinarsIDResponseBody) GetAudienceLink() string {
@@ -309,6 +361,13 @@ func (g *GetWebinarsIDResponseBody) GetSeries() optionalnullable.OptionalNullabl
 		return nil
 	}
 	return g.Series
+}
+
+func (g *GetWebinarsIDResponseBody) GetMediaID() *string {
+	if g == nil {
+		return nil
+	}
+	return g.MediaID
 }
 
 func (g *GetWebinarsIDResponseBody) GetCursor() optionalnullable.OptionalNullable[string] {

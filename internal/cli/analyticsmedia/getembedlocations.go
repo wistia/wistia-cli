@@ -21,7 +21,7 @@ var getEmbedLocationsCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "end-date", FieldPath: "EndDate", Kind: flagutil.FlagKindDate, Required: true, Description: "End date for the analytics period in ISO 8601 format (YYYY-MM-DD). Exclusive — the range ends before the beginning of this date. Must be on or after 'start_date' and no more than 730 days after it. [required]"},
 	{FlagName: "sort-by", FieldPath: "SortBy", Kind: flagutil.FlagKindEnum, Optional: true, HasDefault: true, DefaultStr: "plays", EnumValues: []string{"plays", "loads", "engagement_rate", "play_rate", "played_time", "unique_visitors"}, Description: "The metric to sort embed locations by. (options: plays, loads, engagement_rate, play_rate, played_time, unique_visitors)"},
 	{FlagName: "sort-direction", FieldPath: "SortDirection", Kind: flagutil.FlagKindEnum, Optional: true, HasDefault: true, DefaultStr: "desc", EnumValues: []string{"asc", "desc"}, Description: "The sort direction. (options: asc, desc)"},
-	{FlagName: "embed-url", FieldPath: "EmbedURL", Kind: flagutil.FlagKindString, Optional: true, Description: "Filter results to a single embed URL. When provided, only analytics for\nthe page matching this URL are returned. The protocol is optional (https is assumed)."},
+	{FlagName: "embed-url", FieldPath: "EmbedURL", Kind: flagutil.FlagKindString, Optional: true, Description: "Only analytics for the page at this embed URL. The protocol is optional (https is assumed)."},
 	{FlagName: "per-page", Shorthand: "p", FieldPath: "PerPage", Kind: flagutil.FlagKindInt64, Optional: true, HasDefault: true, DefaultInt: 10, HasMinimum: true, Minimum: 1, HasMaximum: true, Maximum: 100, Description: "Number of results to return (max 100)."},
 }
 

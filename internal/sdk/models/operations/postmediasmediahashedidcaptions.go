@@ -10,7 +10,7 @@ import (
 type PostMediasMediaHashedIDCaptionsRequestBody struct {
 	// Either an attached SRT file or a string parameter with the contents of an SRT file.
 	CaptionFile string `json:"caption_file"`
-	// An optional parameter that denotes which language this file represents. Should conform to ISO-639–2. If left unspecified, the language code will be detected automatically.
+	// The file's ISO 639-2 language code, detected automatically when omitted.
 	Language *string `json:"language,omitzero"`
 }
 
@@ -60,6 +60,16 @@ const (
 
 func (e PostMediasMediaHashedIDCaptionsCode) ToPointer() *PostMediasMediaHashedIDCaptionsCode {
 	return &e
+}
+
+// PostMediasMediaHashedIDCaptionsCodeValues returns every known PostMediasMediaHashedIDCaptionsCode value in schema order.
+func PostMediasMediaHashedIDCaptionsCodeValues() []PostMediasMediaHashedIDCaptionsCode {
+	return []PostMediasMediaHashedIDCaptionsCode{
+		PostMediasMediaHashedIDCaptionsCodeUnauthorizedCredentials,
+		PostMediasMediaHashedIDCaptionsCodeAccountInactive,
+		PostMediasMediaHashedIDCaptionsCodeUnauthorizedScope,
+		PostMediasMediaHashedIDCaptionsCodeUnauthorizedParams,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

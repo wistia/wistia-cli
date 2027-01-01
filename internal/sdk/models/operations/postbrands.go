@@ -20,7 +20,7 @@ const (
 	PostBrandsPrimaryColorRequestTypeArrayOfArrayOfAny PostBrandsPrimaryColorRequestType = "arrayOfArrayOfAny"
 )
 
-// PostBrandsPrimaryColorRequest - The primary brand color, used for primary buttons and the player playbar. Either a hex color string or a gradient represented as an array of [hexColor, percentage] tuples.
+// PostBrandsPrimaryColorRequest - The primary brand color, for primary buttons and the player playbar: a hex color or a gradient as an array of [hexColor, percentage] tuples.
 type PostBrandsPrimaryColorRequest struct {
 	Str               *string `queryParam:"inline" union:"member"`
 	ArrayOfArrayOfAny [][]any `queryParam:"inline" union:"member"`
@@ -117,7 +117,7 @@ const (
 	PostBrandsPageBackgroundColorRequestTypeArrayOfArrayOfAny PostBrandsPageBackgroundColorRequestType = "arrayOfArrayOfAny"
 )
 
-// PostBrandsPageBackgroundColorRequest - The brand color used for page backgrounds. Either a hex color string or a gradient represented as an array of [hexColor, percentage] tuples.
+// PostBrandsPageBackgroundColorRequest - The page background color: a hex color or a gradient as an array of [hexColor, percentage] tuples.
 type PostBrandsPageBackgroundColorRequest struct {
 	Str               *string `queryParam:"inline" union:"member"`
 	ArrayOfArrayOfAny [][]any `queryParam:"inline" union:"member"`
@@ -219,6 +219,15 @@ const (
 func (e PostBrandsContrastIconsRequest) ToPointer() *PostBrandsContrastIconsRequest {
 	return &e
 }
+
+// PostBrandsContrastIconsRequestValues returns every known PostBrandsContrastIconsRequest value in schema order.
+func PostBrandsContrastIconsRequestValues() []PostBrandsContrastIconsRequest {
+	return []PostBrandsContrastIconsRequest{
+		PostBrandsContrastIconsRequestEnabled,
+		PostBrandsContrastIconsRequestDisabled,
+		PostBrandsContrastIconsRequestUnset,
+	}
+}
 func (e *PostBrandsContrastIconsRequest) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -248,6 +257,15 @@ const (
 
 func (e PostBrandsOpaqueControlsRequest) ToPointer() *PostBrandsOpaqueControlsRequest {
 	return &e
+}
+
+// PostBrandsOpaqueControlsRequestValues returns every known PostBrandsOpaqueControlsRequest value in schema order.
+func PostBrandsOpaqueControlsRequestValues() []PostBrandsOpaqueControlsRequest {
+	return []PostBrandsOpaqueControlsRequest{
+		PostBrandsOpaqueControlsRequestEnabled,
+		PostBrandsOpaqueControlsRequestDisabled,
+		PostBrandsOpaqueControlsRequestUnset,
+	}
 }
 func (e *PostBrandsOpaqueControlsRequest) UnmarshalJSON(data []byte) error {
 	var v string
@@ -286,9 +304,9 @@ func (p *PostBrandsPageLogoDimensionsRequest) GetHeight() *int64 {
 	return p.Height
 }
 
-// PostBrandsPageLogoRequest - The brand logo used for pages. On accounts without custom branding the player logo is ignored, but the page logo is always applied.
+// PostBrandsPageLogoRequest - The brand logo used for pages, applied even on accounts without custom branding.
 type PostBrandsPageLogoRequest struct {
-	// The Wistia delivery URL of the logo image, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, this must reference an image already in the account: the `asset.url` returned by uploading a file to the Upload API with `asset_type=brand_image`, or a URL read back from a brand.
+	// The logo image's Wistia delivery URL, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, it must be an image already in the account: the `asset.url` from an Upload API upload with `asset_type=brand_image`, or a URL read back from a brand.
 	URL        *string                                                                `json:"url,omitzero"`
 	Dimensions optionalnullable.OptionalNullable[PostBrandsPageLogoDimensionsRequest] `json:"dimensions,omitzero"`
 	// The size multiplier of the logo.
@@ -348,7 +366,7 @@ func (p *PostBrandsPlayerLogoDimensionsRequest) GetHeight() *int64 {
 
 // PostBrandsPlayerLogoRequest - The brand logo used for the player. Ignored on accounts whose plan doesn't include custom branding.
 type PostBrandsPlayerLogoRequest struct {
-	// The Wistia delivery URL of the logo image, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, this must reference an image already in the account: the `asset.url` returned by uploading a file to the Upload API with `asset_type=brand_image`, or a URL read back from a brand.
+	// The logo image's Wistia delivery URL, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, it must be an image already in the account: the `asset.url` from an Upload API upload with `asset_type=brand_image`, or a URL read back from a brand.
 	URL        *string                                                                  `json:"url,omitzero"`
 	Dimensions optionalnullable.OptionalNullable[PostBrandsPlayerLogoDimensionsRequest] `json:"dimensions,omitzero"`
 	// The size multiplier of the logo.
@@ -406,9 +424,9 @@ func (p *PostBrandsPlayerLogoRequest) GetSize() optionalnullable.OptionalNullabl
 type PostBrandsRequest struct {
 	// The brand's display name. Renaming the account-level default brand is ignored; its name is managed by Wistia.
 	Name *string `json:"name,omitzero"`
-	// The primary brand color, used for primary buttons and the player playbar. Either a hex color string or a gradient represented as an array of [hexColor, percentage] tuples.
+	// The primary brand color, for primary buttons and the player playbar: a hex color or a gradient as an array of [hexColor, percentage] tuples.
 	PrimaryColor optionalnullable.OptionalNullable[PostBrandsPrimaryColorRequest] `json:"primary_color,omitzero"`
-	// The brand color used for page backgrounds. Either a hex color string or a gradient represented as an array of [hexColor, percentage] tuples.
+	// The page background color: a hex color or a gradient as an array of [hexColor, percentage] tuples.
 	PageBackgroundColor optionalnullable.OptionalNullable[PostBrandsPageBackgroundColorRequest] `json:"page_background_color,omitzero"`
 	// The brand font family for body text.
 	BodyFontFamily optionalnullable.OptionalNullable[string] `json:"body_font_family,omitzero"`
@@ -422,7 +440,7 @@ type PostBrandsRequest struct {
 	ContrastIcons optionalnullable.OptionalNullable[PostBrandsContrastIconsRequest] `json:"contrast_icons,omitzero"`
 	// Controls the opacity of the video player control bar and big play button.
 	OpaqueControls optionalnullable.OptionalNullable[PostBrandsOpaqueControlsRequest] `json:"opaque_controls,omitzero"`
-	// The brand logo used for pages. On accounts without custom branding the player logo is ignored, but the page logo is always applied.
+	// The brand logo used for pages, applied even on accounts without custom branding.
 	PageLogo optionalnullable.OptionalNullable[PostBrandsPageLogoRequest] `json:"page_logo,omitzero"`
 	// The brand logo used for the player. Ignored on accounts whose plan doesn't include custom branding.
 	PlayerLogo optionalnullable.OptionalNullable[PostBrandsPlayerLogoRequest] `json:"player_logo,omitzero"`
@@ -528,6 +546,16 @@ const (
 
 func (e PostBrandsCode) ToPointer() *PostBrandsCode {
 	return &e
+}
+
+// PostBrandsCodeValues returns every known PostBrandsCode value in schema order.
+func PostBrandsCodeValues() []PostBrandsCode {
+	return []PostBrandsCode{
+		PostBrandsCodeUnauthorizedCredentials,
+		PostBrandsCodeAccountInactive,
+		PostBrandsCodeUnauthorizedScope,
+		PostBrandsCodeUnauthorizedParams,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -672,7 +700,7 @@ const (
 	PostBrandsPageBackgroundColorResponseTypeUnknown           PostBrandsPageBackgroundColorResponseType = "Unknown"
 )
 
-// PostBrandsPageBackgroundColorResponse - The brand color used for page backgrounds. Either a hex color string or a gradient represented as an array of [hexColor, percentage] tuples. Null when unset.
+// PostBrandsPageBackgroundColorResponse - The page background color: a hex color or a gradient as an array of [hexColor, percentage] tuples. Null when unset.
 type PostBrandsPageBackgroundColorResponse struct {
 	Str               *string         `queryParam:"inline" union:"member"`
 	ArrayOfArrayOfAny [][]any         `queryParam:"inline" union:"member"`
@@ -800,6 +828,15 @@ func (e PostBrandsContrastIconsResponse) ToPointer() *PostBrandsContrastIconsRes
 	return &e
 }
 
+// PostBrandsContrastIconsResponseValues returns every known PostBrandsContrastIconsResponse value in schema order.
+func PostBrandsContrastIconsResponseValues() []PostBrandsContrastIconsResponse {
+	return []PostBrandsContrastIconsResponse{
+		PostBrandsContrastIconsResponseEnabled,
+		PostBrandsContrastIconsResponseDisabled,
+		PostBrandsContrastIconsResponseUnset,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PostBrandsContrastIconsResponse) IsExact() bool {
 	if e != nil {
@@ -822,6 +859,15 @@ const (
 
 func (e PostBrandsOpaqueControlsResponse) ToPointer() *PostBrandsOpaqueControlsResponse {
 	return &e
+}
+
+// PostBrandsOpaqueControlsResponseValues returns every known PostBrandsOpaqueControlsResponse value in schema order.
+func PostBrandsOpaqueControlsResponseValues() []PostBrandsOpaqueControlsResponse {
+	return []PostBrandsOpaqueControlsResponse{
+		PostBrandsOpaqueControlsResponseEnabled,
+		PostBrandsOpaqueControlsResponseDisabled,
+		PostBrandsOpaqueControlsResponseUnset,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -856,7 +902,7 @@ func (p *PostBrandsPageLogoDimensionsResponse) GetHeight() *int64 {
 
 // PostBrandsPageLogoResponse - The brand logo used for pages. Null when unset.
 type PostBrandsPageLogoResponse struct {
-	// The Wistia delivery URL of the logo image, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, this must reference an image already in the account: the `asset.url` returned by uploading a file to the Upload API with `asset_type=brand_image`, or a URL read back from a brand.
+	// The logo image's Wistia delivery URL, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, it must be an image already in the account: the `asset.url` from an Upload API upload with `asset_type=brand_image`, or a URL read back from a brand.
 	URL        *string                                                                 `json:"url,omitzero"`
 	Dimensions optionalnullable.OptionalNullable[PostBrandsPageLogoDimensionsResponse] `json:"dimensions,omitzero"`
 	// The size multiplier of the logo.
@@ -916,7 +962,7 @@ func (p *PostBrandsPlayerLogoDimensionsResponse) GetHeight() *int64 {
 
 // PostBrandsPlayerLogoResponse - The brand logo used for the player. Null when unset.
 type PostBrandsPlayerLogoResponse struct {
-	// The Wistia delivery URL of the logo image, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, this must reference an image already in the account: the `asset.url` returned by uploading a file to the Upload API with `asset_type=brand_image`, or a URL read back from a brand.
+	// The logo image's Wistia delivery URL, e.g. `https://embed-ssl.wistia.com/deliveries/abc123def456.png`. When writing, it must be an image already in the account: the `asset.url` from an Upload API upload with `asset_type=brand_image`, or a URL read back from a brand.
 	URL        *string                                                                   `json:"url,omitzero"`
 	Dimensions optionalnullable.OptionalNullable[PostBrandsPlayerLogoDimensionsResponse] `json:"dimensions,omitzero"`
 	// The size multiplier of the logo.
@@ -970,7 +1016,7 @@ type PostBrandsResponseBody struct {
 	Updated *time.Time `json:"updated,omitzero"`
 	// The primary brand color, used for primary buttons and the player playbar. Either a hex color string or a gradient represented as an array of [hexColor, percentage] tuples. Null when unset.
 	PrimaryColor optionalnullable.OptionalNullable[PostBrandsPrimaryColorResponse] `json:"primary_color,omitzero"`
-	// The brand color used for page backgrounds. Either a hex color string or a gradient represented as an array of [hexColor, percentage] tuples. Null when unset.
+	// The page background color: a hex color or a gradient as an array of [hexColor, percentage] tuples. Null when unset.
 	PageBackgroundColor optionalnullable.OptionalNullable[PostBrandsPageBackgroundColorResponse] `json:"page_background_color,omitzero"`
 	// The brand font family for body text. Null when unset.
 	BodyFontFamily optionalnullable.OptionalNullable[string] `json:"body_font_family,omitzero"`
