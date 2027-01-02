@@ -46,5 +46,6 @@ wistia analytics-account [flags]
 * [wistia analytics-account get-embed-locations](wistia_analytics-account_get-embed-locations.md)	 - Show Account Embed Locations
 * [wistia analytics-account get-timeseries](wistia_analytics-account_get-timeseries.md)	 - Show Account Analytics Timeseries
 * [wistia analytics-account get-top-content](wistia_analytics-account_get-top-content.md)	 - Show Account Top Content
+* [wistia analytics-account get-top-webinars](wistia_analytics-account_get-top-webinars.md)	 - Show Account Top Webinars
 
 Exit codes: 0 ok · 1 runtime · 2 usage · 3 authentication/authorization

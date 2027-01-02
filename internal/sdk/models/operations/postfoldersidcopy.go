@@ -9,7 +9,7 @@ import (
 )
 
 type PostFoldersIDCopyRequestBody struct {
-	// The email address of the account Manager that will be the owner of the new folder. Defaults to the Account Owner if invalid or omitted.
+	// Email of the account Manager to own the new folder. Defaults to the Account Owner if invalid or omitted.
 	AdminEmail *string `json:"adminEmail,omitzero"`
 }
 
@@ -65,6 +65,16 @@ func (e PostFoldersIDCopyCode) ToPointer() *PostFoldersIDCopyCode {
 	return &e
 }
 
+// PostFoldersIDCopyCodeValues returns every known PostFoldersIDCopyCode value in schema order.
+func PostFoldersIDCopyCodeValues() []PostFoldersIDCopyCode {
+	return []PostFoldersIDCopyCode{
+		PostFoldersIDCopyCodeUnauthorizedCredentials,
+		PostFoldersIDCopyCodeAccountInactive,
+		PostFoldersIDCopyCodeUnauthorizedScope,
+		PostFoldersIDCopyCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PostFoldersIDCopyCode) IsExact() bool {
 	if e != nil {
@@ -88,6 +98,16 @@ const (
 
 func (e PostFoldersIDCopyStatus) ToPointer() *PostFoldersIDCopyStatus {
 	return &e
+}
+
+// PostFoldersIDCopyStatusValues returns every known PostFoldersIDCopyStatus value in schema order.
+func PostFoldersIDCopyStatusValues() []PostFoldersIDCopyStatus {
+	return []PostFoldersIDCopyStatus{
+		PostFoldersIDCopyStatusQueued,
+		PostFoldersIDCopyStatusStarted,
+		PostFoldersIDCopyStatusFinished,
+		PostFoldersIDCopyStatusFailed,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

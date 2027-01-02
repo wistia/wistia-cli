@@ -12,7 +12,7 @@ import (
 type CaptionsRequest struct {
 	// If set to true, the captions plugin is enabled and captions controls will be available to viewers.
 	On *bool `json:"on,omitzero"`
-	// If set to true, captions will be turned on automatically when the video loads. Only takes effect when the captions plugin is enabled.
+	// When true, captions turn on when the video loads. Takes effect only when the captions plugin is enabled.
 	OnByDefault *bool `json:"onByDefault,omitzero"`
 }
 
@@ -34,7 +34,7 @@ func (c *CaptionsRequest) GetOnByDefault() *bool {
 type PutMediasMediaIDCustomizationsAccessibilityCaptionsV1Request struct {
 	// If set to true, the captions plugin is enabled and captions controls will be available to viewers.
 	On *bool `json:"on,omitzero"`
-	// If set to true, captions will be turned on automatically when the video loads. Only takes effect when the captions plugin is enabled.
+	// When true, captions turn on when the video loads. Takes effect only when the captions plugin is enabled.
 	OnByDefault *bool `json:"onByDefault,omitzero"`
 }
 
@@ -239,6 +239,16 @@ const (
 
 func (e PutMediasMediaIDCustomizationsAccessibilityCode) ToPointer() *PutMediasMediaIDCustomizationsAccessibilityCode {
 	return &e
+}
+
+// PutMediasMediaIDCustomizationsAccessibilityCodeValues returns every known PutMediasMediaIDCustomizationsAccessibilityCode value in schema order.
+func PutMediasMediaIDCustomizationsAccessibilityCodeValues() []PutMediasMediaIDCustomizationsAccessibilityCode {
+	return []PutMediasMediaIDCustomizationsAccessibilityCode{
+		PutMediasMediaIDCustomizationsAccessibilityCodeUnauthorizedCredentials,
+		PutMediasMediaIDCustomizationsAccessibilityCodeAccountInactive,
+		PutMediasMediaIDCustomizationsAccessibilityCodeUnauthorizedScope,
+		PutMediasMediaIDCustomizationsAccessibilityCodeUnauthorizedParams,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

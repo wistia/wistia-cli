@@ -1,9 +1,9 @@
-speakeasyVersion: 1.806.0
+speakeasyVersion: 1.814.8
 sources:
     Wistia-OAS:
         sourceNamespace: wistia-oas
-        sourceRevisionDigest: sha256:d7eb9c9bb78f371a689a29fc663009750171e4d73331f3fd080c5d4c32b14303
-        sourceBlobDigest: sha256:8f63a4f902984307dffb3113aedc55a4809d85aa31111e128b7c87fb7d605f32
+        sourceRevisionDigest: sha256:4b63a8f6e38da0a1fa51be249bf09928ce06e22a04c3d7901e0a18e5692b963b
+        sourceBlobDigest: sha256:ea89f3f2e1c275c0fcad5c3cefb31d330745c0aa30c7dd431c47ddb870893142
         tags:
             - latest
             - edge-version
@@ -11,8 +11,8 @@ targets:
     wistia:
         source: Wistia-OAS
         sourceNamespace: wistia-oas
-        sourceRevisionDigest: sha256:d7eb9c9bb78f371a689a29fc663009750171e4d73331f3fd080c5d4c32b14303
-        sourceBlobDigest: sha256:8f63a4f902984307dffb3113aedc55a4809d85aa31111e128b7c87fb7d605f32
+        sourceRevisionDigest: sha256:4b63a8f6e38da0a1fa51be249bf09928ce06e22a04c3d7901e0a18e5692b963b
+        sourceBlobDigest: sha256:ea89f3f2e1c275c0fcad5c3cefb31d330745c0aa30c7dd431c47ddb870893142
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

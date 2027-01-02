@@ -38,7 +38,7 @@ wistia media translate [media-hashed-id] [flags]
       --body string              Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF.
   -h, --help                     help for translate
   -m, --media-hashed-id string   The hashed ID of the media. (or pass it as the [media-hashed-id] argument)
-  -s, --source-language string   The language of the source transcript. Use the bibliographic ISO 639-2 form or a supported regional or script IETF tag. If not provided, the media's default transcript language will be used.
+  -s, --source-language string   The source transcript's language, as a bibliographic ISO 639-2 code or a supported regional or script IETF tag. Defaults to the media's default transcript language.
   -t, --target-language string   The language to translate the transcript to. Use the bibliographic ISO 639-2 form or a supported regional or script IETF tag. [required]
 ```
 

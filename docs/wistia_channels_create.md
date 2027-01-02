@@ -31,9 +31,7 @@ wistia channels create [flags]
   -h, --help                      help for create
   -n, --name string               The display name for the channel
       --podcast-enabled           Whether podcasting is enabled for this channel.
-      --podcast-settings string   Podcast specific settings for a channel. These settings only take effect if
-                                  podcasting is enabled for the channel. These values appear in the channel's
-                                  publicly accessible podcast RSS feed.
+      --podcast-settings string   Podcast settings for a channel, published in its public podcast RSS feed. They take effect only when podcasting is enabled for the channel.
 ```
 
 ### Options inherited from parent commands

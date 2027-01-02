@@ -35,6 +35,16 @@ func (e GetShareLinksIdentifierCode) ToPointer() *GetShareLinksIdentifierCode {
 	return &e
 }
 
+// GetShareLinksIdentifierCodeValues returns every known GetShareLinksIdentifierCode value in schema order.
+func GetShareLinksIdentifierCodeValues() []GetShareLinksIdentifierCode {
+	return []GetShareLinksIdentifierCode{
+		GetShareLinksIdentifierCodeUnauthorizedCredentials,
+		GetShareLinksIdentifierCodeAccountInactive,
+		GetShareLinksIdentifierCodeUnauthorizedScope,
+		GetShareLinksIdentifierCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetShareLinksIdentifierCode) IsExact() bool {
 	if e != nil {
@@ -46,15 +56,14 @@ func (e *GetShareLinksIdentifierCode) IsExact() bool {
 	return false
 }
 
-// GetShareLinksIdentifierVisibility - Controls who can view the media via this share link.
+// GetShareLinksIdentifierVisibility - Who can view the media through this share link:
 //
-//   - `unlocked`: anyone with the link can view the media.
-//   - `account`: only signed-in members of the media's account can view.
-//   - `locked`: only contacts with access to the media's folder can view.
-//   - `domain_verified`: only viewers signed in with an email address at a
-//     domain verified on the media's account can view. Requires the account
-//     to be enrolled in the domain validation gate; otherwise setting this
-//     value returns 400.
+//   - `unlocked`: anyone with the link.
+//   - `account`: signed-in members of the media's account.
+//   - `locked`: contacts with access to the media's folder.
+//   - `domain_verified`: viewers signed in with an email address at a domain
+//     verified on the media's account. Requires the account to be enrolled in
+//     the domain validation gate; otherwise setting it returns 400.
 type GetShareLinksIdentifierVisibility string
 
 const (
@@ -66,6 +75,16 @@ const (
 
 func (e GetShareLinksIdentifierVisibility) ToPointer() *GetShareLinksIdentifierVisibility {
 	return &e
+}
+
+// GetShareLinksIdentifierVisibilityValues returns every known GetShareLinksIdentifierVisibility value in schema order.
+func GetShareLinksIdentifierVisibilityValues() []GetShareLinksIdentifierVisibility {
+	return []GetShareLinksIdentifierVisibility{
+		GetShareLinksIdentifierVisibilityUnlocked,
+		GetShareLinksIdentifierVisibilityAccount,
+		GetShareLinksIdentifierVisibilityLocked,
+		GetShareLinksIdentifierVisibilityDomainVerified,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -93,15 +112,14 @@ type GetShareLinksIdentifierResponseBody struct {
 	// replaces the hashed ID in the link's URL.
 	//
 	Slug *string `json:"slug"`
-	// Controls who can view the media via this share link.
+	// Who can view the media through this share link:
 	//
-	// - `unlocked`: anyone with the link can view the media.
-	// - `account`: only signed-in members of the media's account can view.
-	// - `locked`: only contacts with access to the media's folder can view.
-	// - `domain_verified`: only viewers signed in with an email address at a
-	//   domain verified on the media's account can view. Requires the account
-	//   to be enrolled in the domain validation gate; otherwise setting this
-	//   value returns 400.
+	// - `unlocked`: anyone with the link.
+	// - `account`: signed-in members of the media's account.
+	// - `locked`: contacts with access to the media's folder.
+	// - `domain_verified`: viewers signed in with an email address at a domain
+	//   verified on the media's account. Requires the account to be enrolled in
+	//   the domain validation gate; otherwise setting it returns 400.
 	//
 	Visibility GetShareLinksIdentifierVisibility `json:"visibility"`
 	// When the share link was created.

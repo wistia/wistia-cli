@@ -5,6 +5,7 @@ Get Current Account
 ### Synopsis
 
 Retrieves a summary of the Wistia account including account name, description, URL and counts of records.
+A token that acts as a team member also receives the account's Owners.
 
 ## Requires api token with one of the following permissions
 ```

@@ -38,9 +38,8 @@ wistia channel-episodes update [channel-episode-hashed-id] [flags]
       --description string                 A short summary of the episode that is displayed when space is limited. Returned as the episode's summary.
   -e, --episode-notes string               Additional notes for the episode. Returned as the episode's description.
   -h, --help                               help for update
-  -p, --podcast-settings string            Podcast specific settings for a channel episode. These settings only take effect
-                                           if podcasting is enabled for the channel.
-  -t, --title string                       The episode's title. If not provided, the channel episode uses the title of the media used to create it.
+  -p, --podcast-settings string            Podcast settings for a channel episode, effective only when podcasting is enabled for the channel.
+  -t, --title string                       The episode's title; omit it to keep the current one.
 ```
 
 ### Options inherited from parent commands

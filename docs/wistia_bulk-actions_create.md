@@ -4,14 +4,14 @@ Create Bulk Actions
 
 ### Synopsis
 
-Submits a batch of up to 1000 create, update, delete, move, add_tags, and
-archive actions to be processed asynchronously. Returns a background job status whose Show
+Submits a batch of up to 1000 create, update, delete, move, add_tags,
+archive, and generate actions to be processed asynchronously. Returns a background job status whose Show
 endpoint reports aggregate progress and per-action results, including the
 hashed IDs of created records.
 
 Supported resource types are `media`, `folder`, `subfolder`, `channel`,
-`channel_episode`, `captions`, `media_speaker`, and the ten
-`customization_*` concerns. A
+`channel_episode`, `captions`, `text_translation`, `media_speaker`, `tag`,
+and the ten `customization_*` concerns. A
 `folder` is a top-level folder (previously called a project); a `subfolder`
 is nested inside one and requires `folder_id` and `name` when created. A
 `captions` action operates on one caption track -- one media in one
@@ -19,7 +19,16 @@ language.
 
 Because caption actions carry SRT contents inline, they are the resource
 type most likely to reach the request body limit before the action cap.
-Purchasing captions is not available here -- it has its own endpoint.
+
+A `generate` action generates Wistia captions for a media (`captions`) or
+translates its existing transcript into another language
+(`text_translation`). Its `id` is the media's hashed ID, and it is
+metered and checked for eligibility exactly as the Generate Captions and
+Translate Media endpoints are. A `captions` `generate` must set `automated`
+in its payload, and the request is refused with a 400 without it.
+Localizations and extended audio
+descriptions are generated through the Create Bulk Purchase endpoint, which
+accepts these two as well.
 
 A `move` action targets one media and accepts a destination `folder_id` and
 optional `subfolder_id`. Bulk moves can use different destinations and are
@@ -45,6 +54,10 @@ media's `expected_version`. A media's speakers are assigned together, so a
 failure leaves that media unchanged; put all of one media's speakers in one
 action, since each named speaker changes the media's version. A `delete` takes a `media_speaker_id`
 as its `id` and an optional `expected_version`. Neither can be used in a
+`job`.
+
+A `tag` action deletes one tag, removing it from every media it is on. It
+takes the tag's name as its `id` and no payload, and cannot be used in a
 `job`.
 
 Player customizations are addressed one concern at a time
@@ -102,35 +115,24 @@ wistia bulk-actions create [flags]
 ### Options
 
 ```
-  -a, --actions string   An array of actions to process, one per record. Maximum 1000 actions per
-                         request, and the request body must stay under 2 MB -- whichever limit is
-                         reached first. An oversized body is rejected with a '413' and no action
-                         in it runs. Each action specifies an operation (create, update, delete,
-                         move, add_tags, or archive), a resource type, and the relevant payload
-                         or record ID. Actions run independently, so one request can mix operations and
-                         resource types, but no action can depend on another's result.
-                         
-                         Provide exactly one of 'actions' or 'job'; a request carrying both is
-                         rejected. Use 'job' instead when every record takes the same payload.
-                         (JSON array)
+  -a, --actions string   Actions to process, one per record: at most 1000, in a request body under 2 MB. An oversized body is rejected with a '413' and none of its actions run. Actions run independently, so one request can mix operations and resource types, but no action can depend on another's result. Provide exactly one of 'actions' or 'job'; use 'job' when every record takes the same payload. (JSON array)
       --body string      Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF.
   -h, --help             help for create
   -j, --job string       One change applied to many records, named by a parent ('scope') or listed
-                         explicitly ('ids'). The server resolves the target and runs one action per
-                         record, so a folder of 400 media takes one job rather than 400 actions.
-                         Provide exactly one of 'job' or 'actions'; a request carrying both is
-                         rejected.
+                         ('ids'). The server runs one action per record, so a folder of 400 media
+                         takes one job rather than 400 actions. Not available for 'create' or to
+                         external contacts.
                          
                          A 'scope' resolves to exactly what the matching list endpoint returns for
-                         that parent, including its defaults -- so a 'folder' scope on 'media' reaches
-                         media in that folder's subfolders, but not media already archived out of it.
+                         that parent, defaults included: a 'folder' scope on 'media' reaches media in
+                         its subfolders, but not media archived out of it.
                          
-                         A job resolves to at most 5000 records. Beyond that it is rejected rather
-                         than truncated, so a job never silently acts on part of the set you named --
-                         narrow the scope, or send the records as an actions array.
+                         A job resolving to more than 5000 records is rejected, not truncated; narrow
+                         the scope or send an actions array.
                          
-                         Cannot be used with 'create', which has no record to address, and is not
-                         available to external contacts.
+                         A request holds one job: put every field the change sets in its payload
+                         rather than sending a job per field. Different resource types take separate
+                         requests.
 ```
 
 ### Options inherited from parent commands

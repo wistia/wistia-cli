@@ -31,7 +31,7 @@ wistia series create [flags]
 ```
       --body string                 Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF.
       --description string          The description of the series
-  -f, --folder-id string            Hashed ID of the folder to place this series in. Defaults to the account's default webinar folder if not provided.
+  -f, --folder-id string            Hashed ID of the folder for this series. Defaults to the account's default webinar folder.
   -h, --help                        help for create
       --thumbnail-alt-text string   Alt text for the series thumbnail image
       --title string                The title of the series [required]

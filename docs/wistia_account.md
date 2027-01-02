@@ -45,9 +45,17 @@ wistia account [flags]
 * [wistia account get-brand-kit-colors](wistia_account_get-brand-kit-colors.md)	 - Get Brand Kit Colors
 * [wistia account get-brand-preload](wistia_account_get-brand-preload.md)	 - Get Brand Preload
 * [wistia account get-credit-balance](wistia_account_get-credit-balance.md)	 - Get Credit Balance
+* [wistia account get-invoice](wistia_account_get-invoice.md)	 - Get Account Invoice
+* [wistia account get-plan](wistia_account_get-plan.md)	 - Get Account Plan
 * [wistia account get-token-details](wistia_account_get-token-details.md)	 - Get Current Token
 * [wistia account get-transcript-settings](wistia_account_get-transcript-settings.md)	 - Get Transcript Settings
+* [wistia account get-upcoming-invoice](wistia_account_get-upcoming-invoice.md)	 - Get Upcoming Invoice
 * [wistia account get-usage](wistia_account_get-usage.md)	 - Get Account Usage
+* [wistia account list-connected-account-integrations](wistia_account_list-connected-account-integrations.md)	 - List Connected Account Integrations
+* [wistia account list-credit-usage](wistia_account_list-credit-usage.md)	 - List Credit Usage
+* [wistia account list-invoices](wistia_account_list-invoices.md)	 - List Account Invoices
+* [wistia account list-usage-history](wistia_account_list-usage-history.md)	 - List Usage History
 * [wistia account update-brand-preload](wistia_account_update-brand-preload.md)	 - Update Brand Preload
+* [wistia account update-transcript-settings](wistia_account_update-transcript-settings.md)	 - Update Transcript Settings
 
 Exit codes: 0 ok · 1 runtime · 2 usage · 3 authentication/authorization

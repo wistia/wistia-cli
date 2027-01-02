@@ -36,7 +36,7 @@ wistia captions update-multipart [flags]
 ```
   -c, --caption-file string      Either an attached SRT file or a string parameter with the contents of an SRT file. [required]
   -h, --help                     help for update-multipart
-  -l, --language-code string     Language code conforming to ISO-639-2 for which the captions should be updated. [required]
+  -l, --language-code string     The ISO 639-2 language code of the captions to update, as stored on the track (e.g., 'fre'). [required]
   -m, --media-hashed-id string   Unique identifier for the media. [required]
 ```
 

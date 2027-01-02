@@ -30,8 +30,8 @@ wistia media list [flags]
 ### Options
 
 ```
-  -a, --archived                          Filter by archived status. True will return only archived medias, while false will return only active medias.
-  -c, --cursor string                     Cursor pagination. When cursor pagination is enabled, each record returned
+  -a, --archived                          Only archived media (true) or only active media (false).
+      --cursor string                     Cursor pagination. When cursor pagination is enabled, each record returned
                                           has a 'cursor': pass the last one as 'cursor[after]' for the next page, or
                                           the first one as 'cursor[before]' for the previous page. A cursor only works with the 'sort_by' it was fetched with.
                                           For example, you cannot fetch using 'sort_by' id and then pass that cursor
@@ -40,6 +40,12 @@ wistia media list [flags]
                                           Setting 'cursor[enabled]' to 1 fetches the first page with cursor pagination
                                           on, up to 'per_page' records. Setting 'cursor[before]' or 'cursor[after]' turns
                                           it on too.
+      --customizations string             Adds each media's 'customizations' object holding the named settings
+                                          group, the same explicitly-set values its customizations endpoint
+                                          returns (for example 'customizations=playback' matches
+                                          'GET /medias/{mediaId}/customizations/playback'). Settings never set
+                                          on a media are omitted and use the player default.
+                                          (options: appearance, playback, thumbnail, accessibility, chapters, engagement, related_media, sharing, lead_capture)
   -f, --folder-id string                  A hashed ID specifying the folder from which you would like to get results.
       --hashed-ids stringArray            Find all of the medias by these hashed_ids.
   -h, --help                              help for list

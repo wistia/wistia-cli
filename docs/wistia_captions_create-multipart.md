@@ -36,7 +36,7 @@ wistia captions create-multipart [media-hashed-id] [flags]
 ```
   -c, --caption-file string      Either an attached SRT file or a string parameter with the contents of an SRT file. [required]
   -h, --help                     help for create-multipart
-  -l, --language string          An optional parameter that denotes which language this file represents. Should conform to ISO-639–2. If left unspecified, the language code will be detected automatically.
+  -l, --language string          The file's ISO 639-2 language code, detected automatically when omitted.
   -m, --media-hashed-id string   The hashed ID of the media for which captions are to be added. (or pass it as the [media-hashed-id] argument)
 ```
 
