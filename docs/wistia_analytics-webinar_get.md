@@ -39,8 +39,8 @@ wistia analytics-webinar get [webinar-id] [flags]
 ```
   -h, --help                           help for get
   -i, --include-post-event             Whether to include on-demand viewing data after the live event ended.
-      --post-event-end-date string     End date for the post-event analytics period in ISO 8601 format (YYYY-MM-DD). Exclusive — the range ends before the beginning of this date. Defaults to tomorrow, so the range runs through today. Only used when include_post_event is true.
-      --post-event-start-date string   Start date for the post-event analytics period in ISO 8601 format (YYYY-MM-DD). Inclusive — the range starts at the beginning of this date. Defaults to the date the event ended. Only used when include_post_event is true.
+      --post-event-end-date string     End of the post-event period, exclusive. Defaults to tomorrow, so the period runs through today. Used only when 'include_post_event' is true.
+      --post-event-start-date string   Start of the post-event period, inclusive. Defaults to the date the event ended. Used only when 'include_post_event' is true.
   -w, --webinar-id string              The hashed ID of the webinar. (or pass it as the [webinar-id] argument)
 ```
 

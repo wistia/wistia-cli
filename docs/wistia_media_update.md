@@ -36,15 +36,12 @@ wistia media update [media-hashed-id] [flags]
 
 ```
       --body string                 Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF.
-  -c, --custom-metadata string      Custom metadata field values to set, keyed by field key. Values take the
-                                    same shapes as the Set Custom Metadata Field Value endpoint; a null value
-                                    clears that field and omitted fields are untouched. Requires the custom
-                                    metadata feature on the account.
+  -c, --custom-metadata string      Custom metadata values to set, keyed by field key, in the shapes Set Custom Metadata Field Value takes. Null clears a field; omitted fields are untouched. Requires the custom metadata feature on the account.
       --description string          A new description for this media. Accepts plain text or markdown.
   -h, --help                        help for update
   -m, --media-hashed-id string      The hashed ID of the media. (or pass it as the [media-hashed-id] argument)
       --name string                 The media’s new name.
-      --new-still-media-id string   The Wistia hashed ID of an image that will replace the still that’s displayed before the player starts playing.
+      --new-still-media-id string   The hashed ID of an image to replace the still shown before the player starts.
   -t, --tags stringArray            An array of tag names to apply to the media. This replaces any existing tags. To add tags without replacing existing tags, use bulk-tag-media.
 ```
 

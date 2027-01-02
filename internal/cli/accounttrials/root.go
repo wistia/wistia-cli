@@ -24,6 +24,10 @@ func InitAccountTrialsRoot(parent *cobra.Command) error {
 		Aliases: []string{"at"},
 	}
 
+	if err := initGetCmd(AccountTrialsCmd); err != nil {
+		return err
+	}
+
 	if err := initCreateCmd(AccountTrialsCmd); err != nil {
 		return err
 	}

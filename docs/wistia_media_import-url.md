@@ -46,7 +46,7 @@ wistia media import-url [flags]
 
 ```
       --body string        Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF.
-  -f, --folder-id string   The hashed ID of the folder (project) to import the media into. If not provided, a new folder will be created.
+  -f, --folder-id string   The hashed ID of the folder (project) to import into. Omit to create a new folder.
   -h, --help               help for import-url
   -u, --url string         The publicly accessible URL of the media file to import. [required]
 ```

@@ -42,5 +42,6 @@ wistia account-trials [flags]
 
 * [wistia](wistia.md)	 - Data API: Wistia Data API
 * [wistia account-trials create](wistia_account-trials_create.md)	 - Start Account Trial
+* [wistia account-trials get](wistia_account-trials_get.md)	 - Get Account Trial
 
 Exit codes: 0 ok · 1 runtime · 2 usage · 3 authentication/authorization

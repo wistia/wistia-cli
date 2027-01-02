@@ -36,7 +36,9 @@ wistia [flags]
 ### SEE ALSO
 
 * [wistia account](wistia_account.md)	 - Operations for account
+* [wistia account-activity](wistia_account-activity.md)	 - Operations for account-activity
 * [wistia account-trials](wistia_account-trials.md)	 - Operations for account-trials
+* [wistia agent-chats](wistia_agent-chats.md)	 - Operations for agent-chats
 * [wistia allowed-domains](wistia_allowed-domains.md)	 - Operations for allowed-domains
 * [wistia analytics-account](wistia_analytics-account.md)	 - Operations for analytics-account
 * [wistia analytics-media](wistia_analytics-media.md)	 - Operations for analytics-media
@@ -57,16 +59,19 @@ wistia [flags]
 * [wistia custom-metadata-field-values](wistia_custom-metadata-field-values.md)	 - Operations for custom-metadata-field-values
 * [wistia customizations](wistia_customizations.md)	 - Operations for customizations
 * [wistia deleted-media](wistia_deleted-media.md)	 - Operations for deleted-media
+* [wistia embed-codes](wistia_embed-codes.md)	 - Operations for embed-codes
 * [wistia expiring-access-tokens](wistia_expiring-access-tokens.md)	 - Operations for expiring-access-tokens
+* [wistia expiring-links](wistia_expiring-links.md)	 - Operations for expiring-links
 * [wistia explore](wistia_explore.md)	 - Interactively browse and run commands
 * [wistia folder-sharings](wistia_folder-sharings.md)	 - Operations for folder-sharings
 * [wistia folders](wistia_folders.md)	 - Operations for folders
 * [wistia localizations](wistia_localizations.md)	 - Operations for localizations
 * [wistia media](wistia_media.md)	 - Operations for media
 * [wistia media-extended-audio-descriptions](wistia_media-extended-audio-descriptions.md)	 - Operations for media-extended-audio-descriptions
+* [wistia media-pages](wistia_media-pages.md)	 - Operations for media-pages
+* [wistia pronunciation-words](wistia_pronunciation-words.md)	 - Operations for pronunciation-words
 * [wistia push-devices](wistia_push-devices.md)	 - Operations for push-devices
 * [wistia recording-rooms](wistia_recording-rooms.md)	 - Operations for recording-rooms
-* [wistia remix](wistia_remix.md)	 - Operations for remix
 * [wistia resource-urls](wistia_resource-urls.md)	 - Operations for resource-urls
 * [wistia review-bundles](wistia_review-bundles.md)	 - Operations for review-bundles
 * [wistia search](wistia_search.md)	 - Operations for search

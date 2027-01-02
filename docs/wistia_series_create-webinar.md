@@ -37,7 +37,7 @@ wistia series create-webinar [series-id] [flags]
       --body string            Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF.
       --description string     The description of the webinar
   -e, --event-duration int     Duration of the event in minutes (minimum 15) [required]
-  -f, --folder-id string       Hashed ID of the folder to place this webinar in. Defaults to the account's default webinar folder if not provided.
+  -f, --folder-id string       Hashed ID of the folder to place this webinar in. Defaults to the series' folder.
   -h, --help                   help for create-webinar
       --scheduled-for string   The scheduled start time as a UTC formatted ISO 8601 string (offset 'Z' or '+00:00'). [required]
   -s, --series-id string       The hashed ID of the series (or pass it as the [series-id] argument)

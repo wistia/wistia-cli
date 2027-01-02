@@ -7,8 +7,13 @@ Get Account Usage
 Retrieves plan, usage, and limit information for the current account.
 
 The response includes plan tier, upload eligibility, and links to billing pages.
-Usage and limit details (media counts, storage, seats, bandwidth) are only visible
-to account owners and managers — other contacts receive `null` for the `limits` field.
+Usage and limit details (media counts, storage, seats, bandwidth, channels, custom
+domains, live events, and localization minutes) and overage rates are only visible
+to account owners and managers — other contacts receive `null` for the `limits` and
+`overage_rates` fields.
+
+`rates` holds what the account pays for captions, a dub and a text translation,
+in Credits or US dollars. Every contact except a viewer receives it.
 
 ## Requires api token with one of the following permissions
 ```

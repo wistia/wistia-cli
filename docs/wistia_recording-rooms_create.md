@@ -36,7 +36,7 @@ wistia recording-rooms create [flags]
       --body string                 Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF.
   -h, --help                        help for create
   -r, --requires-manual-admission   Whether the host has to let each guest in. Defaults to false, so guests join as soon as they open the guest link.
-  -s, --slug string                 The room's name, used as the last part of its URLs. Lowercase letters, numbers, hyphens and underscores only, with at least one letter or number, and unique within the account. [required]
+  -s, --slug string                 The room's name, used as the last part of its URLs: lowercase letters, numbers, - and _, with at least one letter or number. Unique within the account. [required]
 ```
 
 ### Options inherited from parent commands

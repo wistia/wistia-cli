@@ -17,7 +17,7 @@ type PostSeriesRequest struct {
 	Description *string `json:"description,omitzero"`
 	// Alt text for the series thumbnail image
 	ThumbnailAltText *string `json:"thumbnail_alt_text,omitzero"`
-	// Hashed ID of the folder to place this series in. Defaults to the account's default webinar folder if not provided.
+	// Hashed ID of the folder for this series. Defaults to the account's default webinar folder.
 	FolderID *string `json:"folder_id,omitzero"`
 }
 
@@ -61,6 +61,16 @@ const (
 
 func (e PostSeriesCode) ToPointer() *PostSeriesCode {
 	return &e
+}
+
+// PostSeriesCodeValues returns every known PostSeriesCode value in schema order.
+func PostSeriesCodeValues() []PostSeriesCode {
+	return []PostSeriesCode{
+		PostSeriesCodeUnauthorizedCredentials,
+		PostSeriesCodeAccountInactive,
+		PostSeriesCodeUnauthorizedScope,
+		PostSeriesCodeUnauthorizedParams,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

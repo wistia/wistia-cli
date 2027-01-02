@@ -15,9 +15,9 @@ type GetAnalyticsWebinarsWebinarIDRequest struct {
 	WebinarID string `pathParam:"style=simple,explode=false,name=webinarId"`
 	// Whether to include on-demand viewing data after the live event ended.
 	IncludePostEvent *bool `default:"false" queryParam:"style=form,explode=true,name=include_post_event"`
-	// Start date for the post-event analytics period in ISO 8601 format (YYYY-MM-DD). Inclusive — the range starts at the beginning of this date. Defaults to the date the event ended. Only used when include_post_event is true.
+	// Start of the post-event period, inclusive. Defaults to the date the event ended. Used only when `include_post_event` is true.
 	PostEventStartDate *types.Date `queryParam:"style=form,explode=true,name=post_event_start_date"`
-	// End date for the post-event analytics period in ISO 8601 format (YYYY-MM-DD). Exclusive — the range ends before the beginning of this date. Defaults to tomorrow, so the range runs through today. Only used when include_post_event is true.
+	// End of the post-event period, exclusive. Defaults to tomorrow, so the period runs through today. Used only when `include_post_event` is true.
 	PostEventEndDate *types.Date `queryParam:"style=form,explode=true,name=post_event_end_date"`
 }
 
@@ -72,6 +72,16 @@ const (
 
 func (e GetAnalyticsWebinarsWebinarIDCode) ToPointer() *GetAnalyticsWebinarsWebinarIDCode {
 	return &e
+}
+
+// GetAnalyticsWebinarsWebinarIDCodeValues returns every known GetAnalyticsWebinarsWebinarIDCode value in schema order.
+func GetAnalyticsWebinarsWebinarIDCodeValues() []GetAnalyticsWebinarsWebinarIDCode {
+	return []GetAnalyticsWebinarsWebinarIDCode{
+		GetAnalyticsWebinarsWebinarIDCodeUnauthorizedCredentials,
+		GetAnalyticsWebinarsWebinarIDCodeAccountInactive,
+		GetAnalyticsWebinarsWebinarIDCodeUnauthorizedScope,
+		GetAnalyticsWebinarsWebinarIDCodeUnauthorizedParams,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

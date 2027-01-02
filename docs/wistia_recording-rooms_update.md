@@ -38,7 +38,7 @@ wistia recording-rooms update [recording-room-slug] [flags]
   -h, --help                         help for update
   -r, --recording-room-slug string   The current 'slug' of the room to change. (or pass it as the [recording-room-slug] argument)
       --requires-manual-admission    Whether the host has to let each guest in. When false, guests join as soon as they open the guest link.
-  -s, --slug string                  The room's new name, used as the last part of its URLs. Lowercase letters, numbers, hyphens and underscores only, with at least one letter or number, and unique within the account. Changing it changes both URLs, and the old URLs stop working.
+  -s, --slug string                  The room's new name, used as the last part of its URLs: lowercase letters, numbers, - and _, with at least one letter or number. Unique within the account. Changing it changes both URLs, and the old ones stop working.
 ```
 
 ### Options inherited from parent commands

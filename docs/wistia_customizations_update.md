@@ -33,17 +33,17 @@ wistia customizations update [media-id] [flags]
 ### Options
 
 ```
-  -a, --auto-play                           If set to true, the video will play as soon as it’s ready. Note that autoplay might not work on some devices and browsers.
+  -a, --auto-play                           When true, the video plays as soon as it’s ready. Autoplay may not work on some devices and browsers.
       --body string                         Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF.
-      --controls-visible-on-load            If set to true, controls like the big play button, playbar, volume, etc. will be visible as soon as the video is embedded.
-      --copy-link-and-thumbnail-enabled     If set to false, the option to “Copy Link and Thumbnail” will be removed when right-clicking on the video.
+      --controls-visible-on-load            When true, controls such as the big play button, playbar, and volume show as soon as the video is embedded.
+      --copy-link-and-thumbnail-enabled     When false, the right-click menu has no “Copy Link and Thumbnail” option.
       --do-not-track                        If set to true, data for each viewing session will not be tracked.
       --email string                        Associate a specific email address with this video’s viewing sessions.
-      --end-video-behavior string           Determines what happens when the video ends. Options are default (stays on the last frame), reset (shows thumbnail and controls), and loop (plays again from the start).
+      --end-video-behavior string           What happens when the video ends: default stays on the last frame, reset shows the thumbnail and controls, and loop plays again from the start.
       --fake-fullscreen                     If set to true, the video will try to play in a pseudo-fullscreen mode on certain mobile devices.
       --fit-strategy string                 Resizes the video when there's a discrepancy between its aspect ratio and that of its parent container. Options are contain, cover, fill, and none.
       --fullscreen-button                   If set to true, the fullscreen button will be available as a video control.
-      --fullscreen-on-rotate-to-landscape   If set to false, the video will not automatically go to fullscreen mode on mobile when rotated to landscape.
+      --fullscreen-on-rotate-to-landscape   When false, the video doesn’t go fullscreen on mobile when rotated to landscape.
   -h, --help                                help for update
   -k, --key-moments                         If set to false, the key moments feature will be disabled.
   -m, --media-id string                     The hashed ID of the video to be customized. (or pass it as the [media-id] argument)
@@ -55,17 +55,17 @@ wistia customizations update [media-id] [flags]
       --playbar                             If set to true, the playbar will be available. If set to false, it will be hidden.
       --player-color string                 Changes the base color of the player. Expects a hexadecimal rgb string.
       --playlist-links                      Enables the use of specially crafted links on the page to associate with a video, turning them into a playlist.
-      --playlist-loop                       If set to true and this video has a playlist, it will loop back to the first video after the last one has finished.
+      --playlist-loop                       When true and the video has a playlist, it loops back to the first video after the last.
       --playsinline                         If set to false, videos will play within the native mobile player.
       --plugin string                       JSON object
       --preload string                      Sets the video’s preload property. Possible values are metadata, auto, none, true, and false.
       --quality-control                     If set to false, the video quality selector in the settings menu will be hidden.
       --quality-max int                     Specifies the maximum quality the video will play at.
       --quality-min int                     Specifies the minimum quality the video will play at.
-  -r, --resumable string                    Determines if the video should resume from where the viewer left off. Options are true, false, and auto.
+  -r, --resumable string                    Whether the video resumes where the viewer left off: true, false, or auto.
       --seo                                 If set to true, the video’s metadata will be injected into the page’s markup for SEO.
       --settings-control                    If set to true, the settings control will be available.
-      --silent-auto-play string             Determines how videos handle autoplay in contexts where normal autoplay might be blocked. Options are true, allow, and false.
+      --silent-auto-play string             How the video handles autoplay where normal autoplay may be blocked: true, allow, or false.
       --small-play-button                   boolean flag
       --still-url string                    Overrides the thumbnail image that appears before the video plays.
       --thumbnail-alt-text string           Sets the Thumbnail Alt Text for the media.

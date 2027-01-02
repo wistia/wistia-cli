@@ -22,6 +22,7 @@ created with the `all:delegate_to_contact_permissions` scope and an
 be used. The new webinar is not covered by the token that created it, so
 follow-up requests need a token whose authorizations name the returned
 hashed id.
+To select a video with `pre_recorded_media_id`, the token must also have view access to the video.
 
 ```
 wistia webinars create [flags]
@@ -36,14 +37,18 @@ wistia webinars create [flags]
 ### Options
 
 ```
-      --body string            Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF.
-      --description string     The description of the webinar
-  -e, --event-duration int     Duration of the event in minutes (minimum 15) [required]
-  -f, --folder-id string       Hashed ID of the folder to place this webinar in. Defaults to the account's default webinar folder if not provided.
-  -h, --help                   help for create
-  -s, --scheduled-for string   The scheduled start time as a UTC formatted ISO 8601 string (offset 'Z' or '+00:00'). [required]
-      --time-zone string       The IANA time zone identifier the webinar is scheduled in. [required]
-      --title string           The title of the webinar [required]
+      --body string                    Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF.
+      --description string             The description of the webinar
+      --embed-location-url string      Full HTTP or HTTPS URL of the page hosting the webinar embed; omit or send null, not an empty string, for the Wistia-hosted page. Setting it doesn't install the embed on your site.
+      --event-duration int             Duration of the event in minutes (minimum 15) [required]
+  -f, --folder-id string               Hashed ID of the folder for this webinar. Defaults to the account's default webinar folder.
+  -h, --help                           help for create
+  -p, --pre-recorded-media-id string   To broadcast a pre-recorded video, the hashed ID of a video you can view in this account; omit or send null for a live webinar. Requires a plan with pre-recorded webinars and a start at least five minutes away. The video must be at least one minute long, embeddable without password protection or Private Video, and available through the end of the broadcast; webinars over four hours may end automatically. Can be set only when creating the webinar.
+  -r, --registration-status string     Defaults to 'published', which requires attendees to register. Use 'unpublished' to let attendees join without registering. This setting does not make the webinar private. (options: published, unpublished)
+  -s, --scheduled-for string           The scheduled start time as a UTC formatted ISO 8601 string (offset 'Z' or '+00:00'). [required]
+      --thumbnail-media-id string      Hashed ID of a ready library image you can view in this account, used as the player poster and as the registration page's hero when no custom one is set. Omit or send null for no custom thumbnail. To use a new image, upload it to a folder in this account first.
+      --time-zone string               The IANA time zone identifier the webinar is scheduled in. [required]
+      --title string                   The title of the webinar [required]
 ```
 
 ### Options inherited from parent commands

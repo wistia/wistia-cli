@@ -11,15 +11,14 @@ import (
 	"time"
 )
 
-// VisibilityRequest - Controls who can view the media via this share link.
+// VisibilityRequest - Who can view the media through this share link:
 //
-//   - `unlocked`: anyone with the link can view the media.
-//   - `account`: only signed-in members of the media's account can view.
-//   - `locked`: only contacts with access to the media's folder can view.
-//   - `domain_verified`: only viewers signed in with an email address at a
-//     domain verified on the media's account can view. Requires the account
-//     to be enrolled in the domain validation gate; otherwise setting this
-//     value returns 400.
+//   - `unlocked`: anyone with the link.
+//   - `account`: signed-in members of the media's account.
+//   - `locked`: contacts with access to the media's folder.
+//   - `domain_verified`: viewers signed in with an email address at a domain
+//     verified on the media's account. Requires the account to be enrolled in
+//     the domain validation gate; otherwise setting it returns 400.
 type VisibilityRequest string
 
 const (
@@ -31,6 +30,16 @@ const (
 
 func (e VisibilityRequest) ToPointer() *VisibilityRequest {
 	return &e
+}
+
+// VisibilityRequestValues returns every known VisibilityRequest value in schema order.
+func VisibilityRequestValues() []VisibilityRequest {
+	return []VisibilityRequest{
+		VisibilityRequestUnlocked,
+		VisibilityRequestAccount,
+		VisibilityRequestLocked,
+		VisibilityRequestDomainVerified,
+	}
 }
 func (e *VisibilityRequest) UnmarshalJSON(data []byte) error {
 	var v string
@@ -54,15 +63,14 @@ func (e *VisibilityRequest) UnmarshalJSON(data []byte) error {
 
 // PutMediasMediaIDShareLinkRequestBody - Fields that can be set when updating a share link.
 type PutMediasMediaIDShareLinkRequestBody struct {
-	// Controls who can view the media via this share link.
+	// Who can view the media through this share link:
 	//
-	// - `unlocked`: anyone with the link can view the media.
-	// - `account`: only signed-in members of the media's account can view.
-	// - `locked`: only contacts with access to the media's folder can view.
-	// - `domain_verified`: only viewers signed in with an email address at a
-	//   domain verified on the media's account can view. Requires the account
-	//   to be enrolled in the domain validation gate; otherwise setting this
-	//   value returns 400.
+	// - `unlocked`: anyone with the link.
+	// - `account`: signed-in members of the media's account.
+	// - `locked`: contacts with access to the media's folder.
+	// - `domain_verified`: viewers signed in with an email address at a domain
+	//   verified on the media's account. Requires the account to be enrolled in
+	//   the domain validation gate; otherwise setting it returns 400.
 	//
 	Visibility VisibilityRequest `json:"visibility"`
 }
@@ -108,6 +116,16 @@ func (e PutMediasMediaIDShareLinkCode) ToPointer() *PutMediasMediaIDShareLinkCod
 	return &e
 }
 
+// PutMediasMediaIDShareLinkCodeValues returns every known PutMediasMediaIDShareLinkCode value in schema order.
+func PutMediasMediaIDShareLinkCodeValues() []PutMediasMediaIDShareLinkCode {
+	return []PutMediasMediaIDShareLinkCode{
+		PutMediasMediaIDShareLinkCodeUnauthorizedCredentials,
+		PutMediasMediaIDShareLinkCodeAccountInactive,
+		PutMediasMediaIDShareLinkCodeUnauthorizedScope,
+		PutMediasMediaIDShareLinkCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PutMediasMediaIDShareLinkCode) IsExact() bool {
 	if e != nil {
@@ -119,15 +137,14 @@ func (e *PutMediasMediaIDShareLinkCode) IsExact() bool {
 	return false
 }
 
-// PutMediasMediaIDShareLinkVisibilityResponse - Controls who can view the media via this share link.
+// PutMediasMediaIDShareLinkVisibilityResponse - Who can view the media through this share link:
 //
-//   - `unlocked`: anyone with the link can view the media.
-//   - `account`: only signed-in members of the media's account can view.
-//   - `locked`: only contacts with access to the media's folder can view.
-//   - `domain_verified`: only viewers signed in with an email address at a
-//     domain verified on the media's account can view. Requires the account
-//     to be enrolled in the domain validation gate; otherwise setting this
-//     value returns 400.
+//   - `unlocked`: anyone with the link.
+//   - `account`: signed-in members of the media's account.
+//   - `locked`: contacts with access to the media's folder.
+//   - `domain_verified`: viewers signed in with an email address at a domain
+//     verified on the media's account. Requires the account to be enrolled in
+//     the domain validation gate; otherwise setting it returns 400.
 type PutMediasMediaIDShareLinkVisibilityResponse string
 
 const (
@@ -139,6 +156,16 @@ const (
 
 func (e PutMediasMediaIDShareLinkVisibilityResponse) ToPointer() *PutMediasMediaIDShareLinkVisibilityResponse {
 	return &e
+}
+
+// PutMediasMediaIDShareLinkVisibilityResponseValues returns every known PutMediasMediaIDShareLinkVisibilityResponse value in schema order.
+func PutMediasMediaIDShareLinkVisibilityResponseValues() []PutMediasMediaIDShareLinkVisibilityResponse {
+	return []PutMediasMediaIDShareLinkVisibilityResponse{
+		PutMediasMediaIDShareLinkVisibilityResponseUnlocked,
+		PutMediasMediaIDShareLinkVisibilityResponseAccount,
+		PutMediasMediaIDShareLinkVisibilityResponseLocked,
+		PutMediasMediaIDShareLinkVisibilityResponseDomainVerified,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -166,15 +193,14 @@ type PutMediasMediaIDShareLinkResponseBody struct {
 	// replaces the hashed ID in the link's URL.
 	//
 	Slug *string `json:"slug"`
-	// Controls who can view the media via this share link.
+	// Who can view the media through this share link:
 	//
-	// - `unlocked`: anyone with the link can view the media.
-	// - `account`: only signed-in members of the media's account can view.
-	// - `locked`: only contacts with access to the media's folder can view.
-	// - `domain_verified`: only viewers signed in with an email address at a
-	//   domain verified on the media's account can view. Requires the account
-	//   to be enrolled in the domain validation gate; otherwise setting this
-	//   value returns 400.
+	// - `unlocked`: anyone with the link.
+	// - `account`: signed-in members of the media's account.
+	// - `locked`: contacts with access to the media's folder.
+	// - `domain_verified`: viewers signed in with an email address at a domain
+	//   verified on the media's account. Requires the account to be enrolled in
+	//   the domain validation gate; otherwise setting it returns 400.
 	//
 	Visibility PutMediasMediaIDShareLinkVisibilityResponse `json:"visibility"`
 	// When the share link was created.

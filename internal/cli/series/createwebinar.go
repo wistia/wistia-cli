@@ -22,7 +22,7 @@ var createWebinarCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "scheduled-for", FieldPath: "Body.ScheduledFor", Kind: flagutil.FlagKindDateTime, Required: true, Description: "The scheduled start time as a UTC formatted ISO 8601 string (offset 'Z' or '+00:00'). [required]"},
 	{FlagName: "event-duration", Shorthand: "e", FieldPath: "Body.EventDuration", Kind: flagutil.FlagKindInt64, Required: true, HasMinimum: true, Minimum: 15, Description: "Duration of the event in minutes (minimum 15) [required]"},
 	{FlagName: "time-zone", FieldPath: "Body.TimeZone", Kind: flagutil.FlagKindString, Required: true, Description: "The IANA time zone identifier the webinar is scheduled in. [required]"},
-	{FlagName: "folder-id", Shorthand: "f", FieldPath: "Body.FolderID", Kind: flagutil.FlagKindString, Optional: true, Description: "Hashed ID of the folder to place this webinar in. Defaults to the account's default webinar folder if not provided."},
+	{FlagName: "folder-id", Shorthand: "f", FieldPath: "Body.FolderID", Kind: flagutil.FlagKindString, Optional: true, Description: "Hashed ID of the folder to place this webinar in. Defaults to the series' folder."},
 }
 
 // initCreateWebinarCmd initializes the create-webinar command.

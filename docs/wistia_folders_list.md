@@ -57,9 +57,7 @@ wistia folders list [flags]
       --page int                 The page number to retrieve. This cannot be combined with 'cursor',
                                  pagination.
       --per-page int             The number of medias per page. Use this for both offset pagination and cursor pagination.
-      --personal-library         When true, list only the token user's own My Library folders, instead
-                                 of the content library folders. Account tokens act as the account
-                                 owner, so they list the owner's My Library folders.
+      --personal-library         When true, list the token user's own My Library folders instead of the content library folders. Account tokens list the account owner's.
       --sort-by string           Ordering. When using cursor pagination (see cursor param),
                                  only 'id', 'updated' and 'created' are supported. All other sort_by options
                                  require offset pagination.

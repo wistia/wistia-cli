@@ -22,6 +22,16 @@ func (e GetAccountDetailsCode) ToPointer() *GetAccountDetailsCode {
 	return &e
 }
 
+// GetAccountDetailsCodeValues returns every known GetAccountDetailsCode value in schema order.
+func GetAccountDetailsCodeValues() []GetAccountDetailsCode {
+	return []GetAccountDetailsCode{
+		GetAccountDetailsCodeUnauthorizedCredentials,
+		GetAccountDetailsCodeAccountInactive,
+		GetAccountDetailsCodeUnauthorizedScope,
+		GetAccountDetailsCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetAccountDetailsCode) IsExact() bool {
 	if e != nil {
@@ -31,6 +41,27 @@ func (e *GetAccountDetailsCode) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type Owner struct {
+	// The Owner's name. Null when the Owner has not set one.
+	Name *string `json:"name"`
+	// The Owner's email address
+	Email string `json:"email"`
+}
+
+func (o *Owner) GetName() *string {
+	if o == nil {
+		return nil
+	}
+	return o.Name
+}
+
+func (o *Owner) GetEmail() string {
+	if o == nil {
+		return ""
+	}
+	return o.Email
 }
 
 // GetAccountDetailsResponseBody - An account represents a customer at Wistia. Each account can own media, folders
@@ -46,10 +77,28 @@ type GetAccountDetailsResponseBody struct {
 	MediaCount int64 `json:"media_count"`
 	// The account's video limit
 	VideoLimit *int64 `json:"video_limit"`
+	// Whether the account restricts media and channel embeds by referring domain.
+	DomainRestriction bool `json:"domain_restriction"`
 	// The total number of folders in this account
 	FolderCount int64 `json:"folder_count"`
 	// The total number of channels in this account
 	ChannelCount int64 `json:"channel_count"`
+	// The account's Owners, who manage its plan, billing and team. Returned
+	// only to a token that acts as a team member, who sees them on the
+	// Billing and Plans pages; omitted for account-level tokens.
+	//
+	Owners []Owner `json:"owners,omitzero"`
+}
+
+func (g GetAccountDetailsResponseBody) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GetAccountDetailsResponseBody) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (g *GetAccountDetailsResponseBody) GetID() int64 {
@@ -87,6 +136,13 @@ func (g *GetAccountDetailsResponseBody) GetVideoLimit() *int64 {
 	return g.VideoLimit
 }
 
+func (g *GetAccountDetailsResponseBody) GetDomainRestriction() bool {
+	if g == nil {
+		return false
+	}
+	return g.DomainRestriction
+}
+
 func (g *GetAccountDetailsResponseBody) GetFolderCount() int64 {
 	if g == nil {
 		return 0
@@ -99,6 +155,13 @@ func (g *GetAccountDetailsResponseBody) GetChannelCount() int64 {
 		return 0
 	}
 	return g.ChannelCount
+}
+
+func (g *GetAccountDetailsResponseBody) GetOwners() []Owner {
+	if g == nil {
+		return nil
+	}
+	return g.Owners
 }
 
 type GetAccountDetailsResponse struct {

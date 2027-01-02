@@ -50,6 +50,7 @@ wistia customizations [flags]
 * [wistia customizations get-chapters](wistia_customizations_get-chapters.md)	 - Show Chapters Customizations
 * [wistia customizations get-engagement](wistia_customizations_get-engagement.md)	 - Show Engagement Customizations
 * [wistia customizations get-lead-capture](wistia_customizations_get-lead-capture.md)	 - Show Lead Capture Customizations
+* [wistia customizations get-lead-capture-form](wistia_customizations_get-lead-capture-form.md)	 - Show Lead Capture Form
 * [wistia customizations get-playback](wistia_customizations_get-playback.md)	 - Show Playback Customizations
 * [wistia customizations get-related-media](wistia_customizations_get-related-media.md)	 - Show Related Media Customizations
 * [wistia customizations get-sharing](wistia_customizations_get-sharing.md)	 - Show Sharing Customizations
@@ -61,6 +62,7 @@ wistia customizations [flags]
 * [wistia customizations update-chapters](wistia_customizations_update-chapters.md)	 - Update Chapters Customizations
 * [wistia customizations update-engagement](wistia_customizations_update-engagement.md)	 - Update Engagement Customizations
 * [wistia customizations update-lead-capture](wistia_customizations_update-lead-capture.md)	 - Update Lead Capture Customizations
+* [wistia customizations update-lead-capture-form](wistia_customizations_update-lead-capture-form.md)	 - Update Lead Capture Form
 * [wistia customizations update-playback](wistia_customizations_update-playback.md)	 - Update Playback Customizations
 * [wistia customizations update-related-media](wistia_customizations_update-related-media.md)	 - Update Related Media Customizations
 * [wistia customizations update-sharing](wistia_customizations_update-sharing.md)	 - Update Sharing Customizations
