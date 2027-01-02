@@ -26,7 +26,7 @@ var updateCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "border-radius", FieldPath: "Body.BorderRadius", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"border_radius,omitempty"`, Description: "The border radius in pixels for rounded corners."},
 	{FlagName: "contrast-icons", Shorthand: "c", FieldPath: "Body.ContrastIcons", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"contrast_icons,omitempty"`, Description: "Controls whether the player icon color is always white or uses an accessible contrast color when necessary. (options: enabled, disabled, unset)"},
 	{FlagName: "opaque-controls", FieldPath: "Body.OpaqueControls", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"opaque_controls,omitempty"`, Description: "Controls the opacity of the video player control bar and big play button. (options: enabled, disabled, unset)"},
-	{FlagName: "page-logo", FieldPath: "Body.PageLogo", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"page_logo,omitempty"`, Description: "The brand logo used for pages. On accounts without custom branding the player logo is ignored, but the page logo is always applied."},
+	{FlagName: "page-logo", FieldPath: "Body.PageLogo", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"page_logo,omitempty"`, Description: "The brand logo used for pages, applied even on accounts without custom branding."},
 	{FlagName: "player-logo", FieldPath: "Body.PlayerLogo", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"player_logo,omitempty"`, Description: "The brand logo used for the player. Ignored on accounts whose plan doesn't include custom branding."},
 }
 

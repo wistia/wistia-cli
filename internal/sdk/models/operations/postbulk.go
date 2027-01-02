@@ -10,39 +10,53 @@ import (
 	"github.com/wistia/wistia-cli/internal/sdk/sdkinternal/utils"
 )
 
-// ActionOperation - The operation to perform. Media creation is not supported here --
-// uploads and URL imports have their own endpoints.
+// ActionOperation - The operation to perform. Media can't be created here; uploads and URL
+// imports have their own endpoints.
 //
-// `delete` also soft-deletes media inside a `folder` or `subfolder`. An
-// account owner or manager can restore it from the trash until it purges.
-//
-// `move` applies to `media` only, one action per media. Each action
-// carries its own destination, so a single request can move media into
-// many different folders.
-//
-// `add_tags` applies to `media` only and adds tags without removing any
-// the media already has, whereas a `media` update carrying `tags` replaces
-// the whole list. Each action names its own tags, so a single request can
-// tag every media differently.
-//
-// `archive` applies to `media` only and takes no `payload`. Archiving an
-// already-archived media succeeds without effect. Livestreams, recordings,
-// Soapbox recordings, My Library media, and media that isn't in a folder
-// cannot be archived, so their actions fail with the reason. Once the
-// account reaches its archived media limit, further actions fail.
+//   - `delete` of a `folder` or `subfolder` also soft-deletes its media, which
+//     an account owner or manager can restore from the trash until it purges.
+//   - `move` (`media` only): one action per media, each with its own
+//     destination, so one request can move media into many folders.
+//   - `add_tags` (`media` only) keeps the media's existing tags, whereas a
+//     `media` update carrying `tags` replaces the list. Each action names its
+//     own tags.
+//   - `archive` (`media` only) takes no `payload`; archiving an archived media
+//     succeeds without effect. Livestreams, recordings, Soapbox recordings, My
+//     Library media, and media not in a folder can't be archived, and their
+//     actions fail with the reason, as do actions past the account's archived
+//     media limit.
+//   - `generate` (`captions` and `text_translation` only) generates Wistia
+//     captions or translates the media's transcript; its `id` is the media's
+//     hashed ID. It is metered like the Generate Captions and Translate Media
+//     endpoints. The same `generate` action can't appear twice in one request.
+//     Localizations and extended audio descriptions can't be generated here.
 type ActionOperation string
 
 const (
-	ActionOperationCreate  ActionOperation = "create"
-	ActionOperationUpdate  ActionOperation = "update"
-	ActionOperationDelete  ActionOperation = "delete"
-	ActionOperationMove    ActionOperation = "move"
-	ActionOperationAddTags ActionOperation = "add_tags"
-	ActionOperationArchive ActionOperation = "archive"
+	ActionOperationCreate   ActionOperation = "create"
+	ActionOperationUpdate   ActionOperation = "update"
+	ActionOperationDelete   ActionOperation = "delete"
+	ActionOperationMove     ActionOperation = "move"
+	ActionOperationAddTags  ActionOperation = "add_tags"
+	ActionOperationArchive  ActionOperation = "archive"
+	ActionOperationGenerate ActionOperation = "generate"
 )
 
 func (e ActionOperation) ToPointer() *ActionOperation {
 	return &e
+}
+
+// ActionOperationValues returns every known ActionOperation value in schema order.
+func ActionOperationValues() []ActionOperation {
+	return []ActionOperation{
+		ActionOperationCreate,
+		ActionOperationUpdate,
+		ActionOperationDelete,
+		ActionOperationMove,
+		ActionOperationAddTags,
+		ActionOperationArchive,
+		ActionOperationGenerate,
+	}
 }
 func (e *ActionOperation) UnmarshalJSON(data []byte) error {
 	var v string
@@ -61,6 +75,8 @@ func (e *ActionOperation) UnmarshalJSON(data []byte) error {
 	case "add_tags":
 		fallthrough
 	case "archive":
+		fallthrough
+	case "generate":
 		*e = ActionOperation(v)
 		return nil
 	default:
@@ -68,19 +84,31 @@ func (e *ActionOperation) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// ActionResourceType - The type of resource to operate on. `folder` means a top-level folder
-// (previously called a project); use `subfolder` for a folder nested
-// inside one. `captions` operates on a single caption track -- one media
-// in one language. `media_speaker` assigns speaker profiles to a media
-// (`create`) or removes one assignment (`delete`).
+// ActionResourceType - The type of resource to operate on.
+//
+//   - `folder` is a top-level folder (formerly a project); `subfolder` is one
+//     nested inside it.
+//   - `captions` is one caption track: one media in one language.
+//   - `media_speaker` assigns speaker profiles to a media (`create`) or removes
+//     one assignment (`delete`).
+//   - `text_translation` accepts `generate` only: it translates a media's
+//     existing transcript and leaves the audio alone.
+//   - `tag` accepts `delete` only and removes the tag from every media it is on.
 //
 // The `customization_*` types each write one concern of a media's player
-// customizations and accept `update` only. Their `id` is the media's
-// hashed ID, and their payload matches the corresponding Update
-// Customizations endpoint (for example, `customization_appearance` takes
-// the same fields as Update Appearance Customizations). Sending a field
-// another concern owns fails that action rather than writing it, so a
-// batch can never quietly overwrite unrelated player settings.
+// customizations and accept `update` only. Their `id` is the media's hashed
+// ID and their payload matches the corresponding Update Customizations
+// endpoint (`customization_appearance` takes the Update Appearance
+// Customizations fields). A field another concern owns fails the action
+// instead of being written. `customization_playback` owns the controls and
+// playback behavior (`muted`, `clickForSound`, `autoPlay`, `playbar`, `volumeControl`,
+// `fullscreenButton`, `settingsControl`, `playbackRateControl`,
+// `qualityControl`, `playButton`, `controlsVisibleOnLoad`,
+// `endVideoBehavior`); `customization_appearance` owns the look
+// (`playerColor`, `playerColorGradient`, `roundedPlayer`,
+// `opaqueControls`, `contrastIcons`, `branding`, `showCustomerLogo` and
+// the `customerLogo*` fields); caption display settings are
+// `customization_accessibility`.
 type ActionResourceType string
 
 const (
@@ -90,7 +118,9 @@ const (
 	ActionResourceTypeChannel                    ActionResourceType = "channel"
 	ActionResourceTypeChannelEpisode             ActionResourceType = "channel_episode"
 	ActionResourceTypeCaptions                   ActionResourceType = "captions"
+	ActionResourceTypeTextTranslation            ActionResourceType = "text_translation"
 	ActionResourceTypeMediaSpeaker               ActionResourceType = "media_speaker"
+	ActionResourceTypeTag                        ActionResourceType = "tag"
 	ActionResourceTypeCustomizationAccess        ActionResourceType = "customization_access"
 	ActionResourceTypeCustomizationAccessibility ActionResourceType = "customization_accessibility"
 	ActionResourceTypeCustomizationAppearance    ActionResourceType = "customization_appearance"
@@ -105,6 +135,31 @@ const (
 
 func (e ActionResourceType) ToPointer() *ActionResourceType {
 	return &e
+}
+
+// ActionResourceTypeValues returns every known ActionResourceType value in schema order.
+func ActionResourceTypeValues() []ActionResourceType {
+	return []ActionResourceType{
+		ActionResourceTypeMedia,
+		ActionResourceTypeFolder,
+		ActionResourceTypeSubfolder,
+		ActionResourceTypeChannel,
+		ActionResourceTypeChannelEpisode,
+		ActionResourceTypeCaptions,
+		ActionResourceTypeTextTranslation,
+		ActionResourceTypeMediaSpeaker,
+		ActionResourceTypeTag,
+		ActionResourceTypeCustomizationAccess,
+		ActionResourceTypeCustomizationAccessibility,
+		ActionResourceTypeCustomizationAppearance,
+		ActionResourceTypeCustomizationChapters,
+		ActionResourceTypeCustomizationEngagement,
+		ActionResourceTypeCustomizationLeadCapture,
+		ActionResourceTypeCustomizationPlayback,
+		ActionResourceTypeCustomizationRelatedMedia,
+		ActionResourceTypeCustomizationSharing,
+		ActionResourceTypeCustomizationThumbnail,
+	}
 }
 func (e *ActionResourceType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -124,7 +179,11 @@ func (e *ActionResourceType) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "captions":
 		fallthrough
+	case "text_translation":
+		fallthrough
 	case "media_speaker":
+		fallthrough
+	case "tag":
 		fallthrough
 	case "customization_access":
 		fallthrough
@@ -152,155 +211,144 @@ func (e *ActionResourceType) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// ActionPayload - The data for the operation. Required for create, update, move, and
-// add_tags operations.
-// The accepted fields depend on the resource type and match the corresponding
-// create or update endpoint's request body (for example, a channel_episode
-// create takes the same fields as the Create Channel Episode endpoint,
-// including channel_id).
+// ActionPayload - The data for the operation, required for create, update, move, and
+// add_tags. Its fields match the corresponding create or update endpoint's
+// request body (a `channel_episode` create takes the Create Channel Episode
+// fields, including `channel_id`).
 //
-// Creating a subfolder requires `folder_id` (the parent folder's hashed ID)
-// and `name`.
-//
-// Creating captions requires `media_id` and `caption_file` (the SRT
-// contents as a string; the multipart file upload the Create Captions
-// endpoint accepts is not available here) and takes an optional
-// `language`, detected from the file when omitted. Updating captions
-// takes `caption_file`; the track's language is fixed by the record.
-// Creating captions for a language that already has a track replaces it,
-// matching the Create Captions endpoint.
-//
-// Moving a media requires `folder_id` (the destination folder's hashed ID)
-// and accepts an optional `subfolder_id`, which must belong to that
-// folder. Omit `subfolder_id` to move the media to the folder's root
-// level.
-//
-// Adding tags requires `tag_names`, an array of 1 to 100 tag names. Names
-// are lowercased and whitespace-collapsed, each must be at most 50
-// characters, and tags the media already has are left as they are. The
-// action fails if the media would end up with more than 100 tags, or if a
-// name matches an existing tag but is spelled differently (accents,
-// symbols); reuse the exact spelling from get-tags.
-//
-// A `media_speaker` create takes the Assign Speaker body, or, for several
-// people on one media, `speakers`, a list of 1 to 20 objects each with a
-// `speaker_profile_id` and an optional `detected_speaker_id`, plus
-// `expected_version` (the media's `speaker_data_version`), which is
-// required when any entry names a detected speaker. The list is assigned
-// in order as one change, so every speaker on a media goes in one action.
-// A `media_speaker` delete takes an optional `expected_version`.
-//
-// A `customization_*` payload is a partial update of that concern only:
-// just the fields you send are changed, and a field naming another
-// concern's setting fails the action.
-//
-// A `media` update payload can also carry a `custom_metadata` object
-// mapping field keys to the values to set, in the same shapes the Set
-// Custom Metadata Field Value endpoint accepts for each field's type. A
-// `null` value clears that field; fields the object omits are left
-// untouched. Requires the custom metadata feature on the account, and
-// each write is recorded with its actor and source.
+//   - Subfolder create: `folder_id` (the parent folder's hashed ID) and `name`.
+//   - Captions create: `media_id` and `caption_file` (the SRT contents as a
+//     string; multipart upload isn't available here), and an optional
+//     `language`, detected from the file when omitted. An existing track in
+//     that language is replaced, as with Create Captions. Captions update
+//     takes `caption_file`; the track's language is fixed. Caption files count
+//     toward the body limit, so send many as several smaller requests.
+//   - Media move: `folder_id` (the destination folder's hashed ID) and an
+//     optional `subfolder_id`, which must belong to that folder; omit it for
+//     the folder's root level.
+//   - `add_tags`: `tag_names`, an array of 1 to 100 names, lowercased and
+//     whitespace-collapsed, each at most 50 characters. Tags the media has are
+//     kept. Fails if the media would pass 100 tags, or a name matches an
+//     existing tag spelled differently (accents, symbols); reuse the exact
+//     spelling from get-tags.
+//   - `captions` `generate`: `automated` (`true` computer-generated, `false`
+//     human-reviewed), required; `rush` (human-reviewed only) and
+//     `automatically_enable`, each `false` when omitted.
+//   - `text_translation` `generate`: `target_language`, required, and
+//     `source_language`, each a bibliographic ISO 639-2 code or a supported
+//     regional or script IETF tag.
+//   - `media_speaker` create: the Assign Speaker body, or for several people
+//     `speakers`, a list of 1 to 20 objects each with a `speaker_profile_id`
+//     and an optional `detected_speaker_id`, plus `expected_version` (the media's
+//     `speaker_data_version`), required when any entry names a detected
+//     speaker. The list is assigned in sequence as one change, so every
+//     speaker on a media goes in one action. A delete takes an optional
+//     `expected_version`.
+//   - `customization_*`: a partial update of that concern only.
+//     `customization_sharing`'s `plugin.share.channels` replaces the media's
+//     whole share channel list (nothing adds one channel), so a job gives
+//     every media the same list.
+//   - `media` update: may carry a `custom_metadata` object mapping field keys
+//     to values in the Set Custom Metadata Field Value shapes; `null` clears a
+//     field and omitted fields are untouched. Requires the custom metadata
+//     feature; each write is recorded with its actor and source.
 type ActionPayload struct {
 }
 
 // PostBulkAction - A single action within a bulk request.
 type PostBulkAction struct {
-	// The operation to perform. Media creation is not supported here --
-	// uploads and URL imports have their own endpoints.
+	// The operation to perform. Media can't be created here; uploads and URL
+	// imports have their own endpoints.
 	//
-	// `delete` also soft-deletes media inside a `folder` or `subfolder`. An
-	// account owner or manager can restore it from the trash until it purges.
-	//
-	// `move` applies to `media` only, one action per media. Each action
-	// carries its own destination, so a single request can move media into
-	// many different folders.
-	//
-	// `add_tags` applies to `media` only and adds tags without removing any
-	// the media already has, whereas a `media` update carrying `tags` replaces
-	// the whole list. Each action names its own tags, so a single request can
-	// tag every media differently.
-	//
-	// `archive` applies to `media` only and takes no `payload`. Archiving an
-	// already-archived media succeeds without effect. Livestreams, recordings,
-	// Soapbox recordings, My Library media, and media that isn't in a folder
-	// cannot be archived, so their actions fail with the reason. Once the
-	// account reaches its archived media limit, further actions fail.
+	// - `delete` of a `folder` or `subfolder` also soft-deletes its media, which
+	//   an account owner or manager can restore from the trash until it purges.
+	// - `move` (`media` only): one action per media, each with its own
+	//   destination, so one request can move media into many folders.
+	// - `add_tags` (`media` only) keeps the media's existing tags, whereas a
+	//   `media` update carrying `tags` replaces the list. Each action names its
+	//   own tags.
+	// - `archive` (`media` only) takes no `payload`; archiving an archived media
+	//   succeeds without effect. Livestreams, recordings, Soapbox recordings, My
+	//   Library media, and media not in a folder can't be archived, and their
+	//   actions fail with the reason, as do actions past the account's archived
+	//   media limit.
+	// - `generate` (`captions` and `text_translation` only) generates Wistia
+	//   captions or translates the media's transcript; its `id` is the media's
+	//   hashed ID. It is metered like the Generate Captions and Translate Media
+	//   endpoints. The same `generate` action can't appear twice in one request.
+	//   Localizations and extended audio descriptions can't be generated here.
 	//
 	Operation ActionOperation `json:"operation"`
-	// The type of resource to operate on. `folder` means a top-level folder
-	// (previously called a project); use `subfolder` for a folder nested
-	// inside one. `captions` operates on a single caption track -- one media
-	// in one language. `media_speaker` assigns speaker profiles to a media
-	// (`create`) or removes one assignment (`delete`).
+	// The type of resource to operate on.
+	//
+	// - `folder` is a top-level folder (formerly a project); `subfolder` is one
+	//   nested inside it.
+	// - `captions` is one caption track: one media in one language.
+	// - `media_speaker` assigns speaker profiles to a media (`create`) or removes
+	//   one assignment (`delete`).
+	// - `text_translation` accepts `generate` only: it translates a media's
+	//   existing transcript and leaves the audio alone.
+	// - `tag` accepts `delete` only and removes the tag from every media it is on.
 	//
 	// The `customization_*` types each write one concern of a media's player
-	// customizations and accept `update` only. Their `id` is the media's
-	// hashed ID, and their payload matches the corresponding Update
-	// Customizations endpoint (for example, `customization_appearance` takes
-	// the same fields as Update Appearance Customizations). Sending a field
-	// another concern owns fails that action rather than writing it, so a
-	// batch can never quietly overwrite unrelated player settings.
+	// customizations and accept `update` only. Their `id` is the media's hashed
+	// ID and their payload matches the corresponding Update Customizations
+	// endpoint (`customization_appearance` takes the Update Appearance
+	// Customizations fields). A field another concern owns fails the action
+	// instead of being written. `customization_playback` owns the controls and
+	// playback behavior (`muted`, `clickForSound`, `autoPlay`, `playbar`, `volumeControl`,
+	// `fullscreenButton`, `settingsControl`, `playbackRateControl`,
+	// `qualityControl`, `playButton`, `controlsVisibleOnLoad`,
+	// `endVideoBehavior`); `customization_appearance` owns the look
+	// (`playerColor`, `playerColorGradient`, `roundedPlayer`,
+	// `opaqueControls`, `contrastIcons`, `branding`, `showCustomerLogo` and
+	// the `customerLogo*` fields); caption display settings are
+	// `customization_accessibility`.
 	//
 	ResourceType ActionResourceType `json:"resource_type"`
-	// The hashed ID of the resource. Required for update, delete, move,
-	// add_tags, and archive operations.
-	//
-	// For `captions` this is the caption track's own ID (the `id` field
-	// returned by List Captions), not the media's -- a media can have a track
-	// per language.
-	//
-	// For `media_speaker`, a `create` takes the media's hashed ID and a
-	// `delete` takes the `media_speaker_id`; both require it.
-	//
+	// The resource's hashed ID, required for update, delete, move, add_tags, and archive. For `captions`, the caption track's own `id` from List Captions, not the media's. For `media_speaker`, required: the media's hashed ID on `create`, the `media_speaker_id` on `delete`. For `tag`, the tag's name from List Tags. For a `generate`, the media's hashed ID.
 	ID *string `json:"id,omitzero"`
-	// The data for the operation. Required for create, update, move, and
-	// add_tags operations.
-	// The accepted fields depend on the resource type and match the corresponding
-	// create or update endpoint's request body (for example, a channel_episode
-	// create takes the same fields as the Create Channel Episode endpoint,
-	// including channel_id).
+	// The data for the operation, required for create, update, move, and
+	// add_tags. Its fields match the corresponding create or update endpoint's
+	// request body (a `channel_episode` create takes the Create Channel Episode
+	// fields, including `channel_id`).
 	//
-	// Creating a subfolder requires `folder_id` (the parent folder's hashed ID)
-	// and `name`.
-	//
-	// Creating captions requires `media_id` and `caption_file` (the SRT
-	// contents as a string; the multipart file upload the Create Captions
-	// endpoint accepts is not available here) and takes an optional
-	// `language`, detected from the file when omitted. Updating captions
-	// takes `caption_file`; the track's language is fixed by the record.
-	// Creating captions for a language that already has a track replaces it,
-	// matching the Create Captions endpoint.
-	//
-	// Moving a media requires `folder_id` (the destination folder's hashed ID)
-	// and accepts an optional `subfolder_id`, which must belong to that
-	// folder. Omit `subfolder_id` to move the media to the folder's root
-	// level.
-	//
-	// Adding tags requires `tag_names`, an array of 1 to 100 tag names. Names
-	// are lowercased and whitespace-collapsed, each must be at most 50
-	// characters, and tags the media already has are left as they are. The
-	// action fails if the media would end up with more than 100 tags, or if a
-	// name matches an existing tag but is spelled differently (accents,
-	// symbols); reuse the exact spelling from get-tags.
-	//
-	// A `media_speaker` create takes the Assign Speaker body, or, for several
-	// people on one media, `speakers`, a list of 1 to 20 objects each with a
-	// `speaker_profile_id` and an optional `detected_speaker_id`, plus
-	// `expected_version` (the media's `speaker_data_version`), which is
-	// required when any entry names a detected speaker. The list is assigned
-	// in order as one change, so every speaker on a media goes in one action.
-	// A `media_speaker` delete takes an optional `expected_version`.
-	//
-	// A `customization_*` payload is a partial update of that concern only:
-	// just the fields you send are changed, and a field naming another
-	// concern's setting fails the action.
-	//
-	// A `media` update payload can also carry a `custom_metadata` object
-	// mapping field keys to the values to set, in the same shapes the Set
-	// Custom Metadata Field Value endpoint accepts for each field's type. A
-	// `null` value clears that field; fields the object omits are left
-	// untouched. Requires the custom metadata feature on the account, and
-	// each write is recorded with its actor and source.
+	// - Subfolder create: `folder_id` (the parent folder's hashed ID) and `name`.
+	// - Captions create: `media_id` and `caption_file` (the SRT contents as a
+	//   string; multipart upload isn't available here), and an optional
+	//   `language`, detected from the file when omitted. An existing track in
+	//   that language is replaced, as with Create Captions. Captions update
+	//   takes `caption_file`; the track's language is fixed. Caption files count
+	//   toward the body limit, so send many as several smaller requests.
+	// - Media move: `folder_id` (the destination folder's hashed ID) and an
+	//   optional `subfolder_id`, which must belong to that folder; omit it for
+	//   the folder's root level.
+	// - `add_tags`: `tag_names`, an array of 1 to 100 names, lowercased and
+	//   whitespace-collapsed, each at most 50 characters. Tags the media has are
+	//   kept. Fails if the media would pass 100 tags, or a name matches an
+	//   existing tag spelled differently (accents, symbols); reuse the exact
+	//   spelling from get-tags.
+	// - `captions` `generate`: `automated` (`true` computer-generated, `false`
+	//   human-reviewed), required; `rush` (human-reviewed only) and
+	//   `automatically_enable`, each `false` when omitted.
+	// - `text_translation` `generate`: `target_language`, required, and
+	//   `source_language`, each a bibliographic ISO 639-2 code or a supported
+	//   regional or script IETF tag.
+	// - `media_speaker` create: the Assign Speaker body, or for several people
+	//   `speakers`, a list of 1 to 20 objects each with a `speaker_profile_id`
+	//   and an optional `detected_speaker_id`, plus `expected_version` (the media's
+	//   `speaker_data_version`), required when any entry names a detected
+	//   speaker. The list is assigned in sequence as one change, so every
+	//   speaker on a media goes in one action. A delete takes an optional
+	//   `expected_version`.
+	// - `customization_*`: a partial update of that concern only.
+	//   `customization_sharing`'s `plugin.share.channels` replaces the media's
+	//   whole share channel list (nothing adds one channel), so a job gives
+	//   every media the same list.
+	// - `media` update: may carry a `custom_metadata` object mapping field keys
+	//   to values in the Set Custom Metadata Field Value shapes; `null` clears a
+	//   field and omitted fields are untouched. Requires the custom metadata
+	//   feature; each write is recorded with its actor and source.
 	//
 	Payload *ActionPayload `json:"payload,omitzero"`
 }
@@ -344,20 +392,32 @@ func (p *PostBulkAction) GetPayload() *ActionPayload {
 	return p.Payload
 }
 
-// JobOperation - The operation to apply to every matching record. `create` is not
-// accepted here.
+// JobOperation - The operation to apply to every matching record. `generate` applies to `captions` and `text_translation` only, and its `scope` or `ids` name the media to generate for.
 type JobOperation string
 
 const (
-	JobOperationUpdate  JobOperation = "update"
-	JobOperationDelete  JobOperation = "delete"
-	JobOperationMove    JobOperation = "move"
-	JobOperationAddTags JobOperation = "add_tags"
-	JobOperationArchive JobOperation = "archive"
+	JobOperationUpdate   JobOperation = "update"
+	JobOperationDelete   JobOperation = "delete"
+	JobOperationMove     JobOperation = "move"
+	JobOperationAddTags  JobOperation = "add_tags"
+	JobOperationArchive  JobOperation = "archive"
+	JobOperationGenerate JobOperation = "generate"
 )
 
 func (e JobOperation) ToPointer() *JobOperation {
 	return &e
+}
+
+// JobOperationValues returns every known JobOperation value in schema order.
+func JobOperationValues() []JobOperation {
+	return []JobOperation{
+		JobOperationUpdate,
+		JobOperationDelete,
+		JobOperationMove,
+		JobOperationAddTags,
+		JobOperationArchive,
+		JobOperationGenerate,
+	}
 }
 func (e *JobOperation) UnmarshalJSON(data []byte) error {
 	var v string
@@ -374,6 +434,8 @@ func (e *JobOperation) UnmarshalJSON(data []byte) error {
 	case "add_tags":
 		fallthrough
 	case "archive":
+		fallthrough
+	case "generate":
 		*e = JobOperation(v)
 		return nil
 	default:
@@ -381,8 +443,7 @@ func (e *JobOperation) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// JobResourceType - The type of record to operate on, using the same vocabulary as a single
-// action. Which parents are valid depends on it -- see `scope`.
+// JobResourceType - The type of record to operate on, as in a single action. Valid parents depend on it; see `scope`.
 type JobResourceType string
 
 const (
@@ -392,6 +453,7 @@ const (
 	JobResourceTypeChannel                    JobResourceType = "channel"
 	JobResourceTypeChannelEpisode             JobResourceType = "channel_episode"
 	JobResourceTypeCaptions                   JobResourceType = "captions"
+	JobResourceTypeTextTranslation            JobResourceType = "text_translation"
 	JobResourceTypeCustomizationAccess        JobResourceType = "customization_access"
 	JobResourceTypeCustomizationAccessibility JobResourceType = "customization_accessibility"
 	JobResourceTypeCustomizationAppearance    JobResourceType = "customization_appearance"
@@ -406,6 +468,29 @@ const (
 
 func (e JobResourceType) ToPointer() *JobResourceType {
 	return &e
+}
+
+// JobResourceTypeValues returns every known JobResourceType value in schema order.
+func JobResourceTypeValues() []JobResourceType {
+	return []JobResourceType{
+		JobResourceTypeMedia,
+		JobResourceTypeFolder,
+		JobResourceTypeSubfolder,
+		JobResourceTypeChannel,
+		JobResourceTypeChannelEpisode,
+		JobResourceTypeCaptions,
+		JobResourceTypeTextTranslation,
+		JobResourceTypeCustomizationAccess,
+		JobResourceTypeCustomizationAccessibility,
+		JobResourceTypeCustomizationAppearance,
+		JobResourceTypeCustomizationChapters,
+		JobResourceTypeCustomizationEngagement,
+		JobResourceTypeCustomizationLeadCapture,
+		JobResourceTypeCustomizationPlayback,
+		JobResourceTypeCustomizationRelatedMedia,
+		JobResourceTypeCustomizationSharing,
+		JobResourceTypeCustomizationThumbnail,
+	}
 }
 func (e *JobResourceType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -424,6 +509,8 @@ func (e *JobResourceType) UnmarshalJSON(data []byte) error {
 	case "channel_episode":
 		fallthrough
 	case "captions":
+		fallthrough
+	case "text_translation":
 		fallthrough
 	case "customization_access":
 		fallthrough
@@ -451,9 +538,7 @@ func (e *JobResourceType) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// PostBulkType - The kind of parent `id` names. Required, because a hashed ID does not say
-// what it belongs to -- the same value could name a folder or a channel.
-// Use `account` to mean every record the job could reach, with no `id`.
+// PostBulkType - The kind of parent `id` names, which a hashed ID alone doesn't say. `account` means every record the job could reach, with no `id`.
 type PostBulkType string
 
 const (
@@ -466,6 +551,17 @@ const (
 
 func (e PostBulkType) ToPointer() *PostBulkType {
 	return &e
+}
+
+// PostBulkTypeValues returns every known PostBulkType value in schema order.
+func PostBulkTypeValues() []PostBulkType {
+	return []PostBulkType{
+		PostBulkTypeAccount,
+		PostBulkTypeFolder,
+		PostBulkTypeSubfolder,
+		PostBulkTypeChannel,
+		PostBulkTypeMedia,
+	}
 }
 func (e *PostBulkType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -489,25 +585,22 @@ func (e *PostBulkType) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// PostBulkScope - The parent whose records the job applies to.
+// PostBulkScope - The parent whose records the job applies to. For everything under one
+// parent, name the parent even if you hold the ids; for a set that leaves any
+// out, use `ids`.
 //
-// Which parent types are valid depends on the job's `resource_type` and
-// `operation`:
+// Valid parents by the job's `resource_type` and `operation`:
 //
-//   - `media` and the `customization_*` types: `account`, `folder`, `subfolder`,
-//     `channel`.
-//   - `captions` with `update` or `delete`, which address a caption track:
-//     `account`, `media`, `folder`, `channel`.
+//   - `media`, `customization_*`: `account`, `folder`, `subfolder`, `channel`.
+//   - `captions` with `update` or `delete` (a caption track): `account`,
+//     `media`, `folder`, `channel`.
 //   - `channel_episode`: `account`, `channel`, `media`.
 //   - `subfolder`: `account`, `folder`.
-//   - `folder` and `channel`: `account`.
+//   - `folder`, `channel`: `account`.
 //
-// An invalid combination is rejected with the valid parents listed.
+// Other combinations are rejected with the valid parents listed.
 type PostBulkScope struct {
-	// The kind of parent `id` names. Required, because a hashed ID does not say
-	// what it belongs to -- the same value could name a folder or a channel.
-	// Use `account` to mean every record the job could reach, with no `id`.
-	//
+	// The kind of parent `id` names, which a hashed ID alone doesn't say. `account` means every record the job could reach, with no `id`.
 	Type PostBulkType `json:"type"`
 	// The parent's hashed ID. Required for every scope type except `account`.
 	//
@@ -528,65 +621,49 @@ func (p *PostBulkScope) GetID() *string {
 	return p.ID
 }
 
-// JobPayload - The data applied to every matching record, in the same shape a single
-// action's payload takes for this resource type. Required for `update`,
-// `move`, and `add_tags`.
+// JobPayload - Applied to every matching record, shaped like a single action's payload for this resource type. Required for `update`, `move`, `add_tags`, and `generate` (`automated` for `captions`, `target_language` for `text_translation`).
 type JobPayload struct {
 }
 
 // PostBulkJob - One change applied to many records, named by a parent (`scope`) or listed
-// explicitly (`ids`). The server resolves the target and runs one action per
-// record, so a folder of 400 media takes one job rather than 400 actions.
-// Provide exactly one of `job` or `actions`; a request carrying both is
-// rejected.
+// (`ids`). The server runs one action per record, so a folder of 400 media
+// takes one job rather than 400 actions. Not available for `create` or to
+// external contacts.
 //
 // A `scope` resolves to exactly what the matching list endpoint returns for
-// that parent, including its defaults -- so a `folder` scope on `media` reaches
-// media in that folder's subfolders, but not media already archived out of it.
+// that parent, defaults included: a `folder` scope on `media` reaches media in
+// its subfolders, but not media archived out of it.
 //
-// A job resolves to at most 5000 records. Beyond that it is rejected rather
-// than truncated, so a job never silently acts on part of the set you named --
-// narrow the scope, or send the records as an actions array.
+// A job resolving to more than 5000 records is rejected, not truncated; narrow
+// the scope or send an actions array.
 //
-// Cannot be used with `create`, which has no record to address, and is not
-// available to external contacts.
+// A request holds one job: put every field the change sets in its payload
+// rather than sending a job per field. Different resource types take separate
+// requests.
 type PostBulkJob struct {
-	// The operation to apply to every matching record. `create` is not
-	// accepted here.
-	//
+	// The operation to apply to every matching record. `generate` applies to `captions` and `text_translation` only, and its `scope` or `ids` name the media to generate for.
 	Operation JobOperation `json:"operation"`
-	// The type of record to operate on, using the same vocabulary as a single
-	// action. Which parents are valid depends on it -- see `scope`.
-	//
+	// The type of record to operate on, as in a single action. Valid parents depend on it; see `scope`.
 	ResourceType JobResourceType `json:"resource_type"`
-	// The parent whose records the job applies to.
+	// The parent whose records the job applies to. For everything under one
+	// parent, name the parent even if you hold the ids; for a set that leaves any
+	// out, use `ids`.
 	//
-	// Which parent types are valid depends on the job's `resource_type` and
-	// `operation`:
+	// Valid parents by the job's `resource_type` and `operation`:
 	//
-	// - `media` and the `customization_*` types: `account`, `folder`, `subfolder`,
-	//   `channel`.
-	// - `captions` with `update` or `delete`, which address a caption track:
-	//   `account`, `media`, `folder`, `channel`.
+	// - `media`, `customization_*`: `account`, `folder`, `subfolder`, `channel`.
+	// - `captions` with `update` or `delete` (a caption track): `account`,
+	//   `media`, `folder`, `channel`.
 	// - `channel_episode`: `account`, `channel`, `media`.
 	// - `subfolder`: `account`, `folder`.
-	// - `folder` and `channel`: `account`.
+	// - `folder`, `channel`: `account`.
 	//
-	// An invalid combination is rejected with the valid parents listed.
+	// Other combinations are rejected with the valid parents listed.
 	//
 	Scope *PostBulkScope `json:"scope,omitzero"`
-	// The records to apply the change to, named explicitly. Use this instead of
-	// `scope` when the records do not share a parent -- it is still far cheaper
-	// than one action each, since only the ids repeat and the payload is stated
-	// once.
-	//
-	// Give either `scope` or `ids`, never both.
-	//
+	// The records to change, named explicitly. Use instead of `scope` when they don't share a parent; still far smaller than one action each, since the payload is stated once. Give either `scope` or `ids`, never both.
 	Ids []string `json:"ids,omitzero"`
-	// The data applied to every matching record, in the same shape a single
-	// action's payload takes for this resource type. Required for `update`,
-	// `move`, and `add_tags`.
-	//
+	// Applied to every matching record, shaped like a single action's payload for this resource type. Required for `update`, `move`, `add_tags`, and `generate` (`automated` for `captions`, `target_language` for `text_translation`).
 	Payload *JobPayload `json:"payload,omitzero"`
 }
 
@@ -643,34 +720,23 @@ func (p *PostBulkJob) GetPayload() *JobPayload {
 // them -- a request carrying both is rejected, and so is a request carrying
 // neither. To make a mixed change, send two requests.
 type PostBulkRequest struct {
-	// An array of actions to process, one per record. Maximum 1000 actions per
-	// request, and the request body must stay under 2 MB -- whichever limit is
-	// reached first. An oversized body is rejected with a `413` and no action
-	// in it runs. Each action specifies an operation (create, update, delete,
-	// move, add_tags, or archive), a resource type, and the relevant payload
-	// or record ID. Actions run independently, so one request can mix operations and
-	// resource types, but no action can depend on another's result.
-	//
-	// Provide exactly one of `actions` or `job`; a request carrying both is
-	// rejected. Use `job` instead when every record takes the same payload.
-	//
+	// Actions to process, one per record: at most 1000, in a request body under 2 MB. An oversized body is rejected with a `413` and none of its actions run. Actions run independently, so one request can mix operations and resource types, but no action can depend on another's result. Provide exactly one of `actions` or `job`; use `job` when every record takes the same payload.
 	Actions []PostBulkAction `json:"actions,omitzero"`
 	// One change applied to many records, named by a parent (`scope`) or listed
-	// explicitly (`ids`). The server resolves the target and runs one action per
-	// record, so a folder of 400 media takes one job rather than 400 actions.
-	// Provide exactly one of `job` or `actions`; a request carrying both is
-	// rejected.
+	// (`ids`). The server runs one action per record, so a folder of 400 media
+	// takes one job rather than 400 actions. Not available for `create` or to
+	// external contacts.
 	//
 	// A `scope` resolves to exactly what the matching list endpoint returns for
-	// that parent, including its defaults -- so a `folder` scope on `media` reaches
-	// media in that folder's subfolders, but not media already archived out of it.
+	// that parent, defaults included: a `folder` scope on `media` reaches media in
+	// its subfolders, but not media archived out of it.
 	//
-	// A job resolves to at most 5000 records. Beyond that it is rejected rather
-	// than truncated, so a job never silently acts on part of the set you named --
-	// narrow the scope, or send the records as an actions array.
+	// A job resolving to more than 5000 records is rejected, not truncated; narrow
+	// the scope or send an actions array.
 	//
-	// Cannot be used with `create`, which has no record to address, and is not
-	// available to external contacts.
+	// A request holds one job: put every field the change sets in its payload
+	// rather than sending a job per field. Different resource types take separate
+	// requests.
 	//
 	Job *PostBulkJob `json:"job,omitzero"`
 }
@@ -714,6 +780,16 @@ func (e PostBulkCode) ToPointer() *PostBulkCode {
 	return &e
 }
 
+// PostBulkCodeValues returns every known PostBulkCode value in schema order.
+func PostBulkCodeValues() []PostBulkCode {
+	return []PostBulkCode{
+		PostBulkCodeUnauthorizedCredentials,
+		PostBulkCodeAccountInactive,
+		PostBulkCodeUnauthorizedScope,
+		PostBulkCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PostBulkCode) IsExact() bool {
 	if e != nil {
@@ -737,6 +813,16 @@ const (
 
 func (e PostBulkStatus) ToPointer() *PostBulkStatus {
 	return &e
+}
+
+// PostBulkStatusValues returns every known PostBulkStatus value in schema order.
+func PostBulkStatusValues() []PostBulkStatus {
+	return []PostBulkStatus{
+		PostBulkStatusQueued,
+		PostBulkStatusStarted,
+		PostBulkStatusFinished,
+		PostBulkStatusFailed,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

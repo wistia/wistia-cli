@@ -11,7 +11,7 @@ import (
 type PostMediasMediaHashedIDTranslateRequestBody struct {
 	// The language to translate the transcript to. Use the bibliographic ISO 639-2 form or a supported regional or script IETF tag.
 	TargetLanguage string `json:"target_language"`
-	// The language of the source transcript. Use the bibliographic ISO 639-2 form or a supported regional or script IETF tag. If not provided, the media's default transcript language will be used.
+	// The source transcript's language, as a bibliographic ISO 639-2 code or a supported regional or script IETF tag. Defaults to the media's default transcript language.
 	SourceLanguage *string `json:"source_language,omitzero"`
 }
 
@@ -74,6 +74,16 @@ func (e PostMediasMediaHashedIDTranslateCode) ToPointer() *PostMediasMediaHashed
 	return &e
 }
 
+// PostMediasMediaHashedIDTranslateCodeValues returns every known PostMediasMediaHashedIDTranslateCode value in schema order.
+func PostMediasMediaHashedIDTranslateCodeValues() []PostMediasMediaHashedIDTranslateCode {
+	return []PostMediasMediaHashedIDTranslateCode{
+		PostMediasMediaHashedIDTranslateCodeUnauthorizedCredentials,
+		PostMediasMediaHashedIDTranslateCodeAccountInactive,
+		PostMediasMediaHashedIDTranslateCodeUnauthorizedScope,
+		PostMediasMediaHashedIDTranslateCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PostMediasMediaHashedIDTranslateCode) IsExact() bool {
 	if e != nil {
@@ -97,6 +107,16 @@ const (
 
 func (e PostMediasMediaHashedIDTranslateStatus) ToPointer() *PostMediasMediaHashedIDTranslateStatus {
 	return &e
+}
+
+// PostMediasMediaHashedIDTranslateStatusValues returns every known PostMediasMediaHashedIDTranslateStatus value in schema order.
+func PostMediasMediaHashedIDTranslateStatusValues() []PostMediasMediaHashedIDTranslateStatus {
+	return []PostMediasMediaHashedIDTranslateStatus{
+		PostMediasMediaHashedIDTranslateStatusQueued,
+		PostMediasMediaHashedIDTranslateStatusStarted,
+		PostMediasMediaHashedIDTranslateStatusFinished,
+		PostMediasMediaHashedIDTranslateStatusFailed,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

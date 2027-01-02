@@ -24,6 +24,14 @@ const (
 func (e SendEmailNotification) ToPointer() *SendEmailNotification {
 	return &e
 }
+
+// SendEmailNotificationValues returns every known SendEmailNotification value in schema order.
+func SendEmailNotificationValues() []SendEmailNotification {
+	return []SendEmailNotification{
+		SendEmailNotificationZero,
+		SendEmailNotificationOne,
+	}
+}
 func (e *SendEmailNotification) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -144,6 +152,16 @@ func (e PostFoldersFolderIDSharingsCode) ToPointer() *PostFoldersFolderIDSharing
 	return &e
 }
 
+// PostFoldersFolderIDSharingsCodeValues returns every known PostFoldersFolderIDSharingsCode value in schema order.
+func PostFoldersFolderIDSharingsCodeValues() []PostFoldersFolderIDSharingsCode {
+	return []PostFoldersFolderIDSharingsCode{
+		PostFoldersFolderIDSharingsCodeUnauthorizedCredentials,
+		PostFoldersFolderIDSharingsCodeAccountInactive,
+		PostFoldersFolderIDSharingsCodeUnauthorizedScope,
+		PostFoldersFolderIDSharingsCodeUnauthorizedParams,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PostFoldersFolderIDSharingsCode) IsExact() bool {
 	if e != nil {
@@ -209,8 +227,8 @@ func (p *PostFoldersFolderIDSharingsFolder) GetName() string {
 	return p.Name
 }
 
-// SharingResponse - A sharing is an object that links either a contact or a contact group to a folder, including information about the contacts' permissions to that folder.
-type SharingResponse struct {
+// PostFoldersFolderIDSharingsSharingResponse - A sharing is an object that links either a contact or a contact group to a folder, including information about the contacts' permissions to that folder.
+type PostFoldersFolderIDSharingsSharingResponse struct {
 	ID          int64                             `json:"id"`
 	IsAdmin     bool                              `json:"is_admin"`
 	CanShare    bool                              `json:"can_share"`
@@ -222,60 +240,60 @@ type SharingResponse struct {
 	Cursor optionalnullable.OptionalNullable[string] `json:"cursor,omitzero"`
 }
 
-func (s *SharingResponse) GetID() int64 {
-	if s == nil {
+func (p *PostFoldersFolderIDSharingsSharingResponse) GetID() int64 {
+	if p == nil {
 		return 0
 	}
-	return s.ID
+	return p.ID
 }
 
-func (s *SharingResponse) GetIsAdmin() bool {
-	if s == nil {
+func (p *PostFoldersFolderIDSharingsSharingResponse) GetIsAdmin() bool {
+	if p == nil {
 		return false
 	}
-	return s.IsAdmin
+	return p.IsAdmin
 }
 
-func (s *SharingResponse) GetCanShare() bool {
-	if s == nil {
+func (p *PostFoldersFolderIDSharingsSharingResponse) GetCanShare() bool {
+	if p == nil {
 		return false
 	}
-	return s.CanShare
+	return p.CanShare
 }
 
-func (s *SharingResponse) GetCanDownload() bool {
-	if s == nil {
+func (p *PostFoldersFolderIDSharingsSharingResponse) GetCanDownload() bool {
+	if p == nil {
 		return false
 	}
-	return s.CanDownload
+	return p.CanDownload
 }
 
-func (s *SharingResponse) GetCanUpload() bool {
-	if s == nil {
+func (p *PostFoldersFolderIDSharingsSharingResponse) GetCanUpload() bool {
+	if p == nil {
 		return false
 	}
-	return s.CanUpload
+	return p.CanUpload
 }
 
-func (s *SharingResponse) GetShare() PostFoldersFolderIDSharingsShare {
-	if s == nil {
+func (p *PostFoldersFolderIDSharingsSharingResponse) GetShare() PostFoldersFolderIDSharingsShare {
+	if p == nil {
 		return PostFoldersFolderIDSharingsShare{}
 	}
-	return s.Share
+	return p.Share
 }
 
-func (s *SharingResponse) GetFolder() PostFoldersFolderIDSharingsFolder {
-	if s == nil {
+func (p *PostFoldersFolderIDSharingsSharingResponse) GetFolder() PostFoldersFolderIDSharingsFolder {
+	if p == nil {
 		return PostFoldersFolderIDSharingsFolder{}
 	}
-	return s.Folder
+	return p.Folder
 }
 
-func (s *SharingResponse) GetCursor() optionalnullable.OptionalNullable[string] {
-	if s == nil {
+func (p *PostFoldersFolderIDSharingsSharingResponse) GetCursor() optionalnullable.OptionalNullable[string] {
+	if p == nil {
 		return nil
 	}
-	return s.Cursor
+	return p.Cursor
 }
 
 // PostFoldersFolderIDSharingsResponseBody - The response includes a link for the user to access the folder.
@@ -284,7 +302,7 @@ type PostFoldersFolderIDSharingsResponseBody struct {
 	Project *string `json:"project,omitzero"`
 	// A sharing is an object that links either a contact or a contact group to a folder, including information about the contacts' permissions to that folder.
 	//
-	Sharing *SharingResponse `json:"sharing,omitzero"`
+	Sharing *PostFoldersFolderIDSharingsSharingResponse `json:"sharing,omitzero"`
 }
 
 func (p PostFoldersFolderIDSharingsResponseBody) MarshalJSON() ([]byte, error) {
@@ -305,7 +323,7 @@ func (p *PostFoldersFolderIDSharingsResponseBody) GetProject() *string {
 	return p.Project
 }
 
-func (p *PostFoldersFolderIDSharingsResponseBody) GetSharing() *SharingResponse {
+func (p *PostFoldersFolderIDSharingsResponseBody) GetSharing() *PostFoldersFolderIDSharingsSharingResponse {
 	if p == nil {
 		return nil
 	}

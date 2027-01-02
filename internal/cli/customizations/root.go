@@ -111,6 +111,14 @@ func InitCustomizationsRoot(parent *cobra.Command) error {
 		return err
 	}
 
+	if err := initGetLeadCaptureFormCmd(CustomizationsCmd); err != nil {
+		return err
+	}
+
+	if err := initUpdateLeadCaptureFormCmd(CustomizationsCmd); err != nil {
+		return err
+	}
+
 	if err := initGetAccessCmd(CustomizationsCmd); err != nil {
 		return err
 	}
